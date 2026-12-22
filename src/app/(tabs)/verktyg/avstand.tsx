@@ -1,12 +1,14 @@
+import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { distanceFromMils, roughMetres } from '../../../tools/field';
-import { Stepper } from '../../../ui/controls';
+import { Row, Stepper } from '../../../ui/controls';
 import { sv } from '../../../ui/format';
+import { Icon } from '../../../ui/Icon';
 import { Screen } from '../../../ui/Screen';
 import { Type } from '../../../ui/Type';
 
-const KNOWN = [['Person', 1.8], ['Dörr', 2], ['Personbil, längd', 4.5], ['Älg, mankhöjd', 1.9]] as const;
+const KNOWN = [['Person', 1.8], ['Soldat, bredd', 0.5], ['Pansarskyttefordon, längd', 7], ['Dörr', 2], ['Personbil, längd', 4.5], ['Älg, mankhöjd', 1.9]] as const;
 
 export default function Range() {
   const [size, setSize] = useState(1.8);
@@ -28,6 +30,10 @@ export default function Range() {
           <Type variant="value">{sv(m, 1)} m</Type>
         </View>
       ))}
+      <Row onPress={() => router.push('/lar/amne/avstand' as Href, { withAnchor: true })} trailing={<Icon name="right" size={20} />}>
+        <Type variant="value">Utan kikare</Type>
+        <Type variant="small" color="muted">Öva på det som lurar ögat</Type>
+      </Row>
       <Type variant="small" style={s.note}>Räknat med 6400 streck per varv. Minnesregel: ett streck är ungefär en meter på tusen meters håll.</Type>
     </Screen>
   );

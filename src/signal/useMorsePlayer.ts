@@ -9,17 +9,20 @@ const removeSound = () => {
   if (file.exists) file.delete();
 };
 
-/** Plays Morse and reports when the signal is on. The sound file is deleted when playback ends. */
+/** Plays Morse, or any rhythm, and reports when the signal is on. The sound file is deleted when playback ends. */
 export function useMorsePlayer() {
   const player = useAudioPlayer(null);
   const frame = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [lit, setLit] = useState(false);
+  /** How far it has come, 0 to 1. */
+  const [part, setPart] = useState(0);
 
   const finish = useCallback(() => {
     cancelAnimationFrame(frame.current);
     setPlaying(false);
     setLit(false);
+    setPart(0);
     removeSound();
   }, []);
 
@@ -36,14 +39,13 @@ export function useMorsePlayer() {
     };
   }, []);
 
-  const play = useCallback(
-    (code: string, wpm: number) => {
-      const pulses: Pulse[] = morsePulses(code, wpm);
+  const playPulses = useCallback(
+    (pulses: Pulse[], rate?: number) => {
       const total = pulses.reduce((t, p) => t + p.seconds, 0);
       removeSound();
       const file = soundFile();
       file.create();
-      file.writeSync(morseWav(pulses));
+      file.writeSync(morseWav(pulses, rate));
       player.replace({ uri: file.uri });
       player.play();
       setPlaying(true);
@@ -53,6 +55,7 @@ export function useMorsePlayer() {
         const time = player.currentTime;
         if (time >= total || Date.now() - started > (total + 3) * 1000) return finish();
         setLit(time > 0 && isOnAt(pulses, time));
+        setPart(time / total);
         frame.current = requestAnimationFrame(follow);
       };
       cancelAnimationFrame(frame.current);
@@ -61,5 +64,6 @@ export function useMorsePlayer() {
     [player, finish],
   );
 
-  return { play, stop, playing, lit };
+  const play = useCallback((code: string, wpm: number) => playPulses(morsePulses(code, wpm)), [playPulses]);
+  return { play, playPulses, stop, playing, lit, part };
 }

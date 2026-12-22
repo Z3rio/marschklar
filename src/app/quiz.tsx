@@ -1,9 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { daily, DECKS, round, type DeckId, type Prompt, type Question } from '../quiz/quiz';
+import { daily, DECKS, mixedRound, round, type DeckId, type Prompt, type Question } from '../quiz/quiz';
 import { Insignia, Sewn } from '../ranks/Insignia';
+import { AlarmPattern } from '../signal/AlarmPattern';
+import { ALARMS } from '../signal/alarms';
 import { useMorsePlayer } from '../signal/useMorsePlayer';
+import { RULE } from '../memory/rules';
+import { HandSignView } from '../signs/HandSign';
+import { MapSignView, SizeMark, SymbolView } from '../signs/SymbolView';
 import { learn } from '../store/state';
 import { snapshot, update } from '../store/store';
 import { Button } from '../ui/controls';
@@ -15,15 +20,17 @@ import { Screen } from '../ui/Screen';
 import { GUTTER, useTone } from '../ui/theme';
 import { Type } from '../ui/Type';
 
+type Deal = DeckId | 'dagens' | 'blandat';
+
 export default function Quiz() {
   const { deck: param } = useLocalSearchParams<{ deck: string }>();
-  const deck = (param === 'dagens' || param in DECKS ? param : 'sv') as DeckId | 'dagens';
+  const deck = (param === 'dagens' || param === 'blandat' || param in DECKS ? param : 'sv') as Deal;
   return <Round key={deck} deck={deck} />;
 }
 
-function Round({ deck }: { deck: DeckId | 'dagens' }) {
+function Round({ deck }: { deck: Deal }) {
   const c = useTone('papper');
-  const deal = () => (deck === 'dagens' ? daily(snapshot().known) : round(deck, snapshot().known));
+  const deal = () => (deck === 'dagens' ? daily(snapshot().known) : deck === 'blandat' ? mixedRound(snapshot().known) : round(deck, snapshot().known));
   const [questions, setQuestions] = useState(deal);
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -141,6 +148,13 @@ function Big({ prompt }: { prompt: Prompt }) {
   if (prompt.kind === 'morse') return <View style={s.sign}><MorseSign code={prompt.code} size={24} color={c.mark} /></View>;
   if (prompt.kind === 'rank') return <View style={s.cloth}><Sewn ids={[prompt.id]} width={width} height={300} size={168} /></View>;
   if (prompt.kind === 'series') return <Type variant="display" style={s.series}>{prompt.numbers.join('  ')}  ?</Type>;
+  if (prompt.kind === 'hand') return <View style={s.centre}><HandSignView id={prompt.id} size={Math.min(width - GUTTER * 2, 320)} playing /></View>;
+  if (prompt.kind === 'symbol') return <View style={s.centre}><SymbolView symbol={prompt.symbol} size={190} /></View>;
+  if (prompt.kind === 'map') return <View style={s.centre}><MapSignView id={prompt.id} size={250} /></View>;
+  if (prompt.kind === 'mark') return <View style={s.centre}><SizeMark mark={prompt.mark} size={170} /></View>;
+  if (prompt.kind === 'alarm') return <Listening id={prompt.id} />;
+  if (prompt.kind === 'rule') return <Letters id={prompt.id} at={prompt.at} />;
+  if (prompt.kind === 'text') return <Type variant="title" style={s.series}>{prompt.text}</Type>;
   return <View style={s.figures}>{prompt.figures.map((f, i) => <FigureView key={i} figure={f} size={92} />)}</View>;
 }
 function Small({ prompt }: { prompt: Prompt }) {
@@ -148,7 +162,38 @@ function Small({ prompt }: { prompt: Prompt }) {
   if (prompt.kind === 'morse') return <MorseSign code={prompt.code} />;
   if (prompt.kind === 'rank') return <Insignia id={prompt.id} width={30} />;
   if (prompt.kind === 'series') return <Type variant="value">{prompt.numbers.join(', ')}</Type>;
+  if (prompt.kind === 'hand') return <HandSignView id={prompt.id} size={84} />;
+  if (prompt.kind === 'symbol') return <SymbolView symbol={prompt.symbol} size={52} />;
+  if (prompt.kind === 'map') return <MapSignView id={prompt.id} size={72} />;
+  if (prompt.kind === 'mark') return <SizeMark mark={prompt.mark} size={46} />;
+  if (prompt.kind === 'alarm') return <View style={s.smallAlarm}><AlarmPattern pulses={ALARMS.find((a) => a.id === prompt.id)!.pulses} height={18} /></View>;
+  if (prompt.kind === 'rule') return <Type variant="value">{RULE[prompt.id]!.name}, {RULE[prompt.id]!.items[prompt.at]![0]}</Type>;
+  if (prompt.kind === 'text') return <Type variant="small" style={s.smallText}>{prompt.text}</Type>;
   return <View style={s.figuresSmall}>{prompt.figures.map((f, i) => <FigureView key={i} figure={f} size={30} />)}</View>;
+}
+
+/** The rhythm to look at and to play, so it also works with the sound off. */
+function Listening({ id }: { id: string }) {
+  const sound = useMorsePlayer();
+  const { pulses } = ALARMS.find((a) => a.id === id)!;
+  return (
+    <View style={s.alarm}>
+      <AlarmPattern pulses={pulses} part={sound.part} height={70} />
+      <View style={s.listen}><Button quiet icon={sound.playing ? 'stop' : 'soundOn'} label={sound.playing ? 'Stoppa' : 'Lyssna'} onPress={() => (sound.playing ? sound.stop() : sound.playPulses(pulses, 8000))} /></View>
+    </View>
+  );
+}
+/** The rule's letters in a row, with the one that is asked for in rust. */
+function Letters({ id, at }: { id: string; at: number }) {
+  const rule = RULE[id]!;
+  return (
+    <View accessible accessibilityLabel={`${rule.name}. Del ${at + 1}, ${rule.items[at]![0]}`}>
+      <Type color="muted">{rule.name}</Type>
+      <View style={s.letters}>
+        {rule.items.map(([m], i) => <Type key={i} variant={i === at ? 'number' : 'title'} color={i === at ? 'mark' : 'muted'} maxFontSizeMultiplier={1}>{m}</Type>)}
+      </View>
+    </View>
+  );
 }
 
 /** Each new question slides in from the right, the way the next card is dealt. */
@@ -182,6 +227,11 @@ const s = StyleSheet.create({
   series: { marginVertical: 40 },
   figures: { flexDirection: 'row', gap: 20, marginVertical: 30 },
   figuresSmall: { flexDirection: 'row', gap: 6 },
+  centre: { alignItems: 'center' },
+  alarm: { gap: 18 },
+  smallAlarm: { width: 130 },
+  smallText: { paddingRight: 14 },
+  letters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 12 },
   listen: { alignItems: 'flex-start', marginBottom: 14 },
   cloth: { marginHorizontal: -GUTTER },
   ask: { marginTop: 18, marginBottom: 14 },

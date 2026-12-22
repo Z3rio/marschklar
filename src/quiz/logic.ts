@@ -73,4 +73,12 @@ function figures(r: Random): Puzzle {
   };
 }
 
+export function shuffle<T>(list: readonly T[], r: Random): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
 export const puzzle = (r: Random): Puzzle => (r() < 0.55 ? series(r) : figures(r));

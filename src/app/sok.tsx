@@ -3,6 +3,8 @@ import { useMemo, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { Insignia } from '../ranks/Insignia';
 import { search } from '../search/search';
+import { HandSignView } from '../signs/HandSign';
+import { MapSignView, SymbolView } from '../signs/SymbolView';
 import { Field } from '../ui/controls';
 import { MorseSign } from '../ui/MorseSign';
 import { Screen } from '../ui/Screen';
@@ -15,6 +17,7 @@ const TRY = [
   ['34V CL 33035 80767', 'en position'],
   ['... --- ...', 'morse'],
   ['47°', 'en bäring'],
+  ['halt', 'ett handtecken'],
 ] as const;
 
 export default function Search() {
@@ -52,6 +55,9 @@ export default function Search() {
                 <View style={s.mark}>
                   {'glyph' in h.mark && <Type variant="title">{h.mark.glyph}</Type>}
                   {'rank' in h.mark && <Insignia id={h.mark.rank} width={34} />}
+                  {'hand' in h.mark && <HandSignView id={h.mark.hand} size={72} />}
+                  {'symbol' in h.mark && <SymbolView symbol={{ side: 'egen', branch: h.mark.symbol, mark: null }} size={48} />}
+                  {'map' in h.mark && <MapSignView id={h.mark.map} size={62} />}
                   {'morse' in h.mark && <MorseSign code={h.mark.morse} size={7} />}
                 </View>
               )}

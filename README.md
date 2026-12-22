@@ -17,7 +17,12 @@ Marschklar is a hobby project. It has no connection to Försvarsmakten or Plikt-
 - Aim for the programme's own goals. The lowest requirements are shown apart, with what they do and do not mean
 - Try yourself: push-ups to the beat used in tests, the Bogdan water exercise with split times, and FM-Atlet points
 - Pack for the first day, and count down to it
-- Practise ranks, both alphabets, Morse, number series and figures. Items you miss come back sooner
+- See 37 hand signs in motion, and build unit symbols piece by piece
+- Act your way through twelve situations: someone approaches your post, nobody answers the radio, an enemy surrenders
+- Fill in a report or an order and read it out line by line: 7S, five-point order, METHANE, 9-liner. Nothing is saved
+- Practise pointing out targets, know when to listen to the radio, and tick off a handover or a patrol
+- Hear and recognise the alarms, from gas to the national siren
+- Practise ranks, alphabets, Morse, radio phrases, memory rules, unit sizes and puzzles. Items you miss come back sooner
 - Search everything offline. Type a position, a bearing or Morse and get the answer directly
 - Convert between MGRS, WGS 84 and SWEREF 99 TM, and see where the point lies in its 100 km square
 - Convert a bearing between degrees, 6400 and 6300 mils and gon, with the back bearing

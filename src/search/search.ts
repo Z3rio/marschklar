@@ -1,3 +1,13 @@
+import { DRILLS } from '../drills/drills.ts';
+import { ATTENTION, SCALES } from '../facts/levels.ts';
+import { TOPICS } from '../facts/topics.ts';
+import { CHECKLISTS, FORMS } from '../forms/forms.ts';
+import { RULES } from '../memory/rules.ts';
+import { ALARMS } from '../signal/alarms.ts';
+import { PHRASES } from '../signal/phrases.ts';
+import { HAND_SIGNS } from '../signs/hand.ts';
+import { BRANCHES, MAP_SIGNS, type Branch } from '../signs/symbols.ts';
+import { people, UNITS } from '../units/units.ts';
 import { parseBearing } from '../bearing/bearing.ts';
 import { read, write, type System } from '../geo/coordinates.ts';
 import { RANKS } from '../ranks/ranks.ts';
@@ -11,7 +21,7 @@ export type Hit = {
   title: string;
   text: string;
   href: string;
-  mark: { glyph: string } | { rank: string } | { morse: string } | null;
+  mark: { glyph: string } | { hand: string } | { symbol: Branch } | { map: string } | { rank: string } | { morse: string } | null;
 };
 
 const PAGES: [string, string, string, string][] = [
@@ -21,6 +31,9 @@ const PAGES: [string, string, string, string][] = [
   ['Avstånd med streck', 'Räkna ut hur långt bort något är', '/verktyg/avstand', 'streckformeln kikare mil'],
   ['Marschtid', 'Tid för en sträcka i ditt tempo', '/verktyg/marsch', 'gå fart hastighet'],
   ['Bokstavera', 'Text till svenska eller Natos alfabet', '/verktyg/bokstavera', 'radio fonetiska samband'],
+  ['Målangivning', 'Mät och peka ut ett mål', '/verktyg/malangivning', 'eldkommando streck utgångspunkt vinkelmått'],
+  ['Passa radion', 'Klocka för passningsalternativen', '/verktyg/passning', 'passningsalternativ samband radio lyssna'],
+  ['Stridsvärde', 'Kan ni lösa uppgiften?', '/verktyg/stridsvarde', 'grön gul röd rapport'],
   ['Morse', 'Text till morse och tillbaka', '/verktyg/morse', 'signal telegrafi'],
   ['Öva grader', 'Quiz', '/lar/grader', 'gradbeteckningar quiz'],
   ['Öva logik', 'Talserier och figurer', '/lar/logik', 'i-prov iprov begåvning mönster'],
@@ -83,6 +96,18 @@ export function search(text: string): Hit[] {
   for (const g of Object.values(GOALS)) add({ id: g.id, title: g.name, text: `Mål: ${g.about.toLowerCase()}`, href: '/mal', mark: null }, 'krav uttagning');
   for (const p of ALL) add({ id: `p-${p.id}`, title: p.name, text: `Träningsprogram, ${p.from}`, href: `/program/${p.id}`, mark: null }, `${p.from} träning program`);
   for (const t of Object.values(TESTS)) add({ id: `t-${t.id}`, title: t.name, text: 'Test, skriv in ditt resultat', href: `/resultat?test=${t.id}`, mark: null }, 'test');
+  for (const t of TOPICS) if (!['sv', 'nato', 'morse', 'grader', 'logik'].includes(t.id)) add({ id: `amne-${t.id}`, title: t.title, text: t.text, href: t.href, mark: null }, t.words);
+  for (const h of HAND_SIGNS) add({ id: `h-${h.id}`, title: h.name, text: 'Handtecken', href: `/tecken?id=${h.id}`, mark: { hand: h.id } }, 'handtecken');
+  for (const x of RULES) add({ id: `r-${x.id}`, title: x.name, text: x.use, href: `/lar/regel/${x.id}`, mark: null }, `minnesregel ${x.items.map((i) => i[1]).join(' ')}`);
+  for (const d of DRILLS) add({ id: `d-${d.id}`, title: d.title, text: `Öva: ${d.text}`, href: `/lage?id=${d.id}`, mark: null }, 'situation öva');
+  for (const f of FORMS) add({ id: `f-${f.id}`, title: f.name, text: f.text, href: `/verktyg/skriv/${f.id}`, mark: null }, `rapport skriv fyll i ${f.rule ?? ''}`);
+  for (const l of CHECKLISTS) add({ id: `l-${l.id}`, title: l.name, text: l.text, href: `/verktyg/lista/${l.id}`, mark: null }, 'lista checklista');
+  for (const [p, m] of PHRASES) add({ id: `u-${p}`, title: p[0] + p.slice(1).toLowerCase(), text: m, href: '/lar/uttryck', mark: null }, 'radio');
+  for (const a of ALARMS) add({ id: `a-${a.id}`, title: a.name, text: a.rhythm, href: '/lar/larm', mark: null }, 'larm signal');
+  for (const u of UNITS) add({ id: `n-${u.id}`, title: u.name, text: `${people(u.people)} personer`, href: '/lar/forband', mark: null }, 'förband truppstorlek');
+  for (const b of BRANCHES) add({ id: `b-${b.id}`, title: b.name, text: 'Förbandstecken', href: '/lar/taktiska', mark: { symbol: b.id } }, 'taktiskt tecken');
+  for (const m of MAP_SIGNS) add({ id: `m-${m.id}`, title: m.name, text: 'Karttecken', href: '/lar/taktiska', mark: { map: m.id } }, 'taktiskt tecken karta');
+  for (const x of [...ATTENTION, ...SCALES.flatMap((y) => y.levels)]) add({ id: `g-${x.name}`, title: x.name, text: x.text, href: ATTENTION.includes(x) ? '/lar/amne/lystring' : '/lar/amne/beredskap', mark: null }, '');
   for (const [title, sub, href, words] of PAGES) add({ id: href + title, title, text: sub, href, mark: null }, words);
   hits.push(...found.sort((a, b) => a.order - b.order).map((f) => f.hit));
   if (!hits.length && raw.length > 1 && encodeMorse(raw).code)

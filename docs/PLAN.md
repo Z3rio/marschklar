@@ -15,7 +15,11 @@
   that the authority has taken down is marked as archived.
 - **The app cannot measure distance,** so a run or march counts up until you say you are done.
 - **I-prov practice:** our own questions with explanations. No copied questions and no predicted score.
-- **Hand signals:** generated images made from written descriptions, each checked against the handbook before use.
+- **Hand signals:** one drawn figure moved by numbers (`src/signs/hand.ts`), so every sign can be seen in motion. Each is written
+  from the handbook's description, not traced from its pictures.
+- **Subjects are something you do, not something you read.** Each one has a situation, a question round, a tool or a form.
+  Text is the reference underneath.
+- **Forms and field lists are never saved,** and the app says not to write real positions, names or units in them.
 - **Repository:** private for now, public at launch.
 
 ## Milestones
@@ -23,7 +27,10 @@
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
 2. **Ranks, quizzes and search.** *Done.*
 3. **Training.** Thirteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up. *Done.*
-4. **I-prov practice and hand signals.** Number series and figures are done. Vocabulary, spatial reasoning and hand signals remain.
+4. **Field knowledge.** 37 hand signs, unit symbols and map signs, alarms, radio phrases, memory rules, unit sizes, readiness,
+   twelve situations to act through, seven forms to fill in and read out, five checklists, pointing out targets, radio watch
+   and combat value. *Done.*
+5. **I-prov practice.** Number series and figures are done. Vocabulary and spatial reasoning remain.
 
 ## When the design and most of the app are done
 
@@ -60,6 +67,24 @@ These come last, because they need real screenshots.
 | Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
 | Distance and bearing | Verified against PROJ |
 | Coordinates | Verified against PROJ and NGA GEOTRANS, see `scripts/make-geo-fixtures.py` |
+
+## Field knowledge: sources and gaps
+
+All handbooks are published openly by Försvarsmakten. The page is shown with every subject, and the list is in `src/facts/sources.ts`.
+
+| Used for | Source |
+|---|---|
+| Hand signs, map signs, sentry duty, patrol, hygiene, range estimation, attention levels | Soldaten i fält (2001) |
+| Law of war, security, national readiness, sirens | Svensk soldat och sjöman (2023) |
+| Radio procedure and phrases, radio watch | Handbok Samband telefonering (2021) |
+| Staff briefings, handover, staff readiness, combat value | Handbok Stabstjänst grunder (2016, changed 2022) |
+| 7S, FORS, PEDARS, METHANE, 9-liner, VISSSTBO, five-point order | Handbok Hemvärnspluton Grupp 1 and 3 (2016) |
+| Unit sizes | Försvarsmakten's news page and Riksrevisionen |
+| Frames and icons in unit symbols | Wikipedia on NATO APP-6. The current Swedish handbook is not published |
+
+Known gaps, named in the app: much of the field craft is from 2001. Signs made with the weapon are left out. No open Swedish source
+was found for naming the four sides of a building. The seconds in the field alarms are our reading of a drawing. GIV AKT, LYSTRING and
+LEDIGA are named but hardly described in the book.
 
 ## Training programmes: what was found
 

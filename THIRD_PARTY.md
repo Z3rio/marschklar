@@ -13,6 +13,8 @@
   HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+- **Logo and app icon**: made for Marschklar with ChatGPT, shared with the other artwork under CC BY-SA 4.0
+
 ## Photographs
 
 From Wikimedia Commons, cropped, and changed in light and colour. The changed pictures are shared under the same licences.
@@ -20,7 +22,7 @@ The app credits them under "Om appen".
 
 | Files in `assets/images` | Original | Photographer | Licence |
 |---|---|---|---|
-| dusk, pass-natt and the icon | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:M%C3%B6ssebergs_fornborg_%28RA%C3%84-nr_Vilske-Kleva_113-1%29_i_skymning_och_dimma_8709.jpg) | Gunnar Creutz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| dusk, pass-natt | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:M%C3%B6ssebergs_fornborg_%28RA%C3%84-nr_Vilske-Kleva_113-1%29_i_skymning_och_dimma_8709.jpg) | Gunnar Creutz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | ice, pass-is, mal-monstring | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fog_in_M%C3%A4laren_lake.jpg) | Yousef Tavakoli | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | fells, mal-jagare | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:38_Von_Norden_kommend_zum_Lajtavrre.jpg) | Samiland | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | abisko | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abisko_mountains_winter.jpg) | Silverkey (Mickaël Delcey) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

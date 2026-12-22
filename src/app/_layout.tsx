@@ -42,6 +42,9 @@ export default function RootLayout() {
         <Stack.Screen name="resultat" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="installningar" />
         <Stack.Screen name="grad" />
+        <Stack.Screen name="tecken" />
+        <Stack.Screen name="lage" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="ordna" options={{ animation: 'fade' }} />
       </Stack>
     </ThemeProvider>
   );

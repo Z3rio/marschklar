@@ -24,8 +24,11 @@ Rules that follow:
 - **Two grounds, snow and dusk,** with one accent: rust, from the evening sky over the lake. It marks a needle, a point
   on a grid and a wrong answer. Colours are in `src/ui/theme.ts`.
 - **Type:** Schibsted Grotesk throughout, drawn for a Nordic newsroom.
-- **Avoid:** cards, progress rings and dashboards, camouflage, stencil lettering, and crowns or shields as decoration.
-  The app must never look official. Insignia are shown only as facts to learn.
+- **Logo:** a crown over two crossed swords, and the name in its own lettering, in sand on spruce (`#d0cbb0` on `#101d19`).
+  It is our own drawing and no real emblem. It is used for the app icon, the start screen and Om appen, not as decoration on
+  other screens. The settings always say that the app is not from Försvarsmakten.
+- **Avoid:** cards, progress rings and dashboards, camouflage, stencil lettering, and shields.
+  Nothing may claim or suggest to be from Försvarsmakten. Real insignia are shown only as facts to learn.
 
 The photographs are cropped and graded by `scripts/make-photos.py`. They came from different photographers, so replacing
 them with one set taken for the app would be an improvement. Any new picture needs a licence we can pass on, and must not

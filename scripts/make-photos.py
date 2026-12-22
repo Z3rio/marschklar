@@ -6,7 +6,7 @@ The originals are on Wikimedia Commons, see THIRD_PARTY.md. File names: dusk, ic
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 
 SOURCE = Path(sys.argv[1])
 OUT = Path(__file__).parent.parent / 'assets/images'
@@ -105,26 +105,3 @@ contrast('mal-monstring', DARK_INK, (0.6, 1), 4.5)
 for name in ('mal-jagare', 'mal-amfibie', 'mal-rojdyk'):
     contrast(name, LIGHT_INK, (0.5, 0.95), 4.5)
 
-# Icon and start screen: the pine from the same hillside at dusk.
-tree = Image.open(SOURCE / 'dusk.jpg').convert('RGB').crop((2776, 0, 4608, 1832)).resize((1024, 1024), Image.LANCZOS)
-tree.save(OUT / 'icon.png')
-tree.save(OUT / 'icon-background.png')
-Image.new('RGBA', (1024, 1024), (0, 0, 0, 0)).save(OUT / 'icon-foreground.png')
-circle = Image.new('L', (1920, 1920), 0)
-ImageDraw.Draw(circle).ellipse((0, 0, 1919, 1919), fill=255)
-splash = tree.resize((480, 480), Image.LANCZOS)
-splash.putalpha(circle.resize((480, 480), Image.LANCZOS))
-splash.save(OUT / 'splash.png')
-# One colour, for themed icons: the tree is what is darker than the sky at the same height, to the left and right of it.
-grey = np.asarray(tree.convert('L').filter(ImageFilter.GaussianBlur(3)), float)
-left, right = np.median(grey[:, 150:360], 1)[:, None], np.median(grey[:, 880:980], 1)[:, None]
-x = np.linspace(0, 1, 1024)[None, :]
-sky = left + (right - left) * np.clip((x - 0.25) / 0.65, 0, 1)
-alpha = ((sky - 30 - grey) / 14).clip(0, 1) * (abs(x - 0.6) < 0.27)
-alpha[:, :] *= np.interp(np.arange(1024), [0, 1, 930, 931], [1, 1, 1, 0])[:, None]
-mono = Image.new('RGBA', (1024, 1024), (255, 255, 255, 0))
-mono.putalpha(Image.fromarray((alpha * 255).astype('uint8')))
-small = mono.crop((300, 0, 930, 930)).resize((600, 886), Image.LANCZOS)
-out = Image.new('RGBA', (1024, 1024), (255, 255, 255, 0))
-out.paste(small, (212, 0))
-out.save(OUT / 'icon-monochrome.png')

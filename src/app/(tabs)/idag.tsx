@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
-import { router, useIsFocused } from 'expo-router';
+import { router, useIsFocused, type Href } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { drillFor } from '../../drills/drills';
 import { lightLeft } from '../../scene/daylight';
 import { useScene } from '../../scene/useScene';
 import { follow } from '../../store/state';
@@ -41,6 +42,7 @@ export default function Today() {
   const aims = aimsNow(programme, week);
   const sum = totals(state);
   const [tip, from] = tipFor(today);
+  const drill = drillFor(today, state.known);
   const days = state.date ? daysUntil(state.date, today) : null;
 
   const hero: [string, string, ReactNode] = !state.goal
@@ -91,7 +93,11 @@ export default function Today() {
           <Section title="I dag också">
             <Row onPress={() => router.push({ pathname: '/quiz', params: { deck: 'dagens' } })} trailing={state.daily === today ? <Icon name="done" size={26} /> : <Icon name="right" size={20} />}>
               <Type variant="value">Fem frågor</Type>
-              <Type variant="small" color="muted">{state.daily === today ? 'Klart. Nya i morgon.' : 'Alfabet, morse, grader och logik. En minut.'}</Type>
+              <Type variant="small" color="muted">{state.daily === today ? 'Klart. Nya i morgon.' : 'Ur allt du kan öva på, det du kan sämst först.'}</Type>
+            </Row>
+            <Row onPress={() => router.push(`/lage?id=${drill.id}` as Href)} trailing={<Icon name="right" size={20} />}>
+              <Type variant="value">{drill.title}</Type>
+              <Type variant="small" color="muted">{drill.text}</Type>
             </Row>
             <View style={[s.tip, { borderBottomColor: c.line }]} accessible>
               <Type variant="option">{tip}</Type>

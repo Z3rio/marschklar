@@ -40,7 +40,13 @@ const config: ExpoConfig = {
     'expo-router',
     ['expo-audio', { microphonePermission: false, recordAudioAndroid: false, enableBackgroundPlayback: false }],
     ['expo-secure-store', { faceIDPermission: false, configureAndroidBackup: false }],
-    ['expo-splash-screen', { image: './assets/images/splash.png', imageWidth: 180, backgroundColor: '#0e1518' }],
+    ['expo-splash-screen', {
+      image: './assets/images/splash.png',
+      imageWidth: 220,
+      backgroundColor: '#101d19',
+      // Android 12 cuts the picture to a circle, so it gets the symbol without the name.
+      android: { image: './assets/images/splash-android.png', imageWidth: 150 },
+    }],
   ],
   experiments: { typedRoutes: true },
 };

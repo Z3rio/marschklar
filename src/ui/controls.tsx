@@ -93,7 +93,7 @@ export function Button({ label, icon, onPress, disabled, quiet, wide, tall }: {
       style={({ pressed }) => [s.button, tall && s.tall, wide && s.fill, quiet && { borderWidth: 1.5, borderColor: c.ink }, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.82 : 1 }]}
     >
       {icon && <Icon name={icon} size={18} color={fg} />}
-      <Type variant="value" color={fg} maxFontSizeMultiplier={1.3}>{label}</Type>
+      <Type variant="value" color={fg} maxFontSizeMultiplier={1.3} style={s.label}>{label}</Type>
     </Pressable>
   );
 }
@@ -209,7 +209,8 @@ const s = StyleSheet.create({
   input: { fontFamily: FONT.semibold, fontSize: 21, paddingVertical: 6, paddingHorizontal: 0, marginBottom: 4, minHeight: 40 },
   hit: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   error: { marginTop: 8, marginHorizontal: 2 },
-  button: { minHeight: 52, borderRadius: 32, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  button: { minHeight: 52, borderRadius: 32, paddingHorizontal: 24, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  label: { flexShrink: 1, textAlign: 'center' },
   tall: { minHeight: 58 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   round: { width: 56, height: 56, borderRadius: 28, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
