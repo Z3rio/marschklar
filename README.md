@@ -1,57 +1,139 @@
-# Marschklar
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark.svg">
+    <img src="docs/readme/logo-light.svg" width="330" alt="Marschklar">
+  </picture>
+</h1>
 
-A Swedish-language app for people preparing for mönstring, selection or military service. For iOS and Android.
+<p align="center">
+  <strong>Get ready for Swedish military service.</strong><br>
+  Train for mönstring and selection, learn what a soldier needs to know, and carry the tools into the field.<br>
+  Free, open source, and silent: it never goes online and never asks who or where you are.
+</p>
 
-**The app never uses the network and never asks where you are.** Your training results stay encrypted on your phone.
-You don't have to take our word for it: see [how to check](docs/PRIVACY.md).
+<p align="center">
+  <a href="#train">Train</a> ·
+  <a href="#learn">Learn</a> ·
+  <a href="#in-the-field">In the field</a> ·
+  <a href="#it-keeps-quiet-about-you">Privacy</a> ·
+  <a href="#build-it-yourself">Build it</a>
+</p>
 
-Marschklar is a hobby project. It has no connection to Försvarsmakten or Plikt- och prövningsverket.
+<img src="docs/readme/hero.webp" alt="Three phones in front of a misty Swedish lake: a hand signal shown by a moving figure, today's training session, and a compass.">
 
-![Screens](docs/screens.png)
+*Marschklar* means ready to march. The idea is that you should be, before the day you report for duty.
 
-## What works today
+## Train
 
-- Follow the training programmes that Försvarsmakten and Pliktverket have published themselves: before basic training, for
-  amfibie, röjdykare, fallskärmsjägare (FJS) and special forces (SOG). Thirteen in all, several of them hard to find today
-- See every session before you start, then let the timer guide you through it, by time, repetitions or distance
-- Aim for the programme's own goals. The lowest requirements are shown apart, with what they do and do not mean
-- Try yourself: push-ups to the beat used in tests, the Bogdan water exercise with split times, and FM-Atlet points
-- Pack for the first day, and count down to it
-- See 37 hand signs in motion, and build unit symbols piece by piece
-- Act your way through twelve situations: someone approaches your post, nobody answers the radio, an enemy surrenders
-- Fill in a report or an order and read it out line by line: 7S, five-point order, METHANE, 9-liner. Nothing is saved
-- Practise pointing out targets, know when to listen to the radio, and tick off a handover or a patrol
-- Hear and recognise the alarms, from gas to the national siren
-- Practise ranks, alphabets, Morse, radio phrases, memory rules, unit sizes and puzzles. Items you miss come back sooner
-- Search everything offline. Type a position, a bearing or Morse and get the answer directly
-- Convert between MGRS, WGS 84 and SWEREF 99 TM, and see where the point lies in its 100 km square
-- Convert a bearing between degrees, 6400 and 6300 mils and gon, with the back bearing
-- Spell a word in Försvarsmakten's or NATO's alphabet
-- Convert text to Morse and back, with sound and light
-- Measure distance and bearing between two points, estimate range in mils, and work out march time
+<img src="docs/readme/train.webp" alt="A sixteen-week programme for ranger selection, a session running with 9:43 left of the warm-up, and the list of exercises in that session.">
 
-What comes next: [the plan](docs/PLAN.md).
+**Programmes that Försvarsmakten and its own units have published.** For basic training, the amphibious corps, clearance divers,
+airborne rangers (FJS) and special forces (SOG). There are thirteen, and several had disappeared from the web.
 
-## Run it
+- Open the app and today's session is there. Press start, and it takes you through each set, interval and rest.
+- Aim for the programme's own goals. The minimum requirements have a page of their own, marked for what they are: a floor.
+- Test yourself with push-ups to the beat, the Bogdan water exercise and FM-Atlet points.
+- Pack for day one, and count down to it.
 
-You need Node 22.18 or later.
+## Learn
+
+<img src="docs/readme/learn.webp" alt="Ranks and hand signals, a situation where someone approaches your post at night, and a tactical symbol built piece by piece.">
+
+**You learn it by doing it.** Someone walks towards your post in the dark. What do you say? Choose, and find out why it was
+right or wrong.
+
+- **12 situations** in sentry duty, radio, patrol, hygiene, security and the law of war.
+- **37 hand signals,** performed by a moving figure.
+- **26 ranks,** shown as insignia on cloth.
+- **Tactical symbols** that you build piece by piece, and **alarms** that you learn by ear.
+- Memory rules, radio phrases, Morse, both phonetic alphabets and logic puzzles. What you miss comes back sooner.
+
+## In the field
+
+<img src="docs/readme/field.webp" alt="An order read out one line at a time, a position in MGRS shown in its grid square, and a target pointed out in a landscape.">
+
+**Tools that work without coverage,** because they never needed any.
+
+- **Coordinates** between MGRS, WGS 84 and SWEREF 99 TM, with distance and bearing between two points.
+- **Compass** in degrees, 6400 or 6300 mils and gon, with the back bearing.
+- **Reports and orders** such as 7S, METHANE and the five-point order. Fill one in, then read it out line by line.
+- **Target indication, range and march time,** and a clock that shows when to listen to the radio.
+- **Search** that understands what you type: a word, a position, a bearing or Morse.
+
+## It keeps quiet about you
+
+An app for conscripts should know as little as possible about them.
+
+- **No network.** On Android the app isn't allowed to connect at all, so the system stops it. iPhone has no such setting, so there we block it in the code.
+- **No position.** It never asks where you are. You type a position in yourself.
+- **No account.** No name, no unit, no analytics, no ads.
+- **Little saved.** Your training and quiz progress, encrypted, on your phone only. Reports, orders and positions are never saved.
+- **One button.** *Radera allt som sparats* deletes everything.
+
+You don't have to trust us. [How to check it yourself](docs/PRIVACY.md) goes through every promise, and each change to the
+code is tested against them.
+
+## Where the facts come from
+
+Everything is based on openly published sources, mostly Försvarsmakten's own handbooks, rewritten in plain Swedish with the
+source and year beside it. Where a source is old or leaves a gap, the app says so. The full list is in
+[the plan](docs/PLAN.md#sources).
+
+Marschklar is a hobby project with no connection to Försvarsmakten or Plikt- och prövningsverket. The training has not been
+reviewed by a professional.
+
+## Where it stands
+
+The app is in Swedish, for iPhone and Android. The first version is being tested privately through TestFlight. It isn't in
+the App Store or on Google Play yet, but you can build it yourself. [The plan](docs/PLAN.md) shows what comes next.
+
+## Build it yourself
+
+You need [Node.js](https://nodejs.org) 22.18 or later, and Xcode for iPhone or the Android SDK for Android.
 
 ```sh
 npm ci
-npm run check      # types, tests and the privacy check
-npm run ios        # release build on a connected iPhone (needs a Mac with Xcode)
-npm run android    # release build on an Android device or emulator (needs the Android SDK)
+npm run ios        # on a connected iPhone, from a Mac
+npm run android    # on an Android phone or emulator
 ```
 
-iPhone versions for TestFlight are built by Expo's build service, from the committed code: `npx eas-cli build -p ios --auto-submit`.
+| Command | What it does |
+|---|---|
+| `npm run check` | Types, tests and the privacy check. Run it before every pull request |
+| `npm start` | Live reload, together with a development build |
+| `npx eas-cli build -p ios --auto-submit` | Builds for TestFlight on Expo's servers, from the committed code |
 
-For development with live reload, set `APP_VARIANT=development` and run `npx expo run:ios` or `npx expo run:android`.
-Only that variant may use the network, to load code from your computer. It installs as a separate app, "Marschklar dev".
+<details>
+<summary><strong>Development build with live reload</strong></summary>
 
-On Windows, clone to a very short path such as `C:\mk`. The Android build fails with `mkdir ... No such file or directory` when paths pass 260 characters.
-If it still fails, add `android.externalNativeBuild.cmake.buildStagingDirectory = file("C:/mk/c")` to the end of `android/app/build.gradle` (generated, not committed).
+<br>
+
+Set `APP_VARIANT=development` and run `npx expo run:ios` or `npx expo run:android`. Only that variant may use the network, to
+load code from your computer. It installs beside the real app as "Marschklar dev".
+
+</details>
+
+<details>
+<summary><strong>Building for Android on Windows</strong></summary>
+
+<br>
+
+Clone to a very short path such as `C:\mk`. The build fails with `mkdir ... No such file or directory` when paths pass 260
+characters. If it still fails, add this to the end of `android/app/build.gradle`, which is generated and not committed:
+
+```groovy
+android.externalNativeBuild.cmake.buildStagingDirectory = file("C:/mk/c")
+```
+
+</details>
+
+It is written in TypeScript with [Expo](https://expo.dev) and React Native. How it looks and why is in
+[the design guide](docs/DESIGN.md).
 
 ## Licence
 
-Code: [GPL-3.0](LICENSE). Text and artwork: [CC BY-SA 4.0](LICENSE-CONTENT.md).
-Photographs and other third-party work: [THIRD_PARTY.md](THIRD_PARTY.md).
+The code is [GPL-3.0](LICENSE), and the texts and drawings are [CC BY-SA 4.0](LICENSE-CONTENT.md). Use it, change it and share
+it, as long as what you share stays just as open.
+
+The photographs are from Wikimedia Commons, also under CC BY-SA. The pictures on this page show a lake by Robin Stumm, the fells
+by Samiland and a forest at dusk by Gunnar Creutz. [All credits](THIRD_PARTY.md).

@@ -1,6 +1,6 @@
 # Design: real places
 
-![Screens](screens.png)
+![Screens](readme/hero.webp)
 
 Marschklar should feel like Sweden early in the morning, not like an app template. Three things carry that:
 

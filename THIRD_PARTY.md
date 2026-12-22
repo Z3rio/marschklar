@@ -30,4 +30,7 @@ The app credits them under "Om appen".
 | river | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fog_at_the_Svart%C3%A4lven_river_02.jpg) | Leonhard Lenz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | lake, mal-rojdyk | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Foggy_Sweden_%28110514601%29.jpeg) | Robin Stumm | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
+The pictures in `docs/readme` combine lake, fells and dusk with screenshots. They are shared
+under CC BY-SA 4.0.
+
 Libraries are listed in `package.json` and keep their own licences.
