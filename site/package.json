@@ -1,0 +1,15 @@
+{
+  "name": "marschklar-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader bundle",
+    "build": "vite build --configLoader bundle",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "license": "GPL-3.0-only"
+}
