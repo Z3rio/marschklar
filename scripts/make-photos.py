@@ -56,8 +56,8 @@ save(wash(crop('river', (0.3, 0.0, 0.8, 1.0), HOME, 0.8), SNOW, [(0, 0.62), (0.3
 
 # Goals.
 save(crop('ice', (0.47, 0.489, 0.73, 0.749), BAND, 0.45, 1.15), 'mal-monstring')
-for name, target, box in [('fells', 'mal-jagare', (0.0, 0.3, 0.4, 0.74)), ('skerries', 'mal-amfibie', (0.2, 0.36, 0.9, 0.84)), ('lake', 'mal-rojdyk', (0.1, 0.12, 0.95, 0.9))]:
-    save(wash(crop(name, box, BAND, 0.85), NIGHT, [(0, 0.05), (0.3, 0.12), (0.5, 0.42), (1, 0.62)]), target)
+for name, target, box in [('fells', 'mal-jagare', (0.0, 0.3, 0.4, 0.74)), ('skerries', 'mal-amfibie', (0.2, 0.36, 0.9, 0.84)), ('abisko', 'mal-sog', (0.1, 0.42, 0.95, 0.98)), ('lake', 'mal-rojdyk', (0.1, 0.12, 0.95, 0.9))]:
+    save(wash(crop(name, box, BAND, 0.4 if target == 'mal-sog' else 0.85), NIGHT, [(0, 0.05), (0.3, 0.12), (0.5, 0.42), (1, 0.62)]), target)
 
 
 # Workout. The ground is at 0.717 of the height, where src/ui/Ground.tsx draws the line.

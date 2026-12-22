@@ -6,9 +6,9 @@ import { Type } from '../ui/Type';
 
 const PARTS = [
   ['Inget nät', 'Appen skickar och hämtar ingenting. På Android saknar den behörighet att använda internet. På iPhone kan du själv kontrollera det under Inställningar, Integritet och säkerhet, Appintegritetsrapport.'],
-  ['Det här sparas', 'Ditt mål, dina testresultat, vilka pass du har gjort och vilka frågor du kan. Allt ligger krypterat i telefonen och följer inte med i säkerhetskopior.'],
+  ['Det här sparas', 'Ditt mål, programmet och veckan, datumet du tränar mot, passen du har gjort, dina resultat, packlistan och vilka frågor du kan. Allt ligger krypterat i telefonen och följer inte med i säkerhetskopior.'],
   ['Ingen position', 'Appen frågar aldrig var du är. Bilderna följer årstiden och ljuset, men det räknas bara ut från datumet. Koordinater skriver du in själv, och de sparas inte.'],
-  ['Källor', 'Uppgifterna kommer från öppet publicerade dokument. Källan står där uppgiften visas. Länkarna öppnas i din webbläsare, utanför appen.'],
+  ['Källor', 'Uppgifterna kommer från öppet publicerade dokument. Källan står där uppgiften visas. Träningsprogrammen är omskrivna med våra egna ord och har inte granskats av den som gjorde dem. Länkarna öppnas i din webbläsare, utanför appen.'],
   ['Fristående', 'Marschklar är ett hobbyprojekt och har ingen koppling till Försvarsmakten eller Plikt- och prövningsverket.'],
 ] as const;
 /** The licences ask for the name, the licence and what was changed. */
@@ -24,7 +24,7 @@ const PHOTOS = [
 
 export default function Settings() {
   const ask = () =>
-    Alert.alert('Radera allt?', 'Mål, resultat, pass och quizframsteg tas bort från telefonen. Det går inte att ångra.', [
+    Alert.alert('Radera allt?', 'Mål, program, datum, resultat, pass, packlista och quizframsteg tas bort från telefonen. Det går inte att ångra.', [
       { text: 'Behåll', style: 'cancel' },
       { text: 'Radera allt', style: 'destructive', onPress: deleteEverything },
     ]);

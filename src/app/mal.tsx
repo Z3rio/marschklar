@@ -1,46 +1,43 @@
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { chooseGoal } from '../store/state';
 import { update, useStore } from '../store/store';
-import type { Days } from '../train/programme';
-import { GOALS, type GoalId } from '../train/tests';
-import { Button, Choice } from '../ui/controls';
+import { forGoal, PROGRAMMES } from '../train/programmes';
+import { GOALS } from '../train/tests';
+import { Button } from '../ui/controls';
 import { Icon } from '../ui/Icon';
-import { GUTTER, ToneContext, useTone, type Tone } from '../ui/theme';
+import { GOAL_PHOTO } from '../ui/places';
+import { GUTTER, ToneContext, useTone } from '../ui/theme';
 import { Type } from '../ui/Type';
-
-const DAYS = [3, 4, 5].map((n) => ({ id: String(n), label: `${n} pass` }));
-const PLACES: Record<GoalId, { photo: number; tone: Tone }> = {
-  monstring: { photo: require('../../assets/images/foton/mal-monstring.webp'), tone: 'is' },
-  jagare: { photo: require('../../assets/images/foton/mal-jagare.webp'), tone: 'natt' },
-  amfibie: { photo: require('../../assets/images/foton/mal-amfibie.webp'), tone: 'natt' },
-  rojdyk: { photo: require('../../assets/images/foton/mal-rojdyk.webp'), tone: 'natt' },
-};
 
 export default function PickGoal() {
   const state = useStore();
   const { top, bottom } = useSafeAreaInsets();
   const { height, width } = useWindowDimensions();
   const c = useTone('natt');
-  const goal = state.goal ?? 'monstring';
-  const foot = 200 + Math.max(bottom, 12);
-  // The four places fill what is left above the footer, and scroll when they cannot.
-  const band = Math.max(124, (height - foot - top - 84) / 4);
+  const [goal, setGoal] = useState(state.goal ?? 'monstring');
+  const keeps = state.programme && PROGRAMMES[state.programme].goals.includes(goal);
+  const programme = keeps ? PROGRAMMES[state.programme!] : forGoal(goal)[0]!;
+  const foot = 196 + Math.max(bottom, 12);
+  // The five places fill what is left above the footer, and scroll when they cannot.
+  const band = Math.max(112, (height - foot - top - 84) / 5);
   return (
     <View style={{ flex: 1, backgroundColor: c.paper }}>
       <StatusBar style="dark" />
       <ScrollView bounces={false} overScrollMode="never" accessibilityRole="radiogroup">
         {Object.values(GOALS).map((g, i) => {
           const on = g.id === goal;
-          const { photo, tone } = PLACES[g.id];
+          const { photo, tone } = GOAL_PHOTO[g.id];
           return (
             <ToneContext.Provider key={g.id} value={tone}>
               <Pressable
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={`${g.name}. ${g.about}`}
-                onPress={() => update((x) => ({ ...x, goal: g.id }))}
+                onPress={() => setGoal(g.id)}
                 style={{ height: i ? band : band + top + 84, width, justifyContent: 'flex-end' }}
               >
                 <Image source={photo} style={s.photo} resizeMode="cover" fadeDuration={0} />
@@ -59,9 +56,17 @@ export default function PickGoal() {
       </ScrollView>
       <ToneContext.Provider value="natt">
         <View style={[s.foot, { minHeight: foot, paddingBottom: Math.max(bottom, 12) + 14 }]}>
-          <Type>Hur ofta vill du träna i veckan?</Type>
-          <Choice label="Pass i veckan" options={DAYS} value={String(state.days)} onChange={(d) => update((x) => ({ ...x, days: Number(d) as Days }))} />
-          <View style={s.done}><Button tall label="Klar" onPress={() => (router.canGoBack() ? router.back() : router.replace('/trana'))} /></View>
+          <Type accessibilityLiveRegion="polite">{keeps ? 'Du fortsätter med' : 'Du börjar med'} <Type variant="value">{programme.name}</Type>, {programme.from}. Du kan byta när du vill.</Type>
+          <View style={s.done}>
+            <Button
+              tall
+              label="Klar"
+              onPress={() => {
+                update((x) => chooseGoal(x, goal));
+                router.dismissTo('/idag');
+              }}
+            />
+          </View>
         </View>
       </ToneContext.Provider>
     </View>

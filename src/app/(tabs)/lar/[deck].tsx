@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { DECKS, ROUND, type DeckId } from '../../../quiz/quiz';
-import { DECK_TONE } from '../../../quiz/tones';
 import { Insignia } from '../../../ranks/Insignia';
 import { RANK_GROUPS, RANK_SOURCE, RANKS } from '../../../ranks/ranks';
 import { ALPHABETS } from '../../../signal/alphabets';
@@ -25,8 +24,7 @@ export default function Topic() {
   const params = useLocalSearchParams<{ deck: string }>();
   const deck = (params.deck in DECKS ? params.deck : 'sv') as DeckId;
   const { known } = useStore();
-  const tone = DECK_TONE[deck];
-  const c = useTone(tone);
+  const c = useTone('papper');
   const sits = (key: string) => (known[`${deck}:${key}`] ?? 0) >= 2 && <Icon name="done" size={22} />;
   const row = (key: string, first: ReactNode, second: ReactNode, label?: string) => (
     <View key={key} accessible accessibilityLabel={label} style={[s.row, { borderBottomColor: c.line }]}>
@@ -37,7 +35,6 @@ export default function Topic() {
   );
   return (
     <Screen
-      tone={tone}
       leading="back"
       title={DECKS[deck].name}
       footer={<Button tall label={`Öva, ${ROUND} frågor`} onPress={() => router.push({ pathname: '/quiz', params: { deck } })} />}

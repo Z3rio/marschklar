@@ -1,3 +1,3 @@
 import { Redirect } from 'expo-router';
 
-export default () => <Redirect href="/trana" />;
+export default () => <Redirect href="/idag" />;

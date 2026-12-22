@@ -1,3 +1,4 @@
+import { Children } from 'react';
 import { Text, type TextProps, type TextStyle } from 'react-native';
 import { FONT, useColors, type Colors } from './theme';
 
@@ -17,7 +18,11 @@ export type Variant = keyof typeof STYLES;
 const SCALE: Partial<Record<Variant, number>> = { giant: 1, number: 1.1, display: 1.3, title: 1.4, option: 1.5 };
 type Ink = Exclude<keyof Colors, 'light'>;
 
-export function Type({ variant = 'body', color = 'ink', bold, style, ...rest }: TextProps & {
+/** A number and its unit stay on the same line. */
+const joined = <T,>(x: T): T | string =>
+  typeof x === 'string' ? x.replace(/(\d) (?=(?:kg|km|m|min|s|%|h|dagar|veckor|pass)(?![a-zåäö]))/g, '$1\u00a0') : x;
+
+export function Type({ variant = 'body', color = 'ink', bold, style, children, ...rest }: TextProps & {
   variant?: Variant;
   color?: Ink | (string & {});
   bold?: boolean;
@@ -30,6 +35,8 @@ export function Type({ variant = 'body', color = 'ink', bold, style, ...rest }: 
       maxFontSizeMultiplier={SCALE[variant]}
       {...rest}
       style={[STYLES[variant], { color: resolved }, bold && { fontFamily: FONT.semibold }, style]}
-    />
+    >
+      {Children.map(children, joined)}
+    </Text>
   );
 }

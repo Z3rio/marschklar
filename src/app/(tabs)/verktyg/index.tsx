@@ -8,7 +8,7 @@ import { Type } from '../../../ui/Type';
 
 export default function Tools() {
   return (
-    <TabPage title="Verktyg">
+    <TabPage title="Fält">
       <Entry title="Koordinater" text="MGRS, WGS 84 och SWEREF 99. Mät mellan två punkter" href="/verktyg/koordinater"><Grid /></Entry>
       <Entry title="Kompass" text="Grader, streck och kontrabäring" href="/verktyg/kompass"><DialFace size={68} degrees={47} /></Entry>
       <Entry title="Avstånd" text="Räkna ut hur långt bort något är med en kikare" href="/verktyg/avstand"><Reticle /></Entry>

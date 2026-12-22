@@ -14,7 +14,7 @@ export function IconButton({ name, label, onPress }: { name: IconName; label: st
     </Pressable>
   );
 }
-const leave = () => (router.canGoBack() ? router.back() : router.replace('/trana'));
+const leave = () => (router.canGoBack() ? router.back() : router.replace('/idag'));
 
 /** One screen on one ground. `leading` is a back arrow for places and a cross for things you finish. */
 export function Screen({ tone = 'papper', leading, onLeave = leave, trailing, title, footer, scroll = true, children }: {

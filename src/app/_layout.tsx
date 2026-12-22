@@ -27,7 +27,16 @@ export default function RootLayout() {
     <ThemeProvider value={{ ...base, colors: { ...base.colors, primary: c.mark, background: c.paper, card: c.paper, text: c.ink, border: c.line } }}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="pass" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="pass" />
+        <Stack.Screen name="program/[id]" />
+        <Stack.Screen name="krav" />
+        <Stack.Screen name="inryck" />
+        <Stack.Screen name="atlet" />
+        <Stack.Screen name="takt" />
+        <Stack.Screen name="bogdan" />
+        <Stack.Screen name="sok" options={{ animation: 'fade' }} />
+        <Stack.Screen name="dag" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="kor" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="quiz" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="mal" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="resultat" options={{ animation: 'slide_from_bottom' }} />

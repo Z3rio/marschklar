@@ -1,13 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { DECKS, round, type DeckId, type Prompt, type Question } from '../quiz/quiz';
-import { DECK_TONE } from '../quiz/tones';
+import { daily, DECKS, round, type DeckId, type Prompt, type Question } from '../quiz/quiz';
 import { Insignia, Sewn } from '../ranks/Insignia';
 import { useMorsePlayer } from '../signal/useMorsePlayer';
 import { learn } from '../store/state';
 import { snapshot, update } from '../store/store';
 import { Button } from '../ui/controls';
+import { isoDate } from '../ui/format';
 import { FigureView } from '../ui/FigureView';
 import { Icon } from '../ui/Icon';
 import { MorseSign } from '../ui/MorseSign';
@@ -17,14 +17,14 @@ import { Type } from '../ui/Type';
 
 export default function Quiz() {
   const { deck: param } = useLocalSearchParams<{ deck: string }>();
-  const deck = (param in DECKS ? param : 'sv') as DeckId;
+  const deck = (param === 'dagens' || param in DECKS ? param : 'sv') as DeckId | 'dagens';
   return <Round key={deck} deck={deck} />;
 }
 
-function Round({ deck }: { deck: DeckId }) {
-  const tone = DECK_TONE[deck];
-  const c = useTone(tone);
-  const [questions, setQuestions] = useState(() => round(deck, snapshot().known));
+function Round({ deck }: { deck: DeckId | 'dagens' }) {
+  const c = useTone('papper');
+  const deal = () => (deck === 'dagens' ? daily(snapshot().known) : round(deck, snapshot().known));
+  const [questions, setQuestions] = useState(deal);
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [missed, setMissed] = useState<Question[]>([]);
@@ -41,12 +41,13 @@ function Round({ deck }: { deck: DeckId }) {
     if (q.key) update((s) => learn(s, q.key!, right));
   };
   const next = () => {
+    if (deck === 'dagens' && at + 1 === questions.length) update((s) => ({ ...s, daily: isoDate(new Date()) }));
     morse.stop();
     setPicked(null);
     setAt(at + 1);
   };
   const again = () => {
-    setQuestions(round(deck, snapshot().known));
+    setQuestions(deal());
     setMissed([]);
     setAt(0);
   };
@@ -55,7 +56,6 @@ function Round({ deck }: { deck: DeckId }) {
     const right = questions.length - missed.length;
     return (
       <Screen
-        tone={tone}
         leading="close"
         footer={
           <View style={s.pair}>
@@ -84,7 +84,6 @@ function Round({ deck }: { deck: DeckId }) {
   const figures = q.options.some((o) => o.figure);
   return (
     <Screen
-      tone={tone}
       leading="close"
       trailing={<Type variant="value" style={s.count}>{at + 1} av {questions.length}</Type>}
       footer={<View style={!shown && s.hidden} importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}><Button tall label={at + 1 === questions.length ? 'Se resultatet' : 'Nästa fråga'} disabled={!shown} onPress={next} /></View>}

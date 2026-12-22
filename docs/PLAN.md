@@ -8,10 +8,12 @@
 - **Privacy:** no network, accounts, analytics or location, ever. See [PRIVACY.md](PRIVACY.md).
 - **Content:** only openly published official sources, with the source shown in the app. Our own wording and drawings.
   Handbooks are cited and linked, not bundled. Nothing about units, and nothing "learned in service".
-- **Role requirements:** each number is labelled official requirement, official guidance, or unofficial/older.
-  They are never combined into one "ready" score.
-- **Training programmes:** careful progression, with a plain statement that no professional has reviewed them.
-  Sessions use time and effort, because the app cannot measure distance.
+- **Role requirements are a floor, not a goal.** They sort people out and say nothing about who gets a place. They are shown on
+  a page of their own, with whose they are. What to aim for comes from the selection programmes, and even that promises nothing.
+- **Training programmes are the published ones,** never our own. Exercises, repetitions, distances and weights follow the
+  document. The wording is ours. Where a document leaves a gap that the app has to fill, the session says so. A document
+  that the authority has taken down is marked as archived.
+- **The app cannot measure distance,** so a run or march counts up until you say you are done.
 - **I-prov practice:** our own questions with explanations. No copied questions and no predicted score.
 - **Hand signals:** generated images made from written descriptions, each checked against the handbook before use.
 - **Repository:** private for now, public at launch.
@@ -20,7 +22,7 @@
 
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
 2. **Ranks, quizzes and search.** *Done.*
-3. **Training.** Test results, role requirements and an eight-week programme for mönstring, jägarsoldat, amfibiesoldat and röjdykare. *Done.*
+3. **Training.** Thirteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up. *Done.*
 4. **I-prov practice and hand signals.** Number series and figures are done. Vocabulary, spatial reasoning and hand signals remain.
 
 ## When the design and most of the app are done
@@ -52,6 +54,30 @@ These come last, because they need real screenshots.
 | NATO alphabet | nato.int, The NATO phonetic alphabet |
 | Morse | ITU-R M.1677-1 (2009). Å, Ä and Ö are Swedish additions |
 | Ranks and insignia | Försvarsmaktens gradbeteckningar (2024), checked against FFS 2022:4 |
+| Training programmes | Listed with each programme in `src/train/programmes.ts`, and below |
+| Bogdan | Vattenövningspass Bogdan, archived 28 May 2024 |
+| FM-Atlet | Two independent sites with the same rules, and the badge in the uniform regulations of 2009. No official page found |
 | Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
 | Distance and bearing | Verified against PROJ |
 | Coordinates | Verified against PROJ and NGA GEOTRANS, see `scripts/make-geo-fixtures.py` |
+
+## Training programmes: what was found
+
+| Programme | Status |
+|---|---|
+| Inför grundutbildning (12 weeks) and Kom igång (10 weeks), Försvarsmaktens träningsklubb | Service closed, archived data |
+| FJS (16 weeks), K 3 | Removed, archived copy |
+| SOG (24 weeks) | Live. Its strength appendix is archived only |
+| Göteborgs garnison, Amf 4 (8 weeks) | Live |
+| Karlskrona garnison (12 weeks) | Live |
+| Röjdykare, two example weeks | Live |
+| Träna, three levels, Pliktverket and Försvarsmakten 2010 | Live at utbudet.se |
+| Försvarshälsan, A 9 (8 weeks) | Moved, archived copy |
+| BRAK, Hemvärnet | Live |
+
+Known gaps in the documents: the Göteborg programme does not say how long its intervals are, the röjdykare weeks give no sets,
+the SOG appendix uses "30/15" for planks without explaining it and leaves out a dose for one exercise (Balansböj), and
+Karlskrona does not say how often to train.
+
+Not found: a programme for kustjägare, flygbasjägare or K 4. Two more programmes from the training club, "3 pass i veckan"
+(8 weeks) and "Utmanaren" (12 weeks), exist in the same archive and are not in the app.

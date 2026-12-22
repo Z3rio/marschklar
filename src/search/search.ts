@@ -3,6 +3,7 @@ import { read, write, type System } from '../geo/coordinates.ts';
 import { RANKS } from '../ranks/ranks.ts';
 import { ALPHABETS } from '../signal/alphabets.ts';
 import { decodeMorse, encodeMorse, looksLikeMorse, MORSE } from '../signal/morse.ts';
+import { ALL } from '../train/programmes.ts';
 import { GOALS, TESTS } from '../train/tests.ts';
 
 export type Hit = {
@@ -23,6 +24,11 @@ const PAGES: [string, string, string, string][] = [
   ['Morse', 'Text till morse och tillbaka', '/verktyg/morse', 'signal telegrafi'],
   ['Öva grader', 'Quiz', '/lar/grader', 'gradbeteckningar quiz'],
   ['Öva logik', 'Talserier och figurer', '/lar/logik', 'i-prov iprov begåvning mönster'],
+  ['Lägsta krav', 'För ditt mål, och vad de betyder', '/krav', 'krav gräns fystest årligen'],
+  ['FM-Atlet', 'Räkna ut dina poäng', '/atlet', 'atletofficer bänkpress märke'],
+  ['I takt', 'Armhävningar, situps och ryggresningar i takt', '/takt', 'metronom röjdykare prov'],
+  ['Bogdanklockan', 'Vattenövningen med mellantider', '/bogdan', 'röjdykare vatten dykare'],
+  ['Inför inryck', 'Packlista och första dagen', '/inryck', 'packa lumpen checklista gmu inryckning'],
   ['Integritet', 'Vad som sparas, och hur du raderar det', '/installningar', 'säkerhet radera om appen data'],
 ];
 /** Å, ä and ö are letters of their own, but people in a hurry write a and o. */
@@ -75,6 +81,7 @@ export function search(text: string): Hit[] {
     for (const [k, word] of Object.entries(a.words))
       add({ id: `${a.id}${k}`, title: word, text: `${k} i ${a.id === 'sv' ? 'svenska alfabetet' : 'Natos alfabet'}`, href: `/lar/${a.id}`, mark: { glyph: k } }, '');
   for (const g of Object.values(GOALS)) add({ id: g.id, title: g.name, text: `Mål: ${g.about.toLowerCase()}`, href: '/mal', mark: null }, 'krav uttagning');
+  for (const p of ALL) add({ id: `p-${p.id}`, title: p.name, text: `Träningsprogram, ${p.from}`, href: `/program/${p.id}`, mark: null }, `${p.from} träning program`);
   for (const t of Object.values(TESTS)) add({ id: `t-${t.id}`, title: t.name, text: 'Test, skriv in ditt resultat', href: `/resultat?test=${t.id}`, mark: null }, 'test');
   for (const [title, sub, href, words] of PAGES) add({ id: href + title, title, text: sub, href, mark: null }, words);
   hits.push(...found.sort((a, b) => a.order - b.order).map((f) => f.hit));

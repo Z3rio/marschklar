@@ -1,13 +1,13 @@
 import { router, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
-import { Insignia } from '../../ranks/Insignia';
-import { search } from '../../search/search';
-import { Field } from '../../ui/controls';
-import { MorseSign } from '../../ui/MorseSign';
-import { TabPage } from '../../ui/TabPage';
-import { GUTTER, useColors } from '../../ui/theme';
-import { Type } from '../../ui/Type';
+import { Insignia } from '../ranks/Insignia';
+import { search } from '../search/search';
+import { Field } from '../ui/controls';
+import { MorseSign } from '../ui/MorseSign';
+import { Screen } from '../ui/Screen';
+import { useColors } from '../ui/theme';
+import { Type } from '../ui/Type';
 
 const TRY = [
   ['R', 'en bokstav'],
@@ -22,9 +22,9 @@ export default function Search() {
   const [text, setText] = useState('');
   const hits = useMemo(() => search(text), [text]);
   return (
-    <TabPage title="Sök">
-      <View style={s.page}>
-        <Field label="Ord, bokstav, position eller morse" value={text} onChangeText={setText} returnKeyType="search" autoCapitalize="none" />
+    <Screen leading="back" title="Sök">
+      <View>
+        <Field label="Ord, bokstav, position eller morse" autoFocus value={text} onChangeText={setText} returnKeyType="search" autoCapitalize="none" />
         {!text.trim() && (
           <View style={s.list}>
             <Type variant="heading">Prova</Type>
@@ -63,11 +63,10 @@ export default function Search() {
           ))}
         </View>
       </View>
-    </TabPage>
+    </Screen>
   );
 }
 const s = StyleSheet.create({
-  page: { padding: GUTTER },
   list: { marginTop: 22 },
   row: { minHeight: 58, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1 },
   mark: { width: 84 },

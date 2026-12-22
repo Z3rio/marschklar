@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DECKS, mastered, question, ROUND, round, type DeckId } from '../src/quiz/quiz.ts';
+import { daily, DECKS, mastered, question, ROUND, round, type DeckId } from '../src/quiz/quiz.ts';
 import { puzzle } from '../src/quiz/logic.ts';
 import { describe, RANKS } from '../src/ranks/ranks.ts';
 import { search } from '../src/search/search.ts';
@@ -54,4 +54,8 @@ test('search answers directly and finds pages', () => {
   assert.equal(search('34V CL 33035 80767').length, 2);
   assert.equal(titles('Lisa vid bron')[0], 'Bokstavera Lisa vid bron');
   for (const q of ['', ' ', '-', '.', '°', '999999', '((', '\\', '🙂']) assert.doesNotThrow(() => search(q));
+});
+test('the daily five come from every subject', () => {
+  const kinds = daily({}, seeded(7)).map((q) => q.key?.split(':')[0] ?? 'logik');
+  assert.deepEqual(kinds.sort(), ['grader', 'logik', 'morse', 'nato', 'sv']);
 });

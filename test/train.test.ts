@@ -1,17 +1,24 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { currentWeek, week, WEEKS, type Days } from '../src/train/programme.ts';
+import { addResult, chooseGoal, EMPTY, follow, latest, learn, markDone, parseState, toggleTick, unmark } from '../src/store/state.ts';
+import { atlet } from '../src/train/atlet.ts';
+import { atBeat, LONGEST } from '../src/train/beat.ts';
+import { MOMENTS, POOLS, type Pool } from '../src/train/bogdan.ts';
+import { LISTS } from '../src/train/inryck.ts';
+import { aimsNow, ALL, finalAims, findSession, forGoal, PROGRAMMES, weekOf } from '../src/train/programmes.ts';
+import { daysUntil, fits, now, totals } from '../src/train/progress.ts';
+import type { Phase } from '../src/train/session.ts';
 import { GOALS, reached, TESTS } from '../src/train/tests.ts';
-import { begin, pause, resume, skip, tick } from '../src/train/timer.ts';
-import { addResult, EMPTY, latest, learn, parseState } from '../src/store/state.ts';
+import { begin, isRunning, pause, resume, skip, tick } from '../src/train/timer.ts';
+import { tipFor, TIPS } from '../src/train/tips.ts';
 
-const phases = [
+const list: Phase[] = [
   { kind: 'time', title: 'a', seconds: 10, hint: '' },
   { kind: 'time', title: 'b', seconds: 5, hint: '' },
-  { kind: 'reps', title: 'c', reps: 8, hint: '' },
-  { kind: 'time', title: 'd', seconds: 5, hint: '' },
-] as const;
-const list = [...phases];
+  { kind: 'reps', title: 'c', reps: '8', hint: '' },
+  { kind: 'open', title: 'd', goal: '400 m', seconds: 100, hint: '' },
+  { kind: 'time', title: 'e', seconds: 60, half: true, rest: true, hint: '' },
+];
 
 test('the timer follows the clock, even after a long sleep', () => {
   let t = begin(list, 0);
@@ -19,46 +26,139 @@ test('the timer follows the clock, even after a long sleep', () => {
   assert.deepEqual([tick(list, t, 12000).index, tick(list, t, 12000).left], [1, 3000]);
   t = tick(list, t, 999_999);
   assert.equal(t.index, 2, 'repetitions wait for the user');
-  t = skip(list, t, 1_000_000);
-  assert.equal(tick(list, t, 1_005_000).finished, true);
+});
+test('an open step counts up until you say so, and the rest is half as long', () => {
+  let t = skip(list, { ...begin(list, 0), index: 2 }, 1000);
+  assert.equal(tick(list, t, 81_000).left, 80_000);
+  t = pause(tick(list, t, 81_000), 81_000);
+  assert.equal(isRunning(t), false);
+  assert.equal(tick(list, t, 500_000).left, 80_000, 'a pause does not count');
+  t = resume(list, t, 500_000);
+  t = skip(list, t, 510_000);
+  assert.deepEqual(t.laps, [{ index: 3, ms: 90_000 }]);
+  assert.equal(t.left, 45_000);
+  assert.equal(tick(list, t, 555_000).finished, true);
 });
 test('a pause keeps the time that was left', () => {
   const paused = pause(begin(list, 0), 4000);
   assert.equal(tick(list, paused, 900_000).left, 6000);
   assert.equal(tick(list, resume(list, paused, 900_000), 901_000).left, 5000);
 });
-test('every week has the chosen number of sessions with unique keys, and finite lengths', () => {
-  for (const days of [3, 4, 5] as Days[])
-    for (const hard of [false, true])
-      for (let w = 0; w < WEEKS * 2; w++) {
-        const s = week(w, days, hard);
-        assert.equal(s.length, days);
-        assert.equal(new Set(s.map((x) => x.key)).size, days);
-        for (const x of s) assert.ok(x.minutes >= 10 && x.minutes <= 110, `${x.title} ${x.minutes}`);
+
+test('every week of every programme has sessions that can be found again and run to the end', () => {
+  for (const p of ALL)
+    for (let w = 1; w <= (p.weeks || 3); w++) {
+      const week = weekOf(p, w);
+      assert.ok(week.length >= 2, `${p.id} ${w}`);
+      assert.equal(new Set(week.map((x) => x.key)).size, week.length);
+      for (const x of week) {
+        assert.equal(findSession(x.key)!.session.title, x.title);
+        assert.ok(x.minutes >= 2 && x.minutes <= 260, `${x.key} ${x.minutes}`);
+        assert.ok(x.phases.length && x.groups.every((g) => g.rows.length), x.key);
+        assert.doesNotMatch(JSON.stringify(x), /undefined|NaN|null/, x.key);
+        let t = begin(x.phases, 0);
+        for (let i = 0; !t.finished; i++) t = skip(x.phases, t, i * 60_000);
       }
+    }
+  for (const bad of ['', 'fjs', 'fjs:0:p1', 'fjs:17:p1', 'fjs:x:p1', 'fjs:1:p9', '0-int', 'nope:1:p1']) assert.equal(findSession(bad), null, bad);
 });
-test('the week moves on when every session is done', () => {
-  const done = week(0, 4, false).map((s) => s.key);
-  assert.equal(currentWeek(done.slice(1), 4, false), 0);
-  assert.equal(currentWeek(done, 4, false), 1);
-});
-test('strength work follows the best result', () => {
-  const chins = week(0, 5, true, { chins: 10 }).flatMap((s) => s.phases).find((p) => p.title === 'Chins')!;
-  assert.equal(chins.kind === 'reps' && chins.reps, 6);
-});
-test('goals point at tests that exist, and every number has a source', () => {
-  for (const g of Object.values(GOALS)) {
-    for (const t of g.targets) assert.ok(TESTS[t.test]);
-    if (g.targets.some((t) => t.value !== null)) assert.ok(g.sources.length);
+test('the programmes say what the documents say', () => {
+  const s = (key: string) => findSession(key)!.session;
+  assert.deepEqual(s('fjs:14:p5').march, { km: 15, kg: 20 });
+  assert.deepEqual(s('sog:21:p5').march, { km: 18, kg: 20 });
+  assert.deepEqual(s('amf4:6:m2').march, { km: 20, kg: 20 });
+  assert.deepEqual(s('infor-gu:9:m1').march, { km: 10, kg: 15 });
+  assert.equal(s('fjs:10:p1').title, 'Distans 20 km');
+  assert.equal(s('fjs:12:p3').phases.filter((p) => p.kind === 'open' && p.hard).length, 15);
+  // Chins and dips take turns with 45 seconds of rest, everything else has a minute.
+  const strength = s('fjs:1:p2').phases;
+  const at = strength.findIndex((p) => p.title === 'Chins');
+  assert.deepEqual([strength[at + 1], strength[at + 2]].map((p) => [p!.title, p!.kind === 'time' && p!.seconds]), [['Vila', 45], ['Dips', false]]);
+  assert.equal(PROGRAMMES.fjs.periods.length, 6);
+  for (const p of ALL.filter((x) => x.weeks)) {
+    assert.equal(p.periods[0]!.from, 1);
+    assert.equal(p.periods.at(-1)!.to, p.weeks);
+    p.periods.slice(1).forEach((x, i) => assert.equal(x.from, p.periods[i]!.to + 1, p.id));
   }
-  assert.ok(reached(TESTS.lopning3, 800, 825) && !reached(TESTS.lopning3, 830, 825));
-  assert.ok(reached(TESTS.chins, 5, 5) && !reached(TESTS.chins, 4, 5));
 });
+test('every goal has a programme that starts at the beginning, and no lowest level is ever an aim', () => {
+  for (const g of Object.values(GOALS)) {
+    assert.ok(forGoal(g.id).length && g.sources.length);
+    for (const f of g.floor) {
+      const aims = forGoal(g.id).filter((p) => p.goals[0] === g.id).flatMap((p) => finalAims(p)).filter((a) => a.test === f.test);
+      for (const a of aims) if (f.test !== 'step') assert.ok(reached(TESTS[f.test], a.n!, f.value) && a.n !== f.value, `${g.id} ${f.test}`);
+    }
+  }
+  assert.equal(forGoal('jagare')[0]!.id, 'fjs');
+  assert.equal(aimsNow(PROGRAMMES.fjs, 5)!.to, 10, 'a week of rest looks ahead');
+  for (const p of ALL) for (const a of p.periods.flatMap((x) => x.aims ?? [])) assert.equal(!!a.test, a.n !== undefined, a.label);
+});
+
+test('the next session, the end of a week and the end of the programme', () => {
+  let s = follow(EMPTY, 'fjs', 16);
+  assert.equal(s.goal, 'jagare');
+  assert.equal(now(s).next!.key, 'fjs:16:p1');
+  for (const x of now(s).sessions) s = markDone(s, x.key, '2026-12-22');
+  assert.equal(now(s).next, null);
+  assert.equal(now(s).last, true);
+  assert.equal(now(unmark(s, 'fjs:16:p2')).next!.key, 'fjs:16:p2');
+  assert.equal(now(follow(EMPTY, 'trana1', 40)).last, false);
+});
+test('a new goal keeps a programme that leads there and replaces one that does not', () => {
+  const base = follow(EMPTY, 'infor-gu', 4);
+  assert.deepEqual([chooseGoal(base, 'jagare').programme, chooseGoal(base, 'jagare').week], ['infor-gu', 4]);
+  assert.deepEqual([chooseGoal(base, 'sog').programme, chooseGoal(base, 'sog').week], ['sog', 1]);
+  assert.equal(chooseGoal(EMPTY, 'monstring').programme, 'infor-gu');
+});
+test('totals add up, and unknown sessions are ignored', () => {
+  const s = ['fjs:14:p5', 'infor-gu:1:m1', 'gone:1:x'].reduce((a, k) => markDone(a, k, '2026-12-22'), EMPTY);
+  assert.deepEqual([totals(s).km, totals(s).kg], [21, 20]);
+});
+test('whether the programme fits before the day', () => {
+  assert.equal(daysUntil('2027-03-29', '2027-03-27'), 2);
+  assert.match(fits(PROGRAMMES.fjs, 1, 16 * 7), /precis/);
+  assert.match(fits(PROGRAMMES.fjs, 1, 16 * 7 - 1), /hinns inte/);
+  assert.match(fits(PROGRAMMES.fjs, 10, 100), /till godo/);
+});
+
+test('FM-Atlet counts as in the published examples', () => {
+  assert.deepEqual(atlet('herr', 47 * 60 + 59, 180, 22), { points: 11, grade: 1 });
+  assert.deepEqual(atlet('herr', 40 * 60, 75, 10), { points: 105, grade: 3 });
+  assert.deepEqual(atlet('dam', 48 * 60, 45, 1), { points: 82, grade: 3 });
+  assert.equal(atlet('herr', 60 * 60, 40, 1).grade, null);
+});
+test('the times of Bogdan only grow, and the aim is between good and required', () => {
+  for (const pool of ['16', '12'] as Pool[]) {
+    const splits = MOMENTS.flatMap((m) => (m.split[pool] ? [m.split[pool]] : []));
+    splits.slice(1).forEach(([good, need], i) => assert.ok(good > splits[i]![0] && need > splits[i]![1] && good < need));
+    const [good, need] = splits.at(-1)!;
+    assert.ok(POOLS[pool].aim > good && POOLS[pool].aim < need);
+  }
+  assert.equal(MOMENTS.at(-1)!.split[16]![1], GOALS.rojdyk.floor.find((f) => f.test === 'bogdan')!.value);
+});
+test('fifty beats a minute is twenty-five repetitions', () => {
+  assert.deepEqual(atBeat(0), { reps: 0, down: true });
+  assert.equal(atBeat(60_000).reps, 25);
+  assert.equal(atBeat(9e9).reps, LONGEST);
+});
+test('one tip a day, and a checklist without duplicates', () => {
+  assert.equal(new Set(TIPS.map((_, i) => tipFor(`2027-01-${String(i + 1).padStart(2, '0')}`))).size, TIPS.length);
+  const ids = LISTS.flatMap((l) => l.items.map(([id]) => id));
+  assert.equal(new Set(ids).size, ids.length);
+});
+
 test('saved data survives a round trip, and broken data never crashes', () => {
-  const s = learn(addResult(EMPTY, 'chins', 4, '2026-12-22'), 'sv:A', true);
+  let s = learn(addResult(follow(EMPTY, 'fjs', 7), 'chins', 4, '2026-12-22'), 'sv:A', true);
+  s = { ...toggleTick(markDone(s, 'fjs:7:p1', '2026-12-22'), 'p-id'), date: '2027-05-01', daily: '2026-12-22' };
   assert.deepEqual(parseState(JSON.stringify(s)), s);
-  for (const bad of [null, '', '{', 'null', '[]', '7', '{"results":{"chins":7}}', '{"results":{"chins":[null]},"known":5,"done":[1]}'])
+  for (const bad of [null, '', '{', 'null', '[]', '7', '{"results":{"chins":7}}', '{"results":{"chins":[null]},"known":5,"done":[1,null]}', '{"week":-3,"date":"igår","ticks":[7],"programme":"x"}'])
     assert.deepEqual(parseState(bad), EMPTY, String(bad));
+  assert.equal(parseState('{"programme":"fjs","week":99}').week, 16);
+});
+test('data from the first version keeps goal, results and what you know', () => {
+  const old = parseState('{"goal":"jagare","days":4,"done":["0-int","0-s1"],"results":{"lopning10":[{"v":3030,"d":"2026-12-10"}]},"known":{"sv:A":2},"sound":false}');
+  assert.deepEqual([old.goal, old.done, old.results.lopning10![0]!.v, old.known['sv:A'], old.sound], ['jagare', [], 3030, 2, false]);
+  assert.equal(now(old).programme.id, 'fjs');
 });
 test('one result for each day, newest last', () => {
   const s = addResult(addResult(EMPTY, 'chins', 4, '2026-12-22'), 'chins', 5, '2026-12-22');

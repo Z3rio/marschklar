@@ -9,6 +9,7 @@ const PLACES: Record<GoalId, { day: SceneId; winter: SceneId; dark: SceneId }> =
   jagare: { day: 'fells', winter: 'abisko', dark: 'dusk' },
   amfibie: { day: 'skerries', winter: 'skerries', dark: 'lake' },
   rojdyk: { day: 'river', winter: 'ice', dark: 'lake' },
+  sog: { day: 'fells', winter: 'abisko', dark: 'dusk' },
 };
 /** A phone in dark mode always gets the dark picture. */
 export function sceneFor(goal: GoalId, now: Date, darkMode: boolean): SceneId {

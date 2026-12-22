@@ -1,34 +1,50 @@
+import { forGoal, PROGRAMMES, type ProgrammeId } from '../train/programmes.ts';
 import { GOALS, TESTS, type GoalId, type TestId } from '../train/tests.ts';
-import type { Days } from '../train/programme.ts';
 
 export type Entry = { v: number; d: string };
 export type State = {
   goal: GoalId | null;
-  days: Days;
-  done: string[];
+  programme: ProgrammeId | null;
+  week: number;
+  /** The day you muster, join up or are selected. */
+  date: string | null;
+  done: { k: string; d: string }[];
   results: Partial<Record<TestId, Entry[]>>;
   /** How well each quiz item is known, 0 to 3. */
   known: Record<string, number>;
+  /** The last day the daily questions were answered. */
+  daily: string | null;
+  /** What is packed and done before joining up. */
+  ticks: string[];
   sound: boolean;
 };
-export const EMPTY: State = { goal: null, days: 4, done: [], results: {}, known: {}, sound: true };
+export const EMPTY: State = { goal: null, programme: null, week: 1, date: null, done: [], results: {}, known: {}, daily: null, ticks: [], sound: true };
 
-/** Reads saved text. Anything unreadable is dropped rather than crashing the app. */
+const DAY = /^\d{4}-\d\d-\d\d$/;
+const day = (x: unknown) => (typeof x === 'string' && DAY.test(x) ? x : null);
+
+/** Reads saved text, also from older versions. Anything unreadable is dropped rather than crashing the app. */
 export function parseState(text: string | null): State {
   if (!text) return EMPTY;
   try {
     const s = JSON.parse(text) as Partial<State>;
     const results: State['results'] = {};
     for (const id of Object.keys(TESTS) as TestId[]) {
-      const list = s.results?.[id]?.filter((e) => Number.isFinite(e?.v) && /^\d{4}-\d\d-\d\d$/.test(e?.d));
+      const list = s.results?.[id]?.filter((e) => Number.isFinite(e?.v) && DAY.test(e?.d));
       if (list?.length) results[id] = list;
     }
+    const programme = s.programme && s.programme in PROGRAMMES ? s.programme : null;
+    const week = Number.isInteger(s.week) && s.week! >= 1 ? s.week! : 1;
     return {
       goal: s.goal && s.goal in GOALS ? s.goal : null,
-      days: s.days === 3 || s.days === 5 ? s.days : 4,
-      done: Array.isArray(s.done) ? s.done.filter((k) => typeof k === 'string') : [],
+      programme,
+      week: programme && PROGRAMMES[programme].weeks ? Math.min(week, PROGRAMMES[programme].weeks) : week,
+      date: day(s.date),
+      done: Array.isArray(s.done) ? s.done.filter((x) => typeof x?.k === 'string' && day(x.d)) : [],
       results,
       known: Object.fromEntries(Object.entries(s.known ?? {}).filter(([, v]) => v === 1 || v === 2 || v === 3)),
+      daily: day(s.daily),
+      ticks: Array.isArray(s.ticks) ? s.ticks.filter((x) => typeof x === 'string') : [],
       sound: s.sound !== false,
     };
   } catch {
@@ -36,13 +52,24 @@ export function parseState(text: string | null): State {
   }
 }
 
+/** A new goal brings its own programme, unless the one you follow leads there too. */
+export function chooseGoal(s: State, goal: GoalId): State {
+  if (s.programme && PROGRAMMES[s.programme].goals.includes(goal)) return { ...s, goal };
+  return { ...s, goal, programme: forGoal(goal)[0]!.id, week: 1 };
+}
+export const follow = (s: State, programme: ProgrammeId, week = 1): State => ({ ...s, programme, week, goal: s.goal ?? PROGRAMMES[programme].goals[0]! });
+
+export const isDone = (s: State, key: string) => s.done.some((x) => x.k === key);
+/** Four hundred sessions is more than two years of training, and keeps the saved text small. */
+export const markDone = (s: State, k: string, d: string): State => ({ ...s, done: [...s.done.filter((x) => x.k !== k), { k, d }].slice(-400) });
+export const unmark = (s: State, k: string): State => ({ ...s, done: s.done.filter((x) => x.k !== k) });
+export const toggleTick = (s: State, id: string): State => ({ ...s, ticks: s.ticks.includes(id) ? s.ticks.filter((x) => x !== id) : [...s.ticks, id] });
+
 export const addResult = (s: State, id: TestId, v: number, d: string): State => ({
   ...s,
   results: { ...s.results, [id]: [...(s.results[id] ?? []).filter((e) => e.d !== d), { v, d }].slice(-12) },
 });
 export const latest = (s: State, id: TestId) => s.results[id]?.at(-1);
-export const latestValues = (s: State) =>
-  Object.fromEntries(Object.entries(s.results).map(([id, list]) => [id, list.at(-1)!.v])) as Partial<Record<TestId, number>>;
 export const learn = (s: State, key: string, right: boolean): State => ({
   ...s,
   known: { ...s.known, [key]: right ? Math.min(3, (s.known[key] ?? 0) + 1) : 0 },

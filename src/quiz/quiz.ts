@@ -107,3 +107,9 @@ export function round(deck: DeckId, known: Record<string, number>, r: Random = M
 /** An item counts as known after two right answers in a row. */
 export const mastered = (deck: DeckId, known: Record<string, number>) =>
   DECKS[deck].keys.filter((k) => (known[`${deck}:${k}`] ?? 0) >= 2).length;
+
+/** Five questions from everything, the least known first, and one that is always new. */
+export function daily(known: Record<string, number>, r: Random = Math.random): Question[] {
+  const four = (['sv', 'nato', 'morse', 'grader'] as const).map((deck) => round(deck, known, r)[0]!);
+  return shuffle([...four, logic(r)], r);
+}

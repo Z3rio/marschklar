@@ -11,8 +11,12 @@ Marschklar is a hobby project. It has no connection to Försvarsmakten or Plikt-
 
 ## What works today
 
-- Train for mönstring, jägarsoldat, amfibiesoldat or röjdykare: an eight-week programme with a timer that guides each session
-- Log test results next to published requirements, with the source and what each number means
+- Follow the training programmes that Försvarsmakten and Pliktverket have published themselves: before basic training, for
+  amfibie, röjdykare, fallskärmsjägare (FJS) and special forces (SOG). Thirteen in all, several of them hard to find today
+- See every session before you start, then let the timer guide you through it, by time, repetitions or distance
+- Aim for the programme's own goals. The lowest requirements are shown apart, with what they do and do not mean
+- Try yourself: push-ups to the beat used in tests, the Bogdan water exercise with split times, and FM-Atlet points
+- Pack for the first day, and count down to it
 - Practise ranks, both alphabets, Morse, number series and figures. Items you miss come back sooner
 - Search everything offline. Type a position, a bearing or Morse and get the answer directly
 - Convert between MGRS, WGS 84 and SWEREF 99 TM, and see where the point lies in its 100 km square
