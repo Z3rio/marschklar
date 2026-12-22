@@ -1,0 +1,11 @@
+{
+  "cli": { "version": ">=28.0.0", "appVersionSource": "remote", "requireCommit": true },
+  "build": {
+    "production": {
+      "node": "22.18.0",
+      "distribution": "store",
+      "autoIncrement": true
+    }
+  },
+  "submit": { "production": { "ios": { "ascAppId": "6850866555", "language": "sv" } } }
+}

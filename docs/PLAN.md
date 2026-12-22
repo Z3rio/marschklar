@@ -50,7 +50,7 @@ These come last, because they need real screenshots.
 - [ ] Check every requirement in `src/train/tests.ts` again. No minimum values for conscripts are published, apart from
       the jägar test. The jägarsoldat and amfibiesoldat figures are for employed soldiers, and the app says so.
 - [ ] Read the criticism of earlier apps on r/sverigesforsvarsmakt and check it off
-- [ ] The final app identifier, which cannot change after release (now `com.z3rio.marschklar`)
+- [x] The app identifier: `se.zerio.marschklar`. It cannot change once a build is with Apple
 - [ ] Search the Git history for anything that should not be public
 
 ## Sources
