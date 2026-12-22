@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://marschklar.vercel.app"><strong>Website</strong></a> ·
   <a href="#train">Train</a> ·
   <a href="#learn">Learn</a> ·
   <a href="#in-the-field">In the field</a> ·
@@ -25,7 +26,7 @@
 
 ## Train
 
-<img src="docs/readme/train.webp" alt="A sixteen-week programme for ranger selection, a session running with 9:43 left of the warm-up, and the list of exercises in that session.">
+<img src="docs/readme/train.webp" alt="The choice of goal, with a photograph for each, a session running with 9:43 left of the warm-up, and the list of exercises in that session.">
 
 **Programmes that Försvarsmakten and its own units have published.** For basic training, the amphibious corps, clearance divers,
 airborne rangers (FJS) and special forces (SOG). There are thirteen, and several had disappeared from the web.
@@ -143,5 +144,7 @@ The app is written in TypeScript with [Expo](https://expo.dev) and React Native.
 The code is [GPL-3.0](LICENSE), and the texts and drawings are [CC BY-SA 4.0](LICENSE-CONTENT.md). Use it, change it and share
 it, as long as what you share stays just as open.
 
-The photographs are from Wikimedia Commons, also under CC BY-SA. The pictures on this page show a lake by Robin Stumm, the fells
-by Samiland and a forest at dusk by Gunnar Creutz. [All credits](THIRD_PARTY.md).
+The photographs are from Wikimedia Commons, under CC BY-SA or in the public domain. The pictures on this page show a lake by
+Robin Stumm, the fells by Samiland and a forest at dusk by Gunnar Creutz, and in the app a ranger by Reece Heck, a combat boat
+by Jackson Kirkiewicz and a barracks room by I99pema. The pictures of soldiers do not mean that any armed forces endorse
+Marschklar. [All credits](THIRD_PARTY.md).

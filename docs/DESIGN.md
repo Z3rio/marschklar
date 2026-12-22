@@ -1,12 +1,12 @@
-# Design: real places
+# Design: real places, real people
 
 ![Screens](readme/hero.webp)
 
 Marschklar should feel like Sweden early in the morning, not like an app template. Three things carry that:
 
-- **Photographs of real Swedish places.** Each goal has its own country: ice for mönstring, the fells for jägarsoldat,
-  the outer archipelago for amfibiesoldat, a forest lake for röjdykare,
-  mountain birch in winter for special forces. The home screen follows the season and the light.
+- **Photographs from Sweden.** Each goal shows what it leads to: a ranger in the forest, a combat boat, divers, special
+  forces in a raft or a Hercules. Mönstring has the country itself, and there the home screen follows the season. Every
+  goal follows the light.
   The sun is worked out from the date for the middle of Sweden (`src/scene/daylight.ts`), because the app never knows
   where you are. A phone in dark mode always gets the dark picture.
 - **One thing to do today.** The home screen leads with the next session and a button to start it. Below it: the week, what
@@ -31,5 +31,6 @@ Rules that follow:
   Nothing may claim or suggest to be from Försvarsmakten. Real insignia are shown only as facts to learn.
 
 The photographs are cropped and graded by `scripts/make-photos.py`. They came from different photographers, so replacing
-them with one set taken for the app would be an improvement. Any new picture needs a licence we can pass on, and must not
-show a recognisable person, a military site or anything that gives away where a unit trains.
+them with one set taken for the app would be an improvement. Any new picture needs a licence we can pass on. Pictures of
+soldiers must already be published by the armed forces that took them, must not show a recognisable face, and must not read
+as an endorsement. Försvarsmakten's own pictures may not be used without permission.

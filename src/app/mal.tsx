@@ -22,11 +22,11 @@ export default function PickGoal() {
   const keeps = state.programme && PROGRAMMES[state.programme].goals.includes(goal);
   const programme = keeps ? PROGRAMMES[state.programme!] : forGoal(goal)[0]!;
   const foot = 196 + Math.max(bottom, 12);
-  // The five places fill what is left above the footer, and scroll when they cannot.
-  const band = Math.max(112, (height - foot - top - 84) / 5);
+  // High enough to show who is in each picture. The list scrolls.
+  const band = Math.max(width * 0.44, (height - foot - top - 84) / 5);
   return (
     <View style={{ flex: 1, backgroundColor: c.paper }}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <ScrollView bounces={false} overScrollMode="never" accessibilityRole="radiogroup">
         {Object.values(GOALS).map((g, i) => {
           const on = g.id === goal;

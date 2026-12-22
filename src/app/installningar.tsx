@@ -10,7 +10,7 @@ const PARTS = [
   ['Inget nät', 'Appen skickar och hämtar ingenting. På Android saknar den behörighet att använda internet. På iPhone kan du själv kontrollera det under Inställningar, Integritet och säkerhet, Appintegritetsrapport.'],
   ['Det här sparas', 'Ditt mål, programmet och veckan, datumet du tränar mot, passen du har gjort, dina resultat, packlistan och vilka frågor du kan. Allt ligger krypterat i telefonen och följer inte med i säkerhetskopior.'],
   ['Det här sparas inte', 'Det du skriver i rapporter och order, det du bockar av i fältlistorna, och koordinater. Det försvinner när du lämnar sidan. Skriv ändå aldrig riktiga lägen, namn eller förband i en privat telefon.'],
-  ['Ingen position', 'Appen frågar aldrig var du är. Bilderna följer årstiden och ljuset, men det räknas bara ut från datumet. Koordinater skriver du in själv, och de sparas inte.'],
+  ['Ingen position', 'Appen frågar aldrig var du är. Bilderna följer ljuset och ibland årstiden, men det räknas bara ut från datumet. Koordinater skriver du in själv, och de sparas inte.'],
   ['Källor', 'Uppgifterna kommer från öppet publicerade dokument. Källan står där uppgiften visas. Träningsprogrammen är omskrivna med våra egna ord och har inte granskats av den som gjorde dem. Länkarna öppnas i din webbläsare, utanför appen.'],
   ['Fristående', 'Marschklar är ett hobbyprojekt och har ingen koppling till Försvarsmakten eller Plikt- och prövningsverket.'],
 ] as const;
@@ -18,11 +18,14 @@ const PARTS = [
 const PHOTOS = [
   ['Skymning på Mösseberg', 'Gunnar Creutz', 'CC BY-SA 4.0'],
   ['På Mälarens is', 'Yousef Tavakoli', 'CC BY-SA 4.0'],
-  ['Lájtávrre, Sarek', 'Samiland', 'CC BY-SA 4.0'],
-  ['Abisko om vintern', 'Silverkey (Mickaël Delcey)', 'CC BY-SA 4.0'],
-  ['Landsort i dimma', 'LenHen01', 'CC BY-SA 4.0'],
   ['Dimma över Svartälven', 'Leonhard Lenz', 'CC BY-SA 4.0'],
-  ['Skogssjö i dimma', 'Robin Stumm', 'CC BY-SA 3.0'],
+  ['Logement', 'I99pema', 'fri att använda'],
+  ['Jägare från K 3', 'Reece Heck, U.S. Army National Guard', 'fri att använda'],
+  ['Stridsbåt 90 rakt framifrån', 'Paul Ortiz, U.S. Marine Corps', 'fri att använda'],
+  ['Stridsbåt 90 i en sväng', 'Jackson Kirkiewicz, U.S. Marine Corps', 'fri att använda'],
+  ['Kustjägare övar dykning', 'Frank Sepulveda Torres, U.S. Marine Corps', 'fri att använda'],
+  ['Specialförband i gummibåt', 'Matthew Young, U.S. Navy', 'fri att använda'],
+  ['Specialförband i en Hercules', 'Patrik Orcutt', 'fri att använda'],
 ] as const;
 
 export default function Settings() {
@@ -44,7 +47,7 @@ export default function Settings() {
         ))}
         <View>
           <Type variant="heading">Fotografierna</Type>
-          <Type style={s.text}>Alla är tagna i Sverige och kommer från Wikimedia Commons. Vi har beskurit dem och ändrat ljus och färg.</Type>
+          <Type style={s.text}>Alla är tagna i Sverige eller på Östersjön och kommer från Wikimedia Commons. Vi har beskurit dem och ändrat ljus och färg. Bilderna på soldater togs av amerikanska militärfotografer under övningar. Det betyder inte att det amerikanska försvaret, Försvarsmakten eller någon på bilderna står bakom appen.</Type>
           {PHOTOS.map(([title, by, licence]) => <Type key={title} variant="small" color="muted" style={s.text}>{title}. {by}, {licence}</Type>)}
         </View>
         <Button quiet label="Radera allt som sparats" onPress={ask} />
