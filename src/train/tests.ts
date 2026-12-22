@@ -27,7 +27,8 @@ export const TESTS: Record<TestId, Test> = {
   simning: { id: 'simning', name: 'Simning', unit: 'meter', start: 200, step: 25, how: 'Så långt du kan utan att vila. Öva aldrig ensam i vatten, och hyperventilera aldrig: du kan bli medvetslös och drunkna.' },
 };
 
-export type Target = { test: TestId; value: number | null; detail?: string };
+/** `whose` says who the level applies to, and is always shown beside it. */
+export type Target = { test: TestId; value: number | null; detail?: string; whose?: string };
 export type GoalId = 'monstring' | 'jagare' | 'amfibie' | 'rojdyk';
 /** The label says what the numbers are: a requirement, a level for employed soldiers, or our own suggestion. */
 export type Goal = { id: GoalId; name: string; toward: string; about: string; label: string; targets: Target[]; sources: Source[] };
@@ -50,12 +51,12 @@ export const GOALS: Record<GoalId, Goal> = {
     id: 'jagare', name: 'Jägarsoldat', toward: 'Mot jägarsoldat', about: 'Lång löpning, tung packning',
     label: 'Kravnivå 4 för anställda vid K3. Ingen garanti, och inte ett krav för värnpliktiga.',
     targets: [
-      { test: 'lopning10', value: 2880 },
-      { test: 'marklyft', value: 15, detail: '80 kg' },
-      { test: 'rygg', value: 90 },
-      { test: 'step', value: 75, detail: '20 kg' },
-      { test: 'dips', value: 10 },
-      { test: 'chins', value: 5 },
+      { test: 'lopning10', value: 2880, whose: 'Anställda, K3' },
+      { test: 'marklyft', value: 15, detail: '80 kg', whose: 'Anställda, K3' },
+      { test: 'rygg', value: 90, whose: 'Anställda, K3' },
+      { test: 'step', value: 75, detail: '20 kg', whose: 'Anställda, K3' },
+      { test: 'dips', value: 10, whose: 'Anställda, K3' },
+      { test: 'chins', value: 5, whose: 'Anställda, K3' },
     ],
     sources: [
       {
@@ -71,8 +72,8 @@ export const GOALS: Record<GoalId, Goal> = {
     id: 'amfibie', name: 'Amfibiesoldat', toward: 'Mot amfibiesoldat', about: 'Vattenvana, styrka och löpning',
     label: 'Simning 400 m gäller anställda vid Amf 4. Steptestet är från jägartestet, som gäller mer krävande utbildningar. Resten är våra mätpunkter.',
     targets: [
-      { test: 'simning', value: 400 },
-      { test: 'step', value: 75, detail: '20 kg' },
+      { test: 'simning', value: 400, whose: 'Anställda, Amf 4' },
+      { test: 'step', value: 75, detail: '20 kg', whose: 'Jägartestet' },
       { test: 'lopning3', value: null },
       { test: 'armhavningar', value: null },
       { test: 'chins', value: null },
@@ -91,14 +92,14 @@ export const GOALS: Record<GoalId, Goal> = {
     id: 'rojdyk', name: 'Röjdykare', toward: 'Mot röjdykare', about: 'Allround, med mycket vatten',
     label: 'Krav vid utökad mönstring. Fler prov ingår, bland annat i vatten och tryckkammare.',
     targets: [
-      { test: 'lopning3', value: 825 },
-      { test: 'simning', value: 400 },
-      { test: 'step', value: 75, detail: '20 kg' },
-      { test: 'chins', value: 5 },
-      { test: 'dips', value: 8 },
-      { test: 'armhavningar', value: 35 },
-      { test: 'situps', value: 40 },
-      { test: 'ryggres', value: 40 },
+      { test: 'lopning3', value: 825, whose: 'Utökad mönstring' },
+      { test: 'simning', value: 400, whose: 'Utökad mönstring' },
+      { test: 'step', value: 75, detail: '20 kg', whose: 'Utökad mönstring' },
+      { test: 'chins', value: 5, whose: 'Utökad mönstring' },
+      { test: 'dips', value: 8, whose: 'Utökad mönstring' },
+      { test: 'armhavningar', value: 35, whose: 'Utökad mönstring' },
+      { test: 'situps', value: 40, whose: 'Utökad mönstring' },
+      { test: 'ryggres', value: 40, whose: 'Utökad mönstring' },
     ],
     sources: [
       {

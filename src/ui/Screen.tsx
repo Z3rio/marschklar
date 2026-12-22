@@ -78,6 +78,6 @@ const s = StyleSheet.create({
   bar: { height: 52, paddingHorizontal: GUTTER - 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   icon: { width: 46, height: 46, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.5 },
-  title: { marginTop: 4, marginBottom: 14 },
+  title: { marginTop: 10, marginBottom: 16 },
   footer: { paddingHorizontal: GUTTER, paddingTop: 8 },
 });

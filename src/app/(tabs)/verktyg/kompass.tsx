@@ -20,7 +20,7 @@ export default function Compass() {
     return `${formatBearing(v, id)}${short === '°' ? '' : ' '}${short}`;
   };
   return (
-    <Screen tone="aker" leading="back" title="Kompass">
+    <Screen leading="back" title="Kompass">
       <Choice
         label="Enhet"
         options={UNITS.map((u) => ({ id: u.id, label: SHORT[u.id] }))}

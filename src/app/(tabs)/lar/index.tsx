@@ -1,45 +1,35 @@
-import { StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { DECKS, mastered, type DeckId } from '../../../quiz/quiz';
-import { Insignia } from '../../../ranks/Insignia';
+import { Sewn } from '../../../ranks/Insignia';
 import { useStore } from '../../../store/store';
+import { Entry } from '../../../ui/Entry';
 import { FigureView } from '../../../ui/FigureView';
 import { MorseSign } from '../../../ui/MorseSign';
 import { TabPage } from '../../../ui/TabPage';
-import { Tile, Tiles } from '../../../ui/Tile';
+import { GUTTER, ToneContext } from '../../../ui/theme';
 import { Type } from '../../../ui/Type';
 
 export default function Learn() {
   const { known } = useStore();
+  const { width } = useWindowDimensions();
   const progress = (id: DeckId) => `${mastered(id, known)} av ${DECKS[id].keys.length} sitter`;
   return (
-    <TabPage title="Lär">
-      <Tiles>
-        <Tile tone="aker" title="Grader" text={progress('grader')} href="/lar/grader" height={256}>
-          <View style={s.slides}>
-            {['vkrp', 'ofj', 'kn', 'ovlt'].map((id) => <Insignia key={id} id={id} width={68} />)}
+    <TabPage title="Lär dig">
+      <Pressable accessibilityRole="button" accessibilityLabel={`Grader. ${progress('grader')}`} onPress={() => router.push('/lar/grader')} style={({ pressed }) => pressed && { opacity: 0.85 }}>
+        <Sewn ids={['krp', 'lt', 'ovlt']} width={width} height={290} size={132} />
+        <ToneContext.Provider value="tyg">
+          <View style={s.over}>
+            <Type variant="title">Grader</Type>
+            <Type>{progress('grader')}</Type>
           </View>
-        </Tile>
-        <Tile half tone="sjo" title="Svenska alfabetet" text={progress('sv')} href="/lar/sv" height={250}>
-          <Type variant="giant" style={s.letter}>Å</Type>
-        </Tile>
-        <Tile half tone="papper" title="Natos alfabet" text={progress('nato')} href="/lar/nato" height={250}>
-          <Type variant="giant" color="mark" style={s.letter}>N</Type>
-        </Tile>
-        <Tile tone="natt" title="Morse" text={progress('morse')} href="/lar/morse" height={176}>
-          <View style={s.signs}><MorseSign code="--.-" size={26} color="#ffc448" /></View>
-        </Tile>
-        <Tile tone="skog" title="Logik" text="Talserier och figurer, nya varje gång" href="/lar/logik" height={196}>
-          <View style={s.figures}>
-            {[0, 1, 2].map((i) => <FigureView key={i} size={88} figure={{ sides: 4, turn: i * 30, dots: i + 1, filled: i === 1 }} />)}
-          </View>
-        </Tile>
-      </Tiles>
+        </ToneContext.Provider>
+      </Pressable>
+      <Entry title="Svenska alfabetet" text={`Adam, Bertil, Caesar. ${progress('sv')}`} href="/lar/sv"><Type variant="title">Å</Type></Entry>
+      <Entry title="Natos alfabet" text={`Alfa, Bravo, Charlie. ${progress('nato')}`} href="/lar/nato"><Type variant="title">N</Type></Entry>
+      <Entry title="Morse" text={`Se och lyssna. ${progress('morse')}`} href="/lar/morse"><MorseSign code="--.-" size={8} /></Entry>
+      <Entry title="Logik" text="Talserier och figurer, nya varje gång" href="/lar/logik"><FigureView size={52} figure={{ sides: 4, turn: 30, dots: 2, filled: false }} /></Entry>
     </TabPage>
   );
 }
-const s = StyleSheet.create({
-  slides: { position: 'absolute', right: 20, top: 0, flexDirection: 'row', gap: 10 },
-  letter: { position: 'absolute', left: 14, top: 8, fontSize: 150, lineHeight: 156 },
-  signs: { position: 'absolute', left: 16, top: 26 },
-  figures: { position: 'absolute', left: 16, top: 20, flexDirection: 'row', gap: 18 },
-});
+const s = StyleSheet.create({ over: { position: 'absolute', left: GUTTER, bottom: 16 } });

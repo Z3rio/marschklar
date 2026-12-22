@@ -23,9 +23,20 @@
 3. **Training.** Test results, role requirements and an eight-week programme for mönstring, jägarsoldat, amfibiesoldat and röjdykare. *Done.*
 4. **I-prov practice and hand signals.** Number series and figures are done. Vocabulary, spatial reasoning and hand signals remain.
 
+## When the design and most of the app are done
+
+These come last, because they need real screenshots.
+
+- **Web version of some parts,** for people who don't want to install an app. Tools, quizzes and search come first.
+  To settle: what a browser may save, since the encrypted storage exists only in the app, and how a page that has to be
+  downloaded from a server fits the promise of no network.
+- **Landing page.** Says what the app does and shows how to check the privacy promises.
+- **README** worth showing, and a GitHub description and topics so that people can find the project.
+
 ## Before going public
 
 - [ ] Rules for showing rank insignia
+- [ ] One set of photographs taken for the app, if we can get it (see [DESIGN.md](DESIGN.md))
 - [ ] Is the name free: Google Play, trademarks, domains?
 - [ ] Check every requirement in `src/train/tests.ts` again. No minimum values for conscripts are published, apart from
       the jägar test. The jägarsoldat and amfibiesoldat figures are for employed soldiers, and the app says so.

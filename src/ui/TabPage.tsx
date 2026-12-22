@@ -14,11 +14,11 @@ export function TabPage({ title, children }: { title: string; children: ReactNod
   return (
     <View style={{ flex: 1, backgroundColor: c.paper, paddingTop: top }}>
       {useIsFocused() && <StatusBar style={dark ? 'light' : 'dark'} />}
-      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" overScrollMode="never">
-        <View style={[s.head, { borderBottomColor: c.ink }]}><Type variant="display">{title}</Type></View>
+      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" overScrollMode="never" contentContainerStyle={{ paddingBottom: 24 }}>
+        <View style={s.head}><Type variant="display">{title}</Type></View>
         {children}
       </ScrollView>
     </View>
   );
 }
-const s = StyleSheet.create({ head: { paddingHorizontal: GUTTER, paddingTop: 14, paddingBottom: 6, borderBottomWidth: 2 } });
+const s = StyleSheet.create({ head: { paddingHorizontal: GUTTER, paddingTop: 22, paddingBottom: 14 } });

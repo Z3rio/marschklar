@@ -42,5 +42,5 @@ If it still fails, add `android.externalNativeBuild.cmake.buildStagingDirectory 
 
 ## Licence
 
-Code: [GPL-3.0](LICENSE). Text and artwork: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-Bundled third-party work: [THIRD_PARTY.md](THIRD_PARTY.md).
+Code: [GPL-3.0](LICENSE). Text and artwork: [CC BY-SA 4.0](LICENSE-CONTENT.md).
+Photographs and other third-party work: [THIRD_PARTY.md](THIRD_PARTY.md).

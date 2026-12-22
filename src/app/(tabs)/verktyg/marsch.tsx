@@ -15,7 +15,7 @@ export default function March() {
   const minutes = Math.floor((total % 3600) / 60);
   const arrival = new Date(Date.now() + total * 1000);
   return (
-    <Screen tone="skog" leading="back" title="Marschtid">
+    <Screen leading="back" title="Marschtid">
       <Type variant="number" style={s.big} accessibilityLiveRegion="polite" accessibilityLabel={`${hours} timmar och ${minutes} minuter`}>
         {hours}:{String(minutes).padStart(2, '0')}
       </Type>
@@ -30,6 +30,6 @@ export default function March() {
   );
 }
 const s = StyleSheet.create({
-  big: { fontSize: 210, lineHeight: 206 },
+  big: { fontSize: 120, lineHeight: 134, letterSpacing: -4 },
   steps: { gap: 18, marginTop: 28, marginBottom: 26 },
 });

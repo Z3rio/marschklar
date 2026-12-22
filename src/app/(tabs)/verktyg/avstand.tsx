@@ -13,7 +13,7 @@ export default function Range() {
   const [mils, setMils] = useState(6);
   const metres = roughMetres(distanceFromMils(size, mils));
   return (
-    <Screen tone="sjo" leading="back" title="Avstånd">
+    <Screen leading="back" title="Avstånd">
       <Type>Mät hur många streck målet täcker i kikaren. Vet du hur stort det är vet du också hur långt bort det är.</Type>
       <Type variant="small" style={s.label}>Ungefärligt avstånd</Type>
       <Type variant="number" style={s.big} accessibilityLiveRegion="polite" numberOfLines={1} adjustsFontSizeToFit>{sv(metres)} m</Type>
@@ -34,7 +34,7 @@ export default function Range() {
 }
 const s = StyleSheet.create({
   label: { marginTop: 24 },
-  big: { fontSize: 150, lineHeight: 150 },
+  big: { fontSize: 96, lineHeight: 108, letterSpacing: -3 },
   steps: { gap: 18, marginTop: 10, marginBottom: 34 },
   known: { flexDirection: 'row', justifyContent: 'space-between', minHeight: 40, alignItems: 'center' },
   note: { marginTop: 18 },

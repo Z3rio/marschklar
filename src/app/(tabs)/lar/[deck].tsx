@@ -1,10 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { DECKS, ROUND, type DeckId } from '../../../quiz/quiz';
 import { DECK_TONE } from '../../../quiz/tones';
 import { Insignia } from '../../../ranks/Insignia';
-import { describe, RANK_GROUPS, RANK_SOURCE, RANKS } from '../../../ranks/ranks';
+import { RANK_GROUPS, RANK_SOURCE, RANKS } from '../../../ranks/ranks';
 import { ALPHABETS } from '../../../signal/alphabets';
 import { MORSE, MORSE_SOURCE } from '../../../signal/morse';
 import { useStore } from '../../../store/store';
@@ -27,7 +27,7 @@ export default function Topic() {
   const { known } = useStore();
   const tone = DECK_TONE[deck];
   const c = useTone(tone);
-  const sits = (key: string) => (known[`${deck}:${key}`] ?? 0) >= 2 && <Icon name="done" size={22} color={c.mark} />;
+  const sits = (key: string) => (known[`${deck}:${key}`] ?? 0) >= 2 && <Icon name="done" size={22} />;
   const row = (key: string, first: ReactNode, second: ReactNode, label?: string) => (
     <View key={key} accessible accessibilityLabel={label} style={[s.row, { borderBottomColor: c.line }]}>
       <View style={s.first}>{first}</View>
@@ -40,20 +40,20 @@ export default function Topic() {
       tone={tone}
       leading="back"
       title={DECKS[deck].name}
-      footer={<Button tall icon="play" label={`Öva, ${ROUND} frågor`} onPress={() => router.push({ pathname: '/quiz', params: { deck } })} />}
+      footer={<Button tall label={`Öva, ${ROUND} frågor`} onPress={() => router.push({ pathname: '/quiz', params: { deck } })} />}
     >
       {(deck === 'sv' || deck === 'nato') && (
         <>
           {deck === 'sv' && <Type style={s.lead}>Betona alltid första stavelsen.</Type>}
           {Object.entries(ALPHABETS[deck].words).sort(byLetter).map(([key, word]) =>
-            row(key, <Type variant="title">{key}</Type>, <Type variant="option">{word}</Type>))}
+            row(key, <Type variant="heading">{key}</Type>, <Type variant="option">{word}</Type>))}
           <View style={s.source}><SourceNote source={ALPHABETS[deck].source} /></View>
         </>
       )}
       {deck === 'morse' && (
         <>
           {Object.entries(MORSE).sort(byLetter).map(([key, code]) =>
-            row(key, <Type variant="title">{key}</Type>, <MorseSign code={code} size={11} color={c.mark} />, `${key}: ${spoken(code)}`))}
+            row(key, <Type variant="heading">{key}</Type>, <MorseSign code={code} size={10} />, `${key}: ${spoken(code)}`))}
           <View style={s.source}><SourceNote source={MORSE_SOURCE} /></View>
         </>
       )}
@@ -63,16 +63,19 @@ export default function Topic() {
             <View key={group} style={s.group}>
               <Type variant="heading">{group}</Type>
               {RANKS.filter((r) => r.group === group).map((r) => (
-                <View key={r.id} style={[s.rank, { borderBottomColor: c.line }]}>
-                  <Insignia id={r.id} width={62} />
+                <Pressable
+                  key={r.id}
+                  accessibilityRole="button"
+                  onPress={() => router.push({ pathname: '/grad', params: { id: r.id } })}
+                  style={({ pressed }) => [s.rank, { borderBottomColor: c.line, opacity: pressed ? 0.6 : 1 }]}
+                >
+                  <Insignia id={r.id} width={40} />
                   <View style={s.second}>
-                    <Type variant="heading">{r.name}</Type>
-                    <Type variant="small">{r.short}, {r.code}</Type>
-                    <Type variant="small">{describe(r)}</Type>
-                    {r.navy && <Type variant="small">I flottan: {r.navy.toLowerCase()}</Type>}
+                    <Type variant="value">{r.name}</Type>
+                    <Type variant="small" color="muted">{r.short}, {r.code}{r.navy ? `. I flottan: ${r.navy.toLowerCase()}` : ''}</Type>
                   </View>
                   {sits(r.id)}
-                </View>
+                </Pressable>
               ))}
             </View>
           ))}
@@ -96,6 +99,6 @@ const s = StyleSheet.create({
   second: { flex: 1 },
   source: { marginTop: 20 },
   group: { marginBottom: 30 },
-  rank: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingVertical: 14, borderBottomWidth: 1 },
+  rank: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingVertical: 10, borderBottomWidth: 1 },
   logic: { gap: 16, marginTop: 8 },
 });

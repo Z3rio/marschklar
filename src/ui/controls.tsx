@@ -83,17 +83,17 @@ export function Button({ label, icon, onPress, disabled, quiet, wide, tall }: {
   tall?: boolean;
 }) {
   const c = useColors();
-  const [bg, fg] = quiet ? [c.sunken, c.ink] : [c.button, c.onButton];
+  const [bg, fg] = quiet ? ['transparent', c.ink] : [c.button, c.onButton];
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
-      style={({ pressed }) => [s.button, tall && s.tall, wide && s.fill, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.82 : 1 }]}
+      style={({ pressed }) => [s.button, tall && s.tall, wide && s.fill, quiet && { borderWidth: 1.5, borderColor: c.ink }, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.82 : 1 }]}
     >
-      {icon && <Icon name={icon} size={tall ? 22 : 18} color={fg} />}
-      <Type variant={tall ? 'option' : 'value'} color={fg} maxFontSizeMultiplier={1.3}>{label}</Type>
+      {icon && <Icon name={icon} size={18} color={fg} />}
+      <Type variant="value" color={fg} maxFontSizeMultiplier={1.3}>{label}</Type>
     </Pressable>
   );
 }
@@ -136,9 +136,9 @@ export function Stepper({ label, value, onStep, variant = 'number' }: {
           onLongPress={hold(d)}
           onPressOut={stop}
           delayLongPress={350}
-          style={({ pressed }) => [s.round, { backgroundColor: c.button, opacity: pressed ? 0.8 : 1 }]}
+          style={({ pressed }) => [s.round, { borderColor: c.ink, backgroundColor: pressed ? c.sunken : 'transparent' }]}
         >
-          <Icon name={d > 0 ? 'plus' : 'minus'} size={22} color={c.onButton} />
+          <Icon name={d > 0 ? 'plus' : 'minus'} size={22} />
         </Pressable>
       ))}
     </View>
@@ -203,15 +203,15 @@ export function Row({ children, trailing, onPress, last, accessibilityLabel, rol
 
 const s = StyleSheet.create({
   fill: { flex: 1 },
-  choice: { flexDirection: 'row', gap: 22, borderBottomWidth: 2 },
-  choiceItem: { minHeight: 46, justifyContent: 'center', borderBottomWidth: 4, marginBottom: -2 },
-  field: { borderWidth: 2, paddingLeft: 14, paddingTop: 10, flexDirection: 'row', alignItems: 'center' },
-  input: { fontFamily: FONT.bold, fontSize: 24, paddingVertical: 6, paddingHorizontal: 0, marginBottom: 4, minHeight: 40 },
+  choice: { flexDirection: 'row', gap: 24, borderBottomWidth: 1 },
+  choiceItem: { minHeight: 46, justifyContent: 'center', borderBottomWidth: 2, marginBottom: -1 },
+  field: { borderWidth: 1.5, borderRadius: 16, paddingLeft: 16, paddingTop: 10, flexDirection: 'row', alignItems: 'center' },
+  input: { fontFamily: FONT.semibold, fontSize: 21, paddingVertical: 6, paddingHorizontal: 0, marginBottom: 4, minHeight: 40 },
   hit: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   error: { marginTop: 8, marginHorizontal: 2 },
-  button: { minHeight: 54, borderRadius: 6, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-  tall: { minHeight: 64 },
+  button: { minHeight: 52, borderRadius: 32, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  tall: { minHeight: 58 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  round: { width: 58, height: 58, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  round: { width: 56, height: 56, borderRadius: 28, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   row: { minHeight: 60, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1 },
 });

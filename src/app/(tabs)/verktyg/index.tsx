@@ -1,64 +1,42 @@
-import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
-import { MAPS } from '../../../ui/Course';
 import { DialFace } from '../../../ui/Dial';
+import { Entry } from '../../../ui/Entry';
 import { MorseSign } from '../../../ui/MorseSign';
 import { TabPage } from '../../../ui/TabPage';
-import { useDark, useTone } from '../../../ui/theme';
-import { Tile, Tiles } from '../../../ui/Tile';
+import { useColors } from '../../../ui/theme';
 import { Type } from '../../../ui/Type';
 
 export default function Tools() {
-  const { width } = useWindowDimensions();
-  const dark = useDark();
-  const c = useTone('papper');
   return (
     <TabPage title="Verktyg">
-      <Tiles>
-        <Tile tone="papper" title="" href="/verktyg/koordinater" height={250}>
-          <Image source={MAPS[dark ? 'dark' : 'light'][1]} style={{ position: 'absolute', top: -170, width: width + 2, height: (width * 1700) / 1290 }} />
-          <Svg width={width} height={250} style={StyleSheet.absoluteFill}>
-            <Path d={`M${width * 0.62} 250V96M0 96H${width}M${width * 0.62} 0V96`} stroke={c.mark} strokeWidth={3} />
-            <Circle cx={width * 0.62} cy={96} r={17} stroke={c.mark} strokeWidth={3} fill="none" />
-          </Svg>
-          <View style={[s.legend, { backgroundColor: c.paper, borderColor: c.ink }]}>
-            <Type variant="title">Koordinater</Type>
-            <Type variant="small">Räkna om, eller mät mellan två punkter</Type>
-          </View>
-        </Tile>
-        <Tile half tone="aker" title="Kompass" href="/verktyg/kompass" height={204}>
-          <View style={s.dial}><DialFace size={230} degrees={47} /></View>
-        </Tile>
-        <Tile half tone="sjo" title="Avstånd" href="/verktyg/avstand" height={204}><Reticle /></Tile>
-        <Tile half tone="skog" title="Marschtid" href="/verktyg/marsch" height={184}>
-          <Type variant="number" style={s.time}>1:50</Type>
-        </Tile>
-        <Tile half tone="natt" title="Morse" href="/verktyg/morse" height={184}>
-          <View style={s.morse}>{['...', '---', '...'].map((m, i) => <MorseSign key={i} code={m} size={14} color="#ffc448" />)}</View>
-        </Tile>
-        <Tile tone="lila" title="Bokstavera" href="/verktyg/bokstavera" height={168}>
-          <Type variant="heading" style={s.spell}>Bertil Olof Petter{'\n'}Kalle Adam</Type>
-        </Tile>
-      </Tiles>
+      <Entry title="Koordinater" text="MGRS, WGS 84 och SWEREF 99. Mät mellan två punkter" href="/verktyg/koordinater"><Grid /></Entry>
+      <Entry title="Kompass" text="Grader, streck och kontrabäring" href="/verktyg/kompass"><DialFace size={68} degrees={47} /></Entry>
+      <Entry title="Avstånd" text="Räkna ut hur långt bort något är med en kikare" href="/verktyg/avstand"><Reticle /></Entry>
+      <Entry title="Marschtid" text="När är du framme?" href="/verktyg/marsch"><Type variant="title">1:50</Type></Entry>
+      <Entry title="Bokstavera" text="Ditt namn, i svenska eller Natos alfabet" href="/verktyg/bokstavera"><Type variant="title">Åke</Type></Entry>
+      <Entry title="Morse" text="Skriv, läs och spela upp" href="/verktyg/morse"><MorseSign code="...---..." size={5} /></Entry>
     </TabPage>
+  );
+}
+function Grid() {
+  const c = useColors();
+  return (
+    <Svg width={66} height={66}>
+      <Path d="M1 1H65V65H1ZM17 1V65M33 1V65M49 1V65M1 17H65M1 33H65M1 49H65" stroke={c.ink} strokeWidth={0.8} opacity={0.5} fill="none" />
+      <Path d="M42 65V24H1" stroke={c.mark} strokeWidth={2} fill="none" />
+      <Circle cx={42} cy={24} r={5} fill={c.mark} />
+    </Svg>
   );
 }
 /** Tick marks as in a pair of binoculars. */
 function Reticle() {
-  const c = useTone('sjo');
+  const c = useColors();
   return (
-    <Svg width="100%" height={150} viewBox="0 0 190 150">
-      <Line x1={0} x2={190} y1={78} y2={78} stroke={c.ink} strokeWidth={2} />
-      {Array.from({ length: 13 }, (_, i) => (
-        <Line key={i} x1={11 + i * 14} x2={11 + i * 14} y1={78} y2={78 - (i === 6 ? 46 : i % 2 ? 11 : 22)} stroke={c.ink} strokeWidth={2} />
+    <Svg width={76} height={40}>
+      <Line x1={0} x2={76} y1={34} y2={34} stroke={c.ink} strokeWidth={1.5} />
+      {Array.from({ length: 11 }, (_, i) => (
+        <Line key={i} x1={3 + i * 7} x2={3 + i * 7} y1={34} y2={34 - (i === 5 ? 28 : i % 5 ? 8 : 16)} stroke={c.ink} strokeWidth={1.5} />
       ))}
     </Svg>
   );
 }
-const s = StyleSheet.create({
-  legend: { position: 'absolute', left: 14, bottom: 14, borderWidth: 2, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 9 },
-  dial: { position: 'absolute', left: 30, top: -84 },
-  time: { position: 'absolute', left: 14, top: 8 },
-  morse: { position: 'absolute', left: 16, top: 24, gap: 16 },
-  spell: { position: 'absolute', left: 16, top: 16, opacity: 0.85 },
-});

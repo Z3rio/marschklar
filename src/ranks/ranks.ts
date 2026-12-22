@@ -49,3 +49,14 @@ export const RANK_SOURCE: Source = {
   date: '2024',
   url: 'https://www.forsvarsmakten.se/om-forsvarsmakten/myndighetsinformation/militara-grader/',
 };
+const COUNT = ['', 'en', 'två', 'tre', 'fyra'];
+const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** Two short sentences: what is on it, and where it stands among the others. */
+export function tell(rank: Rank): string {
+  const i = RANKS.indexOf(rank);
+  const marks = [...rank.marks].reverse().map(([m, n]) => `${n === 1 && m === 'bar' ? 'ett' : COUNT[n]} ${WORD[m][n > 1 ? 1 : 0]}`);
+  const look = marks.length ? marks.join(' och ') : 'inga märken';
+  const [before, after] = [RANKS[i - 1], RANKS[i + 1]];
+  const place = before && after ? `Kommer efter ${low(before.name)} och före ${low(after.name)}.` : after ? 'Här börjar alla.' : 'Högre än så blir det inte.';
+  return `${look.charAt(0).toUpperCase()}${look.slice(1)}. ${place}`;
+}

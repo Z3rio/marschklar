@@ -70,7 +70,7 @@ export function search(text: string): Hit[] {
     if (at >= 0 || (q.length > 2 && w.includes(q))) found.push({ hit, order: rank(fold(hit.title)) + (at >= 0 ? 0 : 1) });
   };
   const found: { hit: Hit; order: number }[] = [];
-  for (const r of RANKS) add({ id: r.id, title: r.name, text: r.navy && fold(r.navy).includes(q) && !fold(r.name).includes(q) ? `${r.navy} i flottan` : `${r.short}, ${r.code}`, href: '/lar/grader', mark: { rank: r.id } }, `${r.short} ${r.navy ?? ''} ${r.code}`);
+  for (const r of RANKS) add({ id: r.id, title: r.name, text: r.navy && fold(r.navy).includes(q) && !fold(r.name).includes(q) ? `${r.navy} i flottan` : `${r.short}, ${r.code}`, href: `/grad?id=${r.id}`, mark: { rank: r.id } }, `${r.short} ${r.navy ?? ''} ${r.code}`);
   for (const a of [ALPHABETS.sv, ALPHABETS.nato])
     for (const [k, word] of Object.entries(a.words))
       add({ id: `${a.id}${k}`, title: word, text: `${k} i ${a.id === 'sv' ? 'svenska alfabetet' : 'Natos alfabet'}`, href: `/lar/${a.id}`, mark: { glyph: k } }, '');

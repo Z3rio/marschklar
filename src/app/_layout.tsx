@@ -12,10 +12,9 @@ export default function RootLayout() {
   const c = useTone('papper');
   const dark = useDark();
   const [loaded, error] = useFonts({
-    [FONT.regular]: require('../../assets/fonts/SofiaSans-Regular.ttf'),
-    [FONT.semibold]: require('../../assets/fonts/SofiaSans-SemiBold.ttf'),
-    [FONT.bold]: require('../../assets/fonts/SofiaSans-ExtraBold.ttf'),
-    [FONT.condensed]: require('../../assets/fonts/SofiaSansExtraCondensed-ExtraBold.ttf'),
+    [FONT.regular]: require('../../assets/fonts/SchibstedGrotesk-400.ttf'),
+    [FONT.medium]: require('../../assets/fonts/SchibstedGrotesk-500.ttf'),
+    [FONT.semibold]: require('../../assets/fonts/SchibstedGrotesk-600.ttf'),
   });
   const ready = loaded || !!error;
   useEffect(() => {
@@ -33,6 +32,7 @@ export default function RootLayout() {
         <Stack.Screen name="mal" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="resultat" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="installningar" />
+        <Stack.Screen name="grad" />
       </Stack>
     </ThemeProvider>
   );

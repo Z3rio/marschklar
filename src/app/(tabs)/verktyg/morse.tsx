@@ -23,7 +23,7 @@ export default function Morse() {
   const code = reading ? encodeMorse(decoded).code : encoded.code;
 
   return (
-    <Screen tone="natt" leading="back" title="Morse">
+    <Screen leading="back" title="Morse">
       <View style={s.stack}>
       <Field
         label="Text eller morse"
@@ -54,7 +54,7 @@ export default function Morse() {
         disabled={!code}
         onPress={() => (playing ? stop() : play(code, Number(speed)))}
       />
-      <Type variant="small" color="muted">{speed} ord i minuten. Rutan lyser i takt med ljudet.</Type>
+      <Type variant="small" color="muted">{speed} ord i minuten. Lampan lyser i takt med ljudet.</Type>
       </View>
     </Screen>
   );
@@ -63,6 +63,6 @@ export default function Morse() {
 const s = StyleSheet.create({
   // A lamp in the dark, whatever the phone's theme.
   stack: { gap: 18 },
-  lamp: { height: 150, borderWidth: 2, borderColor: '#ffffff40', backgroundColor: '#000000' },
-  lit: { backgroundColor: '#ffc448', borderColor: '#ffc448' },
+  lamp: { width: 150, height: 150, borderRadius: 75, alignSelf: 'center', marginVertical: 10, borderWidth: 1.5, borderColor: '#8d9ba1', backgroundColor: '#0e1518' },
+  lit: { backgroundColor: '#ffe9c9', borderColor: '#ffe9c9' },
 });

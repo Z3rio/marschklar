@@ -8,12 +8,12 @@ export function DialFace({ size, degrees }: { size: number; degrees: number }) {
   const c = useColors();
   return (
     <Svg width={size} height={size} viewBox="-120 -120 240 240" accessible={false}>
-      <Circle r={116} fill="none" stroke={c.ink} strokeWidth={4} />
+      <Circle r={116} fill="none" stroke={c.ink} strokeWidth={2} />
       {Array.from({ length: 120 }, (_, i) => (
-        <Line key={i} transform={`rotate(${i * 3})`} y1={-114} y2={i % 30 === 0 ? -92 : i % 10 === 0 ? -98 : -106} stroke={c.ink} strokeWidth={i % 10 === 0 ? 3 : 1.2} />
+        <Line key={i} transform={`rotate(${i * 3})`} y1={-114} y2={i % 30 === 0 ? -92 : i % 10 === 0 ? -98 : -106} stroke={c.ink} strokeWidth={i % 10 === 0 ? 2.4 : 1} />
       ))}
       {(['N', 'Ö', 'S', 'V'] as const).map((d, i) => (
-        <SvgText key={d} x={[0, 74, 0, -74][i]} y={[-60, 13, 87, 13][i]} textAnchor="middle" fontFamily={FONT.condensed} fontSize={36} fill={c.ink}>{d}</SvgText>
+        <SvgText key={d} x={[0, 74, 0, -74][i]} y={[-60, 13, 87, 13][i]} textAnchor="middle" fontFamily={FONT.semibold} fontSize={24} fill={c.ink}>{d}</SvgText>
       ))}
       <G transform={`rotate(${degrees})`}>
         <Line y1={0} y2={88} stroke={c.ink} strokeWidth={2.5} strokeDasharray="5 5" />

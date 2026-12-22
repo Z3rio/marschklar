@@ -13,15 +13,15 @@ export default function Spell() {
   const [text, setText] = useState(params.text ?? '');
   const spelled = spell(text, id);
   return (
-    <Screen tone="lila" leading="back" title="Bokstavera">
+    <Screen leading="back" title="Bokstavera">
       <View style={s.stack}>
       <Choice label="Alfabet" options={Object.values(ALPHABETS).map((a) => ({ id: a.id, label: a.name }))} value={id} onChange={setId} />
       <Field label="Text" value={text} onChangeText={setText} placeholder="Namn eller ord" autoCapitalize="characters" maxLength={60} returnKeyType="done" />
       <View>
         {spelled.map((l, i) => (
           <View key={i} style={s.row} accessible>
-            <Type variant="title" style={s.letter}>{l.character}</Type>
-            <Type variant={l.word ? 'title' : 'body'} color={l.word ? 'ink' : 'muted'} style={s.word}>
+            <Type variant="heading" color="muted" style={s.letter}>{l.character}</Type>
+            <Type variant={l.word ? 'heading' : 'body'} color={l.word ? 'ink' : 'muted'} style={s.word}>
               {l.word ?? `Finns inte i ${id === 'nato' ? 'Natos' : 'det svenska'} alfabetet`}
             </Type>
           </View>
@@ -36,6 +36,6 @@ export default function Spell() {
 const s = StyleSheet.create({
   stack: { gap: 18 },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
-  letter: { width: 58, opacity: 0.7 },
+  letter: { width: 58 },
   word: { flex: 1 },
 });

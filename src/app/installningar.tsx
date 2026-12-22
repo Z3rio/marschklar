@@ -7,9 +7,19 @@ import { Type } from '../ui/Type';
 const PARTS = [
   ['Inget nät', 'Appen skickar och hämtar ingenting. På Android saknar den behörighet att använda internet. På iPhone kan du själv kontrollera det under Inställningar, Integritet och säkerhet, Appintegritetsrapport.'],
   ['Det här sparas', 'Ditt mål, dina testresultat, vilka pass du har gjort och vilka frågor du kan. Allt ligger krypterat i telefonen och följer inte med i säkerhetskopior.'],
-  ['Ingen position', 'Appen frågar aldrig var du är. Koordinater skriver du in själv, och de sparas inte.'],
+  ['Ingen position', 'Appen frågar aldrig var du är. Bilderna följer årstiden och ljuset, men det räknas bara ut från datumet. Koordinater skriver du in själv, och de sparas inte.'],
   ['Källor', 'Uppgifterna kommer från öppet publicerade dokument. Källan står där uppgiften visas. Länkarna öppnas i din webbläsare, utanför appen.'],
   ['Fristående', 'Marschklar är ett hobbyprojekt och har ingen koppling till Försvarsmakten eller Plikt- och prövningsverket.'],
+] as const;
+/** The licences ask for the name, the licence and what was changed. */
+const PHOTOS = [
+  ['Skymning på Mösseberg', 'Gunnar Creutz', 'CC BY-SA 4.0'],
+  ['På Mälarens is', 'Yousef Tavakoli', 'CC BY-SA 4.0'],
+  ['Lájtávrre, Sarek', 'Samiland', 'CC BY-SA 4.0'],
+  ['Abisko om vintern', 'Silverkey (Mickaël Delcey)', 'CC BY-SA 4.0'],
+  ['Landsort i dimma', 'LenHen01', 'CC BY-SA 4.0'],
+  ['Dimma över Svartälven', 'Leonhard Lenz', 'CC BY-SA 4.0'],
+  ['Skogssjö i dimma', 'Robin Stumm', 'CC BY-SA 3.0'],
 ] as const;
 
 export default function Settings() {
@@ -27,6 +37,11 @@ export default function Settings() {
             <Type style={s.text}>{text}</Type>
           </View>
         ))}
+        <View>
+          <Type variant="heading">Fotografierna</Type>
+          <Type style={s.text}>Alla är tagna i Sverige och kommer från Wikimedia Commons. Vi har beskurit dem och ändrat ljus och färg.</Type>
+          {PHOTOS.map(([title, by, licence]) => <Type key={title} variant="small" color="muted" style={s.text}>{title}. {by}, {licence}</Type>)}
+        </View>
         <Button quiet label="Radera allt som sparats" onPress={ask} />
       </View>
     </Screen>

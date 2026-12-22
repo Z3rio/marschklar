@@ -30,7 +30,7 @@ export default function Search() {
             <Type variant="heading">Prova</Type>
             {TRY.map(([q, what]) => (
               <Pressable key={q} accessibilityRole="button" onPress={() => setText(q)} style={[s.row, { borderBottomColor: c.line }]}>
-                <Type variant="option" color="mark" style={s.fill}>{q}</Type>
+                <Type variant="option" style={s.fill}>{q}</Type>
                 <Type color="muted">{what}</Type>
               </Pressable>
             ))}
@@ -56,7 +56,7 @@ export default function Search() {
                 </View>
               )}
               <View style={s.fill}>
-                <Type variant="heading">{h.title}</Type>
+                <Type variant="value">{h.title}</Type>
                 <Type variant="small" color="muted">{h.text}</Type>
               </View>
             </Pressable>

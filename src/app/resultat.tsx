@@ -7,7 +7,7 @@ import { GOALS, reached, TESTS, type TestId } from '../train/tests';
 import { Button, Stepper } from '../ui/controls';
 import { isoDate, shortDate } from '../ui/format';
 import { Screen } from '../ui/Screen';
-import { useTone } from '../ui/theme';
+import { useColors } from '../ui/theme';
 import { Type } from '../ui/Type';
 import { showValue, unitAfter } from '../ui/values';
 
@@ -15,7 +15,7 @@ export default function EnterResult() {
   const { test: id } = useLocalSearchParams<{ test: TestId }>();
   const test = TESTS[id] ?? TESTS.armhavningar;
   const state = useStore();
-  const c = useTone('sjo');
+  const c = useColors();
   const target = GOALS[state.goal ?? 'monstring'].targets.find((t) => t.test === test.id);
   const history = state.results[test.id] ?? [];
   const [value, setValue] = useState(history.at(-1)?.v ?? test.start);
@@ -28,7 +28,6 @@ export default function EnterResult() {
     : `${gap}${unitAfter(test)} kvar till målet.`;
   return (
     <Screen
-      tone="sjo"
       leading="close"
       footer={
         <Button

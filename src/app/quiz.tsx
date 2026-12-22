@@ -1,9 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { DECKS, round, type DeckId, type Prompt, type Question } from '../quiz/quiz';
 import { DECK_TONE } from '../quiz/tones';
-import { Insignia } from '../ranks/Insignia';
+import { Insignia, Sewn } from '../ranks/Insignia';
 import { useMorsePlayer } from '../signal/useMorsePlayer';
 import { learn } from '../store/state';
 import { snapshot, update } from '../store/store';
@@ -98,7 +98,7 @@ function Round({ deck }: { deck: DeckId }) {
         </View>
       )}
       <Type variant="option" style={s.ask}>{q.ask}</Type>
-      <View style={figures ? [s.grid, { borderColor: c.ink }] : [s.list, { borderTopColor: c.ink }]}>
+      <View style={figures ? [s.grid, { borderColor: c.line }] : [s.list, { borderTopColor: c.line }]}>
         {q.options.map((o, i) => {
           const right = shown && i === q.answer;
           const wrong = shown && i === picked && !right;
@@ -111,7 +111,7 @@ function Round({ deck }: { deck: DeckId }) {
               accessibilityLabel={`${o.text}${right ? ', rätt svar' : wrong ? ', ditt svar, fel' : ''}`}
               style={({ pressed }) => [
                 figures ? s.figure : s.option,
-                { borderColor: c.ink, backgroundColor: right && !figures ? c.ink : pressed ? c.sunken : 'transparent', opacity: shown && !right && !wrong ? 0.45 : 1 },
+                { borderColor: c.line, backgroundColor: pressed ? c.sunken : 'transparent', opacity: shown && !right && !wrong ? 0.45 : 1 },
               ]}
             >
               {o.figure ? (
@@ -121,8 +121,8 @@ function Round({ deck }: { deck: DeckId }) {
                 </>
               ) : (
                 <>
-                  <Type variant="heading" color={right ? c.paper : 'ink'}>{o.text}</Type>
-                  {right && <Icon name="check" size={26} color={c.paper} />}
+                  <Type variant={right ? 'heading' : 'option'} color={wrong ? 'mark' : 'ink'}>{o.text}</Type>
+                  {right && <Icon name="done" size={28} />}
                   {wrong && <Type variant="small" style={s.note}>{o.note ? `Ditt svar. ${o.note}` : 'Ditt svar'}</Type>}
                 </>
               )}
@@ -136,10 +136,11 @@ function Round({ deck }: { deck: DeckId }) {
 }
 
 function Big({ prompt }: { prompt: Prompt }) {
+  const { width } = useWindowDimensions();
   const c = useTone('natt');
   if (prompt.kind === 'glyph') return <Type variant="giant" style={s.glyph}>{prompt.text}</Type>;
   if (prompt.kind === 'morse') return <View style={s.sign}><MorseSign code={prompt.code} size={24} color={c.mark} /></View>;
-  if (prompt.kind === 'rank') return <Insignia id={prompt.id} width={132} />;
+  if (prompt.kind === 'rank') return <View style={s.cloth}><Sewn ids={[prompt.id]} width={width} height={300} size={168} /></View>;
   if (prompt.kind === 'series') return <Type variant="display" style={s.series}>{prompt.numbers.join('  ')}  ?</Type>;
   return <View style={s.figures}>{prompt.figures.map((f, i) => <FigureView key={i} figure={f} size={92} />)}</View>;
 }
@@ -172,23 +173,24 @@ const s = StyleSheet.create({
   pair: { flexDirection: 'row' },
   hidden: { opacity: 0 },
   count: { marginRight: 10 },
-  score: { marginTop: -10 },
+  score: { marginTop: 0 },
   missed: { marginTop: 34 },
   miss: { minHeight: 58, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1 },
   missPrompt: { width: 150 },
   prompt: { minHeight: 200, justifyContent: 'center' },
-  glyph: { marginTop: -34, marginBottom: -26 },
+  glyph: { marginVertical: 0 },
   sign: { height: 170, justifyContent: 'center' },
   series: { marginVertical: 40 },
   figures: { flexDirection: 'row', gap: 20, marginVertical: 30 },
   figuresSmall: { flexDirection: 'row', gap: 6 },
   listen: { alignItems: 'flex-start', marginBottom: 14 },
+  cloth: { marginHorizontal: -GUTTER },
   ask: { marginTop: 18, marginBottom: 14 },
-  list: { marginHorizontal: -GUTTER, borderTopWidth: 2 },
-  option: { minHeight: 60, paddingHorizontal: GUTTER, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: 2 },
+  list: { borderTopWidth: 1 },
+  option: { minHeight: 62, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: 1 },
   note: { flexShrink: 1, textAlign: 'right' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: 2, borderLeftWidth: 2 },
-  figure: { width: '50%', height: 108, alignItems: 'center', justifyContent: 'center', borderRightWidth: 2, borderBottomWidth: 2 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: 1, borderLeftWidth: 1 },
+  figure: { width: '50%', height: 108, alignItems: 'center', justifyContent: 'center', borderRightWidth: 1, borderBottomWidth: 1 },
   badge: { position: 'absolute', right: 8, top: 8 },
   why: { marginTop: 14 },
 });

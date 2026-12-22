@@ -1,6 +1,8 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { TabBar } from '../../ui/TabBar';
 
+export const unstable_settings = { anchor: 'trana' };
+
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <TabBar {...props} />}>
