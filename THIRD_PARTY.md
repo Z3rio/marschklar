@@ -33,4 +33,7 @@ The app credits them under "Om appen".
 The pictures in `docs/readme` combine lake, fells and dusk with screenshots. They are shared
 under CC BY-SA 4.0.
 
+The landing page in `site` uses fells, dusk, ice, lake, abisko and skerries. In its opening picture of the fells the sky is
+stretched to make room for text. These pictures keep the licences of their originals.
+
 Libraries are listed in `package.json` and keep their own licences.

@@ -127,7 +127,15 @@ android.externalNativeBuild.cmake.buildStagingDirectory = file("C:/mk/c")
 
 </details>
 
-It is written in TypeScript with [Expo](https://expo.dev) and React Native. How it looks and why is in
+The landing page is in `site`. It runs on the app's own code for the hand signals, the situation and the coordinates:
+
+```sh
+cd site
+npm ci
+npm run dev
+```
+
+The app is written in TypeScript with [Expo](https://expo.dev) and React Native. How it looks and why is in
 [the design guide](docs/DESIGN.md).
 
 ## Licence

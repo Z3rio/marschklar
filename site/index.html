@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Marschklar: var redo när du rycker in</title>
+    <meta name="description" content="Gratis app för dig som ska mönstra eller göra lumpen. Förbandens egna träningsprogram, handtecken, situationer och verktyg för fält. Utan konto och helt utan internet." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:title" content="Marschklar: var redo när du rycker in" />
+    <meta property="og:description" content="Förbandens egna träningsprogram, handtecken, situationer och verktyg för fält. Utan konto och helt utan internet." />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#c9c9cd" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="preload" href="/fonts/SchibstedGrotesk-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/site.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Till innehållet</a>
+
+    <header class="hero">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/img/fells-tall.webp" width="1100" height="2177" />
+        <img class="back" src="/img/fells.webp" width="2400" height="1690" alt="" fetchpriority="high" />
+      </picture>
+      <div class="bar wrap">
+        <a class="logo" href="/" aria-label="Marschklar">{{logo}}</a>
+        <nav aria-label="På sidan">
+          <a href="#trana">Träna</a>
+          <a href="#lar">Lär dig</a>
+          <a href="#falt">I fält</a>
+          <a href="#integritet">Integritet</a>
+        </nav>
+      </div>
+      <div class="hero-in wrap">
+        <div class="hero-words">
+          <h1>Var redo när du rycker in.</h1>
+          <p class="lede">
+            Marschklar är en gratis app för dig som ska mönstra eller göra lumpen. Träna med förbandens egna program, öva
+            det en soldat ska kunna och ha verktygen med dig i fält. Kommer till iPhone och Android.
+          </p>
+          <a class="button" href="#lage">Prova en situation</a>
+        </div>
+        <div class="phone">
+          <img src="/img/app-idag.webp" width="640" height="1436" alt="Appens startsida: dagens pass Styrka 1, åtta övningar på 60 minuter, med en knapp för att starta." />
+        </div>
+      </div>
+    </header>
+
+    <main id="innehall">
+      <section id="trana" class="train">
+        <div class="wrap">
+          <h2>Vart är du på väg?</h2>
+          <p class="lede">
+            Välj ett mål och följ de program som Försvarsmakten och förbanden själva har gett ut. Det finns {{programmes}}.
+            Minimikraven är också med, men de är ett golv och inget att sikta på.
+          </p>
+        </div>
+        <fieldset class="goals wrap">
+          <legend>Mål</legend>
+          {{goals}}
+        </fieldset>
+      </section>
+
+      <section class="session" aria-labelledby="pass-rubrik">
+        <div class="wrap">
+          <div class="phones">
+            <div class="phone"><img src="/img/app-kor.webp" width="640" height="1436" loading="lazy" alt="Ett pass som pågår: 9 minuter och 43 sekunder kvar av uppvärmningen." /></div>
+            <div class="phone"><img src="/img/app-pass.webp" width="640" height="1436" loading="lazy" alt="Övningarna i passet, med sätt och antal för var och en." /></div>
+          </div>
+          <div>
+            <h2 id="pass-rubrik">Tryck på start. Resten sköter appen.</h2>
+            <p class="lede">
+              Den räknar ner varje set, intervall och vila, och säger till med ljud när det är dags. Hårt arbete visas i dagsljus
+              och allt annat i skymning, så att du ser på håll vad som gäller.
+            </p>
+            <p>
+              Dessutom: armhävningar i takt, Bogdan i vattnet, poäng för FM-Atlet, packlista inför inryck och en nedräkning
+              till dagen.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="lar" class="signs">
+        <div class="wrap" id="tecken">
+          <div class="signs-head">
+            <h2>{{signs}} handtecken, i rörelse.</h2>
+            <p class="lede">När det måste vara tyst pratar man med händerna. Välj&nbsp;ett&nbsp;tecken.</p>
+          </div>
+          <figure>
+            <svg viewBox="-146 -60 292 252" role="img" aria-label="Figur som visar tecknet"></svg>
+            <button type="button" class="pause" data-pause>Pausa</button>
+          </figure>
+          <div class="signs-pick">
+            <div class="sign-now" aria-live="polite">
+              <h3 data-name></h3>
+              <p data-how></p>
+            </div>
+            <div class="sign-list">
+              <button type="button" data-sign="framat"></button>
+              <button type="button" data-sign="samling"></button>
+              <button type="button" data-sign="halt"></button>
+              <button type="button" data-sign="lyssna"></button>
+              <button type="button" data-sign="vaxelvis"></button>
+              <button type="button" data-sign="skyttelinje"></button>
+              <button type="button" data-sign="upphor"></button>
+              <button type="button" data-sign="flyglarm"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lage" class="night">
+        <img class="back" src="/img/dusk.webp" width="2000" height="1350" loading="lazy" alt="" />
+        <div class="wrap">
+          <div class="night-words">
+            <h2>Du står post i mörker. Det prasslar framför dig.</h2>
+            <p class="lede">Vad gör du? Det här är en av {{drills}} situationer i appen, och du kan spela igenom den här.</p>
+          </div>
+          <div class="drill" data-drill="okand"><noscript>Situationen behöver JavaScript.</noscript></div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="mer-rubrik">
+        <div class="wrap">
+          <div>
+            <h2 id="mer-rubrik">Det du missar kommer igen.</h2>
+            <p class="lede">Korta förhör, fem frågor eller fler. Det som sitter får vila, och det som inte gör det dyker upp tidigare.</p>
+            <dl>
+              <div><dt>Grader</dt><dd>{{ranks}} stycken, som gradbeteckningar på tyg.</dd></div>
+              <div><dt>Taktiska tecken</dt><dd>Bygg ett tecken del för del och se vad det betyder.</dd></div>
+              <div><dt>Larm och morse</dt><dd>Lär dig dem på gehör.</dd></div>
+              <div><dt>Radio</dt><dd>Bokstavering och fasta uttryck.</dd></div>
+              <div><dt>Logik</dt><dd>Egna uppgifter i samma anda som mönstringens I‑prov.</dd></div>
+            </dl>
+          </div>
+          <div class="phones">
+            <div class="phone"><img src="/img/app-lar.webp" width="640" height="1436" loading="lazy" alt="Fliken Lär dig, med grader och handtecken överst." /></div>
+            <div class="phone"><img src="/img/app-taktiska.webp" width="640" height="1436" loading="lazy" alt="Ett taktiskt tecken för ett eget mekaniserat infanterikompani." /></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="falt" class="field">
+        <div class="wrap">
+          <div class="field-head">
+            <h2>Verktyg som inte behöver täckning.</h2>
+            <p class="lede">Appen har aldrig kontakt med något nät, så den fungerar lika bra i skogen som hemma. Prova att räkna om en position.</p>
+          </div>
+          <div id="omvandla" class="convert">
+            <div class="convert-in">
+              <fieldset class="systems">
+                <legend>Jag har</legend>
+                <label><input type="radio" name="system" value="mgrs" checked /><span>MGRS</span></label>
+                <label><input type="radio" name="system" value="wgs84" /><span>WGS 84</span></label>
+                <label><input type="radio" name="system" value="sweref99" /><span>SWEREF 99</span></label>
+              </fieldset>
+              <label class="field-label" for="position">Position</label>
+              <input type="text" id="position" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="position-fel" />
+              <p id="position-fel" class="error" data-error aria-live="polite"></p>
+              <dl>
+                <div><dt>MGRS</dt><dd data-out="mgrs"></dd></div>
+                <div><dt>WGS 84</dt><dd data-out="wgs84"></dd></div>
+                <div><dt>SWEREF 99 TM</dt><dd data-out="sweref99"></dd></div>
+              </dl>
+            </div>
+            <figure>
+              <svg viewBox="-1 -1 102 102" role="img" aria-label="Positionen i sin 100 km-ruta"></svg>
+              <figcaption><b data-out="square"></b> <span data-out="away"></span></figcaption>
+            </figure>
+          </div>
+          <div class="tools">
+            <div class="phone"><img src="/img/app-kompass.webp" width="640" height="1436" loading="lazy" alt="Kompassrosen med bäring 47 grader." /></div>
+            <div class="tool-text">
+              <h3>Vrid på kompassen</h3>
+              <p>Räkna om mellan grader, streck och gon, och få motbäringen på köpet.</p>
+            </div>
+            <div class="phone"><img src="/img/app-las.webp" width="640" height="1436" loading="lazy" alt="En order som läses upp rad för rad: Tre skyttar vid bron." /></div>
+            <div class="tool-text">
+              <h3>Skriv ordern, läs upp den</h3>
+              <p>7S, METHANE, fempunktsorder och fler. Fyll i, och läs sedan en rad i taget med stor text.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="integritet" class="quiet">
+        <img class="back" src="/img/ice.webp" width="2200" height="928" loading="lazy" alt="" />
+        <div class="wrap">
+          <h2>Den vet inte vem du är.</h2>
+          <div class="promises">
+            <p><b>Inget nät.</b> På Android får appen inte ansluta alls, det stoppar systemet. På iPhone finns ingen sådan spärr, så där är nätet avstängt i koden.</p>
+            <p><b>Ingen plats.</b> Appen frågar aldrig var du är. Du skriver in positioner själv.</p>
+            <p><b>Inget konto.</b> Inget namn, inget förband, ingen statistik och inga annonser.</p>
+            <p><b>Lite sparat.</b> Bara din träning och dina förhör, krypterat i telefonen. En knapp raderar allt.</p>
+          </div>
+          <p class="same">Sidan du läser nu fungerar likadant: inga kakor, ingen statistik, och det du skriver stannar i din webbläsare.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end">
+      <img class="back" src="/img/lake.webp" width="2048" height="1187" loading="lazy" alt="" />
+      <div class="wrap">
+        <div class="end-top">
+          <h2>Kommer till iPhone och Android.</h2>
+          <p class="lede">Den första versionen testas nu. Marschklar är gratis, och koden är öppen så att vem som helst kan granska den.</p>
+          <a class="button" href="https://github.com/Z3rio/marschklar">Koden på GitHub</a>
+        </div>
+        <div class="end-foot">
+          <div class="end-logo">{{symbol}}</div>
+          <div>
+            <p>Marschklar är ett hobbyprojekt utan koppling till Försvarsmakten eller Plikt- och prövningsverket. Innehållet bygger på öppet publicerade källor, som alltid anges i appen. Träningen har inte granskats av någon expert.</p>
+            <p>
+              Foton från Wikimedia Commons, beskurna och ljusjusterade:
+              <a href="https://commons.wikimedia.org/wiki/File:38_Von_Norden_kommend_zum_Lajtavrre.jpg">Samiland</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:M%C3%B6ssebergs_fornborg_%28RA%C3%84-nr_Vilske-Kleva_113-1%29_i_skymning_och_dimma_8709.jpg">Gunnar Creutz</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Fog_in_M%C3%A4laren_lake.jpg">Yousef Tavakoli</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Abisko_mountains_winter.jpg">Mickaël Delcey</a> och
+              <a href="https://commons.wikimedia.org/wiki/File:29maj2013_Landsort_fyr_dimma.JPG">LenHen01</a>
+              (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.sv">CC BY-SA 4.0</a>) samt
+              <a href="https://commons.wikimedia.org/wiki/File:Foggy_Sweden_%28110514601%29.jpeg">Robin Stumm</a>
+              (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.sv">CC BY-SA 3.0</a>). De ändrade bilderna har samma licenser.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
