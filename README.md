@@ -21,15 +21,13 @@
 
 <img src="docs/readme/hero.webp" alt="Three phones in front of a misty Swedish lake: a hand signal shown by a moving figure, today's training session, and a compass.">
 
-<br>
-
 *Marschklar* means ready to march. The idea is that you should be, before the day you report for duty.
 
 ## Train
 
 <img src="docs/readme/train.webp" alt="A sixteen-week programme for ranger selection, a session running with 9:43 left of the warm-up, and the list of exercises in that session.">
 
-**The programmes the units themselves have published.** For basic training, the amphibious corps, clearance divers,
+**Programmes that Försvarsmakten and its own units have published.** For basic training, the amphibious corps, clearance divers,
 airborne rangers (FJS) and special forces (SOG). There are thirteen, and several had disappeared from the web.
 
 - Open the app and today's session is there. Press start, and it takes you through each set, interval and rest.
@@ -66,13 +64,11 @@ right or wrong.
 
 An app for conscripts should know as little as possible about them.
 
-| | |
-|---|---|
-| **No network** | On Android the app isn't allowed to connect at all, so the system stops it. iPhone has no such setting, so there we block it in the code. |
-| **No position** | It never asks where you are. You type a position in yourself. |
-| **No account** | No name, no unit, no analytics, no ads. |
-| **Little saved** | Your training and quiz progress, encrypted, on your phone only. Reports, orders and positions are never saved. |
-| **One button** | *Radera allt som sparats* deletes everything. |
+- **No network.** On Android the app isn't allowed to connect at all, so the system stops it. iPhone has no such setting, so there we block it in the code.
+- **No position.** It never asks where you are. You type a position in yourself.
+- **No account.** No name, no unit, no analytics, no ads.
+- **Little saved.** Your training and quiz progress, encrypted, on your phone only. Reports, orders and positions are never saved.
+- **One button.** *Radera allt som sparats* deletes everything.
 
 You don't have to trust us. [How to check it yourself](docs/PRIVACY.md) goes through every promise, and each change to the
 code is tested against them.
