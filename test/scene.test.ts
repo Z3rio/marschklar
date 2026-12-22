@@ -15,8 +15,9 @@ test('daylight is roughly right for the middle of Sweden', () => {
 });
 test('pictures follow the goal, the season and the light', () => {
   const at = (d: string) => new Date(d);
-  assert.equal(sceneFor('jagare', at('2026-12-22T11:00Z'), false), 'abisko');
-  assert.equal(sceneFor('jagare', at('2026-12-22T18:00Z'), false), 'dusk');
-  assert.equal(sceneFor('jagare', at('2026-07-01T11:00Z'), false), 'fells');
-  assert.equal(sceneFor('jagare', at('2026-07-01T11:00Z'), true), 'dusk');
+  assert.equal(sceneFor('monstring', at('2026-12-22T11:00Z'), false), 'ice');
+  assert.equal(sceneFor('monstring', at('2026-07-01T11:00Z'), false), 'river');
+  assert.equal(sceneFor('jagare', at('2026-07-01T11:00Z'), false), 'ranger');
+  assert.equal(sceneFor('jagare', at('2026-12-22T18:00Z'), false), 'ranger-night');
+  assert.equal(sceneFor('jagare', at('2026-07-01T11:00Z'), true), 'ranger-night');
 });

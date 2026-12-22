@@ -5,11 +5,14 @@ import type { SceneId } from '../scene/scenes';
 const PHOTOS: Record<SceneId, number> = {
   dusk: require('../../assets/images/foton/dusk.webp'),
   ice: require('../../assets/images/foton/ice.webp'),
-  fells: require('../../assets/images/foton/fells.webp'),
-  abisko: require('../../assets/images/foton/abisko.webp'),
-  skerries: require('../../assets/images/foton/skerries.webp'),
   river: require('../../assets/images/foton/river.webp'),
-  lake: require('../../assets/images/foton/lake.webp'),
+  ranger: require('../../assets/images/foton/ranger.webp'),
+  'ranger-night': require('../../assets/images/foton/ranger-night.webp'),
+  combatboat: require('../../assets/images/foton/combatboat.webp'),
+  'combatboat-night': require('../../assets/images/foton/combatboat-night.webp'),
+  divers: require('../../assets/images/foton/divers.webp'),
+  raft: require('../../assets/images/foton/raft.webp'),
+  hercules: require('../../assets/images/foton/hercules.webp'),
 };
 
 /** A photograph that settles into the ground below it. */
