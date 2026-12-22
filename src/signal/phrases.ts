@@ -1,0 +1,43 @@
+import { from } from '../facts/sources.ts';
+
+/** What is said on the radio, in our own shorter words. */
+export const PHRASE_GROUPS = ['Vanligast', 'Uppfattade du?', 'Skriftligt meddelande', 'Rätta', 'Viktigt', 'Nätet'] as const;
+export const PHRASES: [phrase: string, meaning: string, group: (typeof PHRASE_GROUPS)[number]][] = [
+  ['KOM', 'Jag har talat klart. Nu väntar jag på ditt svar', 'Vanligast'],
+  ['KLART SLUT', 'Trafiken är avslutad. Inget svar väntas', 'Vanligast'],
+  ['FRÅN', 'Sägs före den egna anropssignalen', 'Vanligast'],
+  ['UPPFATTAT', 'Jag har tagit emot meddelandet och kvitterar det', 'Vanligast'],
+  ['VÄNTA', 'Jag gör ett kort uppehåll eller är inte redo än', 'Vanligast'],
+  ['INGET SVAR', 'Stationen jag ropade på har inte svarat', 'Vanligast'],
+  ['ALLA', 'Anrop till flera stationer på en gång', 'Vanligast'],
+  ['UTOM', 'Undantar en station från ett gruppanrop', 'Vanligast'],
+  ['REPETERA', 'Sänd om det du sa', 'Uppfattade du?'],
+  ['JAG REPETERAR', 'Nu sänder jag om det jag sa', 'Uppfattade du?'],
+  ['ORDET EFTER', 'Pekar ut ett visst ord som ska sändas om', 'Uppfattade du?'],
+  ['KOLLATIONERA', 'Läs tillbaka det jag sa, ord för ord', 'Uppfattade du?'],
+  ['RÄTT', 'Du läste tillbaka det korrekt', 'Uppfattade du?'],
+  ['TALA LÅNGSAMMARE', 'Sänk takten, det är svårt att höra', 'Uppfattade du?'],
+  ['TALA TYDLIGARE', 'Artikulera bättre', 'Uppfattade du?'],
+  ['SÄND TVÅ GÅNGER', 'Säg allt två gånger, förbindelsen är svår', 'Uppfattade du?'],
+  ['HÖRBARHET FRÅGAS', 'Hur hör du mig?', 'Uppfattade du?'],
+  ['SKRIV', 'Ta fram pennan, nu kommer ett skriftligt meddelande', 'Skriftligt meddelande'],
+  ['SLUT', 'Det skriftliga meddelandet är slut', 'Skriftligt meddelande'],
+  ['TJÄNSTEANMÄRKNING', 'Nu kommer meddelandets klass eller metod', 'Skriftligt meddelande'],
+  ['SIFFROR', 'Det som följer är siffror', 'Skriftligt meddelande'],
+  ['MOTTAGNINGSBEVIS', 'Meddela när mottagaren har läst det', 'Skriftligt meddelande'],
+  ['FEL', 'Jag sa fel. Det rätta kommer direkt efter', 'Rätta'],
+  ['RÄTTELSE', 'Rättar ett meddelande som redan är sänt', 'Rätta'],
+  ['STÅR', 'Den felaktiga formuleringen i det gamla meddelandet', 'Rätta'],
+  ['SKA STÅ', 'Den korrekta formuleringen', 'Rätta'],
+  ['ALARM', 'Högsta företräde. Bryter all annan trafik', 'Viktigt'],
+  ['BRÅDSKANDE', 'Näst högsta företräde. Får bryta lägre trafik', 'Viktigt'],
+  ['PRIORITET', 'Företräde framför rutintrafik', 'Viktigt'],
+  ['SKARPT MEDDELANDE', 'Det här är på riktigt, inte övning', 'Viktigt'],
+  ['FÖRBINDELSEN PROVAS', 'Jag kontrollerar bara att sambandet fungerar', 'Nätet'],
+  ['RADIOTYSTNAD INTAS', 'Huvudstationen beordrar att ingen får sända', 'Nätet'],
+  ['TID FRÅGAS', 'Jag vill ställa klockan', 'Nätet'],
+  ['VIASIGNALERING', 'Skicka vidare till den som ska ha det', 'Nätet'],
+  ['STÄNG', 'Sluta passa radion', 'Nätet'],
+  ['ÖVERGÅNG', 'Byt frekvens eller kanal nu', 'Nätet'],
+];
+export const PHRASE_SOURCE = from('tfn', 'Bilaga 1, sidorna 76–79');
