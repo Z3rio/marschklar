@@ -19,17 +19,16 @@
 ## Milestones
 
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
-2. **Ranks, quizzes and search.**
-3. **Training.** Self-test, role requirements and programmes: general mönstring and jägarsoldat, then amfibie and röjdykare.
-4. **I-prov practice and hand signals.**
+2. **Ranks, quizzes and search.** *Done.*
+3. **Training.** Test results, role requirements and an eight-week programme for mönstring, jägarsoldat, amfibiesoldat and röjdykare. *Done.*
+4. **I-prov practice and hand signals.** Number series and figures are done. Vocabulary, spatial reasoning and hand signals remain.
 
 ## Before going public
 
 - [ ] Rules for showing rank insignia
 - [ ] Is the name free: Google Play, trademarks, domains?
-- [ ] Current requirements for conscripts. Försvarsmakten's
-      [kravprofiler.pdf](https://www.forsvarsmakten.se/globalassets/03-varnplikt-och-karriar/kravprofiler.pdf) covers officer
-      training. The conscript figures found so far are from 2021.
+- [ ] Check every requirement in `src/train/tests.ts` again. No minimum values for conscripts are published, apart from
+      the jägar test. The jägarsoldat and amfibiesoldat figures are for employed soldiers, and the app says so.
 - [ ] Read the criticism of earlier apps on r/sverigesforsvarsmakt and check it off
 - [ ] The final app identifier, which cannot change after release (now `com.z3rio.marschklar`)
 - [ ] Search the Git history for anything that should not be public
@@ -41,4 +40,7 @@
 | Swedish alphabet and digits | Försvarsmakten, H SB TFN 2021, annex 2, page 80 |
 | NATO alphabet | nato.int, The NATO phonetic alphabet |
 | Morse | ITU-R M.1677-1 (2009). Å, Ä and Ö are Swedish additions |
+| Ranks and insignia | Försvarsmaktens gradbeteckningar (2024), checked against FFS 2022:4 |
+| Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
+| Distance and bearing | Verified against PROJ |
 | Coordinates | Verified against PROJ and NGA GEOTRANS, see `scripts/make-geo-fixtures.py` |

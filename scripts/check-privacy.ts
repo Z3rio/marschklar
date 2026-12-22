@@ -15,8 +15,8 @@ const problems: string[] = [];
 
 // Every direct dependency is approved by hand. Adding one means editing this list in review.
 const APPROVED = new Set([
-  'expo', 'expo-asset', 'expo-audio', 'expo-clipboard', 'expo-constants', 'expo-file-system', 'expo-font', 'expo-linking',
-  'expo-router', 'expo-splash-screen', 'expo-status-bar', 'expo-system-ui', 'react', 'react-native',
+  'expo', 'expo-asset', 'expo-audio', 'expo-clipboard', 'expo-constants', 'expo-file-system', 'expo-font', 'expo-keep-awake', 'expo-linking',
+  'expo-router', 'expo-secure-store', 'expo-splash-screen', 'expo-status-bar', 'expo-system-ui', 'react', 'react-native',
   'react-native-safe-area-context', 'react-native-screens', 'react-native-svg',
 ]);
 const FORBIDDEN_PACKAGE =

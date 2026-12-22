@@ -1,19 +1,20 @@
 import * as Clipboard from 'expo-clipboard';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 import { FONT, useColors } from './theme';
-import { Type } from './Type';
+import { Type, type Variant } from './Type';
 
-export function Segmented<T extends string>({ options, value, onChange, label }: {
-  options: { id: T; label: string }[];
+/** A quiet choice between a few views: the chosen word is underlined in the ground's own ink. */
+export function Choice<T extends string>({ options, value, onChange, label }: {
+  options: readonly { id: T; label: string }[];
   value: T;
   onChange: (id: T) => void;
   label: string;
 }) {
   const c = useColors();
   return (
-    <View style={[s.segments, { backgroundColor: c.sunken }]} accessibilityRole="radiogroup" accessibilityLabel={label}>
+    <View style={[s.choice, { borderBottomColor: c.line }]} accessibilityRole="radiogroup" accessibilityLabel={label}>
       {options.map((o) => {
         const on = o.id === value;
         return (
@@ -22,11 +23,9 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
             onPress={() => onChange(o.id)}
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
-            style={[s.segment, on && { backgroundColor: c.spruce }]}
+            style={[s.choiceItem, { borderBottomColor: on ? c.ink : 'transparent' }]}
           >
-            <Type variant="small" color={on ? 'onSpruce' : 'ink'} style={s.segmentText} maxFontSizeMultiplier={1.4}>
-              {o.label}
-            </Type>
+            <Type variant="value" color={on ? 'ink' : 'muted'} maxFontSizeMultiplier={1.3}>{o.label}</Type>
           </Pressable>
         );
       })}
@@ -43,7 +42,7 @@ export function Field({ label, error, value, onChangeText, ...rest }: TextInputP
   const c = useColors();
   return (
     <View>
-      <View style={[s.field, { borderColor: error ? c.error : c.field }]}>
+      <View style={[s.field, { borderColor: error ? c.mark : c.ink }]}>
         <View style={s.fill}>
           <Type variant="small" color="muted">{label}</Type>
           <TextInput
@@ -68,32 +67,81 @@ export function Field({ label, error, value, onChangeText, ...rest }: TextInputP
         )}
       </View>
       {error ? (
-        <Type variant="small" color="error" accessibilityLiveRegion="polite" style={s.error}>{error}</Type>
+        <Type variant="small" color="mark" accessibilityLiveRegion="polite" style={s.error}>{error}</Type>
       ) : null}
     </View>
   );
 }
 
-export function Button({ label, icon, onPress, disabled, tone = 'spruce' }: {
+export function Button({ label, icon, onPress, disabled, quiet, wide, tall }: {
   label: string;
-  icon?: 'play' | 'stop';
+  icon?: IconName;
   onPress: () => void;
   disabled?: boolean;
-  tone?: 'spruce' | 'white';
+  quiet?: boolean;
+  wide?: boolean;
+  tall?: boolean;
 }) {
   const c = useColors();
-  const [bg, fg] = tone === 'white' ? ['#ffffff', '#14241f'] : [c.spruce, c.onSpruce];
+  const [bg, fg] = quiet ? [c.sunken, c.ink] : [c.button, c.onButton];
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
-      style={({ pressed }) => [s.button, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.8 : 1 }]}
+      style={({ pressed }) => [s.button, tall && s.tall, wide && s.fill, { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.82 : 1 }]}
     >
-      {icon && <Icon name={icon} size={18} color={fg} />}
-      <Type variant="button" color={fg}>{label}</Type>
+      {icon && <Icon name={icon} size={tall ? 22 : 18} color={fg} />}
+      <Type variant={tall ? 'option' : 'value'} color={fg} maxFontSizeMultiplier={1.3}>{label}</Type>
     </Pressable>
+  );
+}
+
+/** A large value with minus and plus. Hold to go faster. */
+export function Stepper({ label, value, onStep, variant = 'number' }: {
+  label: string;
+  value: string;
+  onStep: (direction: 1 | -1, fast: boolean) => void;
+  variant?: Variant;
+}) {
+  const c = useColors();
+  const timer = useRef<ReturnType<typeof setInterval>>(undefined);
+  const step = useRef(onStep);
+  step.current = onStep;
+  const stop = () => clearInterval(timer.current);
+  useEffect(() => stop, []);
+  const hold = (d: 1 | -1) => () => {
+    let n = 0;
+    timer.current = setInterval(() => step.current(d, ++n > 12), 90);
+  };
+  return (
+    <View
+      style={s.stepper}
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLabel={label}
+      accessibilityValue={{ text: value }}
+      accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+      onAccessibilityAction={(e) => onStep(e.nativeEvent.actionName === 'increment' ? 1 : -1, false)}
+    >
+      <View style={s.fill}>
+        <Type variant="small" color="muted">{label}</Type>
+        <Type variant={variant} numberOfLines={1} adjustsFontSizeToFit>{value}</Type>
+      </View>
+      {([-1, 1] as const).map((d) => (
+        <Pressable
+          key={d}
+          onPress={() => onStep(d, false)}
+          onLongPress={hold(d)}
+          onPressOut={stop}
+          delayLongPress={350}
+          style={({ pressed }) => [s.round, { backgroundColor: c.button, opacity: pressed ? 0.8 : 1 }]}
+        >
+          <Icon name={d > 0 ? 'plus' : 'minus'} size={22} color={c.onButton} />
+        </Pressable>
+      ))}
+    </View>
   );
 }
 
@@ -155,13 +203,15 @@ export function Row({ children, trailing, onPress, last, accessibilityLabel, rol
 
 const s = StyleSheet.create({
   fill: { flex: 1 },
-  segments: { flexDirection: 'row', borderRadius: 14, padding: 3 },
-  segment: { flex: 1, minHeight: 44, borderRadius: 11, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  segmentText: { fontFamily: FONT.semibold, textAlign: 'center' },
-  field: { borderWidth: 1.5, borderRadius: 14, paddingLeft: 14, paddingTop: 10, flexDirection: 'row', alignItems: 'center' },
-  input: { fontFamily: FONT.semibold, fontSize: 23, letterSpacing: -0.3, paddingVertical: 6, paddingHorizontal: 0, marginBottom: 4, minHeight: 40 },
+  choice: { flexDirection: 'row', gap: 22, borderBottomWidth: 2 },
+  choiceItem: { minHeight: 46, justifyContent: 'center', borderBottomWidth: 4, marginBottom: -2 },
+  field: { borderWidth: 2, paddingLeft: 14, paddingTop: 10, flexDirection: 'row', alignItems: 'center' },
+  input: { fontFamily: FONT.bold, fontSize: 24, paddingVertical: 6, paddingHorizontal: 0, marginBottom: 4, minHeight: 40 },
   hit: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   error: { marginTop: 8, marginHorizontal: 2 },
-  button: { minHeight: 54, borderRadius: 27, paddingHorizontal: 26, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  button: { minHeight: 54, borderRadius: 6, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  tall: { minHeight: 64 },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  round: { width: 58, height: 58, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   row: { minHeight: 60, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1 },
 });

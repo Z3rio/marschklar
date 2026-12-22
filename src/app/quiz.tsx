@@ -1,0 +1,194 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { DECKS, round, type DeckId, type Prompt, type Question } from '../quiz/quiz';
+import { DECK_TONE } from '../quiz/tones';
+import { Insignia } from '../ranks/Insignia';
+import { useMorsePlayer } from '../signal/useMorsePlayer';
+import { learn } from '../store/state';
+import { snapshot, update } from '../store/store';
+import { Button } from '../ui/controls';
+import { FigureView } from '../ui/FigureView';
+import { Icon } from '../ui/Icon';
+import { MorseSign } from '../ui/MorseSign';
+import { Screen } from '../ui/Screen';
+import { GUTTER, useTone } from '../ui/theme';
+import { Type } from '../ui/Type';
+
+export default function Quiz() {
+  const { deck: param } = useLocalSearchParams<{ deck: string }>();
+  const deck = (param in DECKS ? param : 'sv') as DeckId;
+  return <Round key={deck} deck={deck} />;
+}
+
+function Round({ deck }: { deck: DeckId }) {
+  const tone = DECK_TONE[deck];
+  const c = useTone(tone);
+  const [questions, setQuestions] = useState(() => round(deck, snapshot().known));
+  const [at, setAt] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [missed, setMissed] = useState<Question[]>([]);
+  const morse = useMorsePlayer();
+  const enter = useEntrance(at);
+  const q = questions[at];
+
+  const answer = (i: number) => {
+    if (picked !== null || !q) return;
+    setPicked(i);
+    const right = i === q.answer;
+    AccessibilityInfo.announceForAccessibility(right ? 'Rätt' : `Fel. Rätt svar är ${q.options[q.answer]!.text}`);
+    if (!right) setMissed((m) => [...m, q]);
+    if (q.key) update((s) => learn(s, q.key!, right));
+  };
+  const next = () => {
+    morse.stop();
+    setPicked(null);
+    setAt(at + 1);
+  };
+  const again = () => {
+    setQuestions(round(deck, snapshot().known));
+    setMissed([]);
+    setAt(0);
+  };
+
+  if (!q) {
+    const right = questions.length - missed.length;
+    return (
+      <Screen
+        tone={tone}
+        leading="close"
+        footer={
+          <View style={s.pair}>
+            <Button tall wide label="En runda till" onPress={again} />
+          </View>
+        }
+      >
+        <Type variant="giant" numberOfLines={1} adjustsFontSizeToFit accessibilityLabel={`${right} av ${questions.length} rätt`} style={s.score}>{right}</Type>
+        <Type variant="title">{right === questions.length ? 'Alla rätt' : `av ${questions.length} rätt`}</Type>
+        {missed.length > 0 && (
+          <View style={s.missed}>
+            <Type variant="heading">Att öva mer på</Type>
+            {missed.map((m, i) => (
+              <View key={i} accessible style={[s.miss, { borderBottomColor: c.line }]}>
+                <View style={s.missPrompt}><Small prompt={m.prompt} /></View>
+                {m.options[m.answer]!.figure ? <FigureView figure={m.options[m.answer]!.figure!} size={44} /> : <Type variant="option">{m.options[m.answer]!.text}</Type>}
+              </View>
+            ))}
+          </View>
+        )}
+      </Screen>
+    );
+  }
+
+  const shown = picked !== null;
+  const figures = q.options.some((o) => o.figure);
+  return (
+    <Screen
+      tone={tone}
+      leading="close"
+      trailing={<Type variant="value" style={s.count}>{at + 1} av {questions.length}</Type>}
+      footer={<View style={!shown && s.hidden} importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}><Button tall label={at + 1 === questions.length ? 'Se resultatet' : 'Nästa fråga'} disabled={!shown} onPress={next} /></View>}
+    >
+      <Animated.View style={[s.prompt, enter]}>
+        <Big prompt={q.prompt} />
+      </Animated.View>
+      {q.prompt.kind === 'morse' && (
+        <View style={s.listen}>
+          <Button quiet icon={morse.playing ? 'stop' : 'soundOn'} label={morse.playing ? 'Stoppa' : 'Lyssna'} onPress={() => (morse.playing ? morse.stop() : morse.play((q.prompt as { code: string }).code, 12))} />
+        </View>
+      )}
+      <Type variant="option" style={s.ask}>{q.ask}</Type>
+      <View style={figures ? [s.grid, { borderColor: c.ink }] : [s.list, { borderTopColor: c.ink }]}>
+        {q.options.map((o, i) => {
+          const right = shown && i === q.answer;
+          const wrong = shown && i === picked && !right;
+          return (
+            <Pressable
+              key={i}
+              onPress={() => answer(i)}
+              disabled={shown}
+              accessibilityRole="button"
+              accessibilityLabel={`${o.text}${right ? ', rätt svar' : wrong ? ', ditt svar, fel' : ''}`}
+              style={({ pressed }) => [
+                figures ? s.figure : s.option,
+                { borderColor: c.ink, backgroundColor: right && !figures ? c.ink : pressed ? c.sunken : 'transparent', opacity: shown && !right && !wrong ? 0.45 : 1 },
+              ]}
+            >
+              {o.figure ? (
+                <>
+                  <FigureView figure={o.figure} size={74} />
+                  {(right || wrong) && <View style={s.badge}><Icon name={right ? 'done' : 'clear'} size={30} color={c.mark} /></View>}
+                </>
+              ) : (
+                <>
+                  <Type variant="heading" color={right ? c.paper : 'ink'}>{o.text}</Type>
+                  {right && <Icon name="check" size={26} color={c.paper} />}
+                  {wrong && <Type variant="small" style={s.note}>{o.note ? `Ditt svar. ${o.note}` : 'Ditt svar'}</Type>}
+                </>
+              )}
+            </Pressable>
+          );
+        })}
+      </View>
+      {shown && q.why && <Type style={s.why}>{q.why}</Type>}
+    </Screen>
+  );
+}
+
+function Big({ prompt }: { prompt: Prompt }) {
+  const c = useTone('natt');
+  if (prompt.kind === 'glyph') return <Type variant="giant" style={s.glyph}>{prompt.text}</Type>;
+  if (prompt.kind === 'morse') return <View style={s.sign}><MorseSign code={prompt.code} size={24} color={c.mark} /></View>;
+  if (prompt.kind === 'rank') return <Insignia id={prompt.id} width={132} />;
+  if (prompt.kind === 'series') return <Type variant="display" style={s.series}>{prompt.numbers.join('  ')}  ?</Type>;
+  return <View style={s.figures}>{prompt.figures.map((f, i) => <FigureView key={i} figure={f} size={92} />)}</View>;
+}
+function Small({ prompt }: { prompt: Prompt }) {
+  if (prompt.kind === 'glyph') return <Type variant="heading">{prompt.text}</Type>;
+  if (prompt.kind === 'morse') return <MorseSign code={prompt.code} />;
+  if (prompt.kind === 'rank') return <Insignia id={prompt.id} width={30} />;
+  if (prompt.kind === 'series') return <Type variant="value">{prompt.numbers.join(', ')}</Type>;
+  return <View style={s.figuresSmall}>{prompt.figures.map((f, i) => <FigureView key={i} figure={f} size={30} />)}</View>;
+}
+
+/** Each new question slides in from the right, the way the next card is dealt. */
+function useEntrance(key: number) {
+  const t = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (reduce || !live) return;
+      t.setValue(0);
+      Animated.timing(t, { toValue: 1, duration: 340, easing: Easing.out(Easing.exp), useNativeDriver: true }).start();
+    });
+    return () => {
+      live = false;
+    };
+  }, [key, t]);
+  return { transform: [{ translateX: t.interpolate({ inputRange: [0, 1], outputRange: [90, 0] }) }] };
+}
+
+const s = StyleSheet.create({
+  pair: { flexDirection: 'row' },
+  hidden: { opacity: 0 },
+  count: { marginRight: 10 },
+  score: { marginTop: -10 },
+  missed: { marginTop: 34 },
+  miss: { minHeight: 58, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1 },
+  missPrompt: { width: 150 },
+  prompt: { minHeight: 200, justifyContent: 'center' },
+  glyph: { marginTop: -34, marginBottom: -26 },
+  sign: { height: 170, justifyContent: 'center' },
+  series: { marginVertical: 40 },
+  figures: { flexDirection: 'row', gap: 20, marginVertical: 30 },
+  figuresSmall: { flexDirection: 'row', gap: 6 },
+  listen: { alignItems: 'flex-start', marginBottom: 14 },
+  ask: { marginTop: 18, marginBottom: 14 },
+  list: { marginHorizontal: -GUTTER, borderTopWidth: 2 },
+  option: { minHeight: 60, paddingHorizontal: GUTTER, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: 2 },
+  note: { flexShrink: 1, textAlign: 'right' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: 2, borderLeftWidth: 2 },
+  figure: { width: '50%', height: 108, alignItems: 'center', justifyContent: 'center', borderRightWidth: 2, borderBottomWidth: 2 },
+  badge: { position: 'absolute', right: 8, top: 8 },
+  why: { marginTop: 14 },
+});

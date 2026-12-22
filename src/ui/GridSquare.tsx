@@ -26,22 +26,22 @@ export function GridSquare({ mgrs }: { mgrs: Mgrs }) {
       <View style={s.square} onLayout={(e) => setSize(e.nativeEvent.layout.width)}>
         {size > 0 && (
           <Svg width={size} height={size}>
-            <Rect width={size} height={size} fill={c.sunken} />
+            <Rect width={size} height={size} fill="#ffc448" />
             {Array.from({ length: 11 }, (_, i) => {
               const p = Math.min(size - 0.5, Math.max(0.5, (i * size) / 10));
-              const w = i % 5 ? 0.7 : 1.3;
+              const w = i % 5 ? 0.6 : 1.8;
               return [
-                <Line key={`v${i}`} x1={p} x2={p} y1={0} y2={size} stroke={c.grid} strokeWidth={w} />,
-                <Line key={`h${i}`} y1={p} y2={p} x1={0} x2={size} stroke={c.grid} strokeWidth={w} />,
+                <Line key={`v${i}`} x1={p} x2={p} y1={0} y2={size} stroke="#16181a" strokeWidth={w} />,
+                <Line key={`h${i}`} y1={p} y2={p} x1={0} x2={size} stroke="#16181a" strokeWidth={w} />,
               ];
             })}
             {hasDigits && (
               <>
-                <Path d={`M${x} ${size}V${y}H0`} stroke={c.mark} strokeWidth={2} fill="none" />
+                <Path d={`M${x} ${size}V${y}H0`} stroke="#a8127f" strokeWidth={3} fill="none" />
                 {cell > 12 ? (
-                  <Rect x={x - cell / 2} y={y - cell / 2} width={cell} height={cell} fill={c.mark} />
+                  <Rect x={x - cell / 2} y={y - cell / 2} width={cell} height={cell} fill="#a8127f" />
                 ) : (
-                  <Circle cx={x} cy={y} r={6} fill={c.mark} stroke={c.paper} strokeWidth={2} />
+                  <Circle cx={x} cy={y} r={6} fill="#a8127f" stroke="#ffffff" strokeWidth={2} />
                 )}
               </>
             )}

@@ -2,19 +2,26 @@
 
 A Swedish-language app for people preparing for mönstring, selection or military service. For iOS and Android.
 
-**The app never uses the network, never asks where you are and never saves what you type.** You don't have to take
-our word for it: see [how to check](docs/PRIVACY.md).
+**The app never uses the network and never asks where you are.** Your training results stay encrypted on your phone.
+You don't have to take our word for it: see [how to check](docs/PRIVACY.md).
 
 Marschklar is a hobby project. It has no connection to Försvarsmakten or Plikt- och prövningsverket.
 
+![Screens](docs/screens.png)
+
 ## What works today
 
+- Train for mönstring, jägarsoldat, amfibiesoldat or röjdykare: an eight-week programme with a timer that guides each session
+- Log test results next to published requirements, with the source and what each number means
+- Practise ranks, both alphabets, Morse, number series and figures. Items you miss come back sooner
+- Search everything offline. Type a position, a bearing or Morse and get the answer directly
 - Convert between MGRS, WGS 84 and SWEREF 99 TM, and see where the point lies in its 100 km square
 - Convert a bearing between degrees, 6400 and 6300 mils and gon, with the back bearing
 - Spell a word in Försvarsmakten's or NATO's alphabet
 - Convert text to Morse and back, with sound and light
+- Measure distance and bearing between two points, estimate range in mils, and work out march time
 
-Quizzes, ranks, search and training come next: see [the plan](docs/PLAN.md).
+What comes next: [the plan](docs/PLAN.md).
 
 ## Run it
 

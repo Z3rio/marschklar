@@ -14,7 +14,7 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   userInterfaceStyle: 'automatic',
-  backgroundColor: '#17362e',
+  backgroundColor: '#ffffff',
   ios: {
     bundleIdentifier: id,
     supportsTablet: false,
@@ -32,14 +32,15 @@ const config: ExpoConfig = {
     blockedPermissions: development ? [] : BLOCKED_PERMISSIONS,
     adaptiveIcon: {
       foregroundImage: './assets/images/icon-foreground.png',
-      monochromeImage: './assets/images/icon-foreground.png',
+      monochromeImage: './assets/images/icon-monochrome.png',
       backgroundImage: './assets/images/icon-background.png',
     },
   },
   plugins: [
     'expo-router',
     ['expo-audio', { microphonePermission: false, recordAudioAndroid: false, enableBackgroundPlayback: false }],
-    ['expo-splash-screen', { image: './assets/images/splash.png', imageWidth: 120, backgroundColor: '#17362e' }],
+    ['expo-secure-store', { faceIDPermission: false, configureAndroidBackup: false }],
+    ['expo-splash-screen', { image: './assets/images/splash.png', imageWidth: 150, backgroundColor: '#ffffff', dark: { image: './assets/images/splash-dark.png', backgroundColor: '#13191a' } }],
   ],
   experiments: { typedRoutes: true },
 };

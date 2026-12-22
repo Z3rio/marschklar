@@ -1,6 +1,9 @@
 /** Libraries ask for these. The app needs none of them, so they are removed from the merged manifest. */
 export const BLOCKED_PERMISSIONS = [
   'INTERNET',
+  // Asked for by expo-secure-store, which we use without fingerprint or face.
+  'USE_BIOMETRIC',
+  'USE_FINGERPRINT',
   'ACCESS_NETWORK_STATE',
   'ACCESS_WIFI_STATE',
   'ACCESS_COARSE_LOCATION',

@@ -4,7 +4,9 @@
 |---|---|---|
 | No network | Android: the release build does not have the Internet permission, so the system refuses every connection. iOS has no such permission: no code calls the network, and the JavaScript network APIs are replaced with functions that throw. | Android: `aapt2 dump permissions marschklar.apk`. iPhone: Settings, Privacy & Security, App Privacy Report. |
 | No location | No location library, and no location permission on either platform. | The app is not listed under Location Services. |
-| Nothing saved | What you type stays in memory. Playing Morse writes a sound file to the cache, which is deleted when playback stops or you leave the page. | Read `src/signal/useMorsePlayer.ts`. |
+| Only your training is saved | Your goal, test results, finished sessions and quiz progress. Encrypted with a key held by Android Keystore or the iOS Keychain, on this phone only. No name, unit or service dates. Coordinates and messages are never saved. | Read `src/store`. |
+| Nothing in backups | Android: backup is off for the whole app. iOS: the Keychain items are marked for this device only. | `allowBackup` in the APK manifest, and `WHEN_UNLOCKED_THIS_DEVICE_ONLY` in `src/store/store.ts` |
+| Sound files are temporary | Playing Morse or a countdown writes a sound file to the cache, which is deleted when playback stops or you leave the page. | Read `src/signal/useMorsePlayer.ts`. |
 | No tracking | No accounts, analytics, crash reports or ads. Every direct dependency is on an approved list. | `scripts/check-privacy.ts` |
 
 `npm run privacy` checks the source, the dependencies and the resolved configuration. CI also checks the merged Android
@@ -18,7 +20,7 @@ manifest, where permissions requested by libraries would show up.
 - Links to sources open in your browser, which does use the network.
 - The development variant can use the network. It has a different name and must never be published.
 
-## When saving is added
+## Deleting
 
-Milestone 3 stores training results. They must be encrypted, kept out of iCloud and Google backups, and removable with
-one tap. No name, unit or service dates.
+"Radera allt som sparats" in the app removes everything at once. On Android, uninstalling does too. On iOS the system can
+keep Keychain items after an app is removed, so the app deletes what is left the first time it starts after being reinstalled.

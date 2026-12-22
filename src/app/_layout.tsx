@@ -1,24 +1,21 @@
 import '../privacy/noNetwork';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { NativeTabs } from 'expo-router/native-tabs';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useFonts } from 'expo-font';
-import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { Platform } from 'react-native';
-import { FONT, useColors, useDark } from '../ui/theme';
+import { FONT, useDark, useTone } from '../ui/theme';
 
 SplashScreen.preventAutoHideAsync();
-const ios = Platform.OS === 'ios';
+export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
-  const c = useColors();
+  const c = useTone('papper');
   const dark = useDark();
   const [loaded, error] = useFonts({
-    [FONT.regular]: require('../../assets/fonts/FamiljenGrotesk-Regular.ttf'),
-    [FONT.medium]: require('../../assets/fonts/FamiljenGrotesk-Medium.ttf'),
-    [FONT.semibold]: require('../../assets/fonts/FamiljenGrotesk-SemiBold.ttf'),
-    [FONT.bold]: require('../../assets/fonts/FamiljenGrotesk-Bold.ttf'),
+    [FONT.regular]: require('../../assets/fonts/SofiaSans-Regular.ttf'),
+    [FONT.semibold]: require('../../assets/fonts/SofiaSans-SemiBold.ttf'),
+    [FONT.bold]: require('../../assets/fonts/SofiaSans-ExtraBold.ttf'),
+    [FONT.condensed]: require('../../assets/fonts/SofiaSansExtraCondensed-ExtraBold.ttf'),
   });
   const ready = loaded || !!error;
   useEffect(() => {
@@ -27,26 +24,16 @@ export default function RootLayout() {
   if (!ready) return null;
 
   const base = dark ? DarkTheme : DefaultTheme;
-  const theme = { ...base, colors: { ...base.colors, primary: c.tab, background: c.paper, card: c.paper, text: c.ink, border: c.line } };
   return (
-    <ThemeProvider value={theme}>
-      <StatusBar style={dark ? 'light' : 'dark'} />
-      <NativeTabs
-        tintColor={c.tab}
-        backgroundColor={c.paper}
-        indicatorColor={c.sunken}
-        iconColor={{ default: c.muted, selected: c.tab }}
-        labelStyle={{ default: { color: c.muted }, selected: { color: c.tab } }}
-      >
-        <NativeTabs.Trigger name="verktyg">
-          <NativeTabs.Trigger.Label>Verktyg</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon {...(ios ? { sf: { default: 'safari', selected: 'safari.fill' } } : { src: require('../../assets/images/tab-verktyg.png') })} />
-        </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="lar">
-          <NativeTabs.Trigger.Label>Lär</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon {...(ios ? { sf: { default: 'book', selected: 'book.fill' } } : { src: require('../../assets/images/tab-lar.png') })} />
-        </NativeTabs.Trigger>
-      </NativeTabs>
+    <ThemeProvider value={{ ...base, colors: { ...base.colors, primary: c.mark, background: c.paper, card: c.paper, text: c.ink, border: c.line } }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="pass" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="quiz" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="mal" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="resultat" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="installningar" />
+      </Stack>
     </ThemeProvider>
   );
 }

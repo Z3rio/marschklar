@@ -1,0 +1,57 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Invented orienteering map</title>
+<!-- Computer-generated, not a real place. Rendered to assets/images by scripts/make-artwork.sh. Query: w, h, seed, dark=1, zoom,
+     mark=<size> (an M drawn as a course), map=0 (only the mark, on nothing) -->
+<style>*{margin:0}body{overflow:hidden}canvas{display:block}</style><body><script>
+const q=new URLSearchParams(location.search),OW=+q.get('w'),OH=+q.get('h'),zoom=+q.get('zoom')||1,W=Math.round(OW/zoom),H=Math.round(OH/zoom),dark=q.get('dark');
+const C=dark
+ ?{forest:[19,26,23],open:[92,68,16],rough:[52,43,18],g1:[24,48,31],g2:[24,68,38],g3:[25,90,46],water:[17,66,92],bank:[90,170,205],brown:[158,96,48],ink:'#dfe5df',marsh:[60,140,180],north:'rgba(90,170,205,.35)'}
+ :{forest:[255,255,255],open:[255,196,72],rough:[255,228,158],g1:[208,235,186],g2:[150,210,132],g3:[84,178,92],water:[122,204,240],bank:[10,60,90],brown:[196,104,40],ink:'#16181a',marsh:[0,140,205],north:'rgba(0,130,200,.38)'};
+let sd=+q.get('seed')||5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const noise=()=>{const P=[...Array(256).keys()];for(let i=255;i;i--){const j=rnd()*(i+1)|0;[P[i],P[j]]=[P[j],P[i]]}
+ const g=(x,y,X,Y)=>{const a=P[(P[X&255]+Y)&255]/256*6.2832;return Math.cos(a)*x+Math.sin(a)*y},f=t=>t*t*t*(t*(t*6-15)+10);
+ return(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y,U=f(u),V=f(v),a=g(u,v,X,Y),b=g(u-1,v,X+1,Y),d=g(u,v-1,X,Y+1),e=g(u-1,v-1,X+1,Y+1);return a+(b-a)*U+(d+(e-d)*U-a-(b-a)*U)*V}};
+const n1=noise(),n2=noise(),n3=noise(),n4=noise();
+const height=(x,y)=>{const u=x/430,v=y/430,a=n4(u*.7,v*.7)*.9,b=n4(u*.7+9,v*.7+4)*.9;return n1(u+a,v+b)+.38*n1(u*2.1+7,v*2.1)+.13*n1(u*4.6,v*4.6+3)};
+const veg=(x,y)=>n2(x/330,y/330)+.35*n2(x/120+5,y/120)+.12*n2(x/45,y/45+8);
+const wet=(x,y)=>n3(x/300,y/300)+.3*n3(x/110,y/110);
+const trail=(x,y)=>n3(x/520+20,y/520+11)+.18*n3(x/150+3,y/150);
+const F=(f)=>{const G=new Float32Array((W+2)*(H+2));for(let y=0;y<H+2;y++)for(let x=0;x<W+2;x++)G[y*(W+2)+x]=f(x,y);return G};
+const Hh=F(height),V=F(veg),M=F(wet),S=W+2;
+const c=document.createElement('canvas');c.width=W;c.height=H;document.body.append(c);const X=c.getContext('2d'),im=X.createImageData(W,H),D=im.data;
+const at=(G,i)=>[G[i],Math.hypot(G[i+1]-G[i],G[i+S]-G[i])+1e-6];
+const mixTo=(p,col,a)=>{p[0]+=(col[0]-p[0])*a;p[1]+=(col[1]-p[1])*a;p[2]+=(col[2]-p[2])*a},cl=t=>t<0?0:t>1?1:t;
+const LAKE=-.5,STEP=.092;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*S+x,[h,hg]=at(Hh,i),[v,vg]=at(V,i),[m,mg]=at(M,i),p=[...C.forest];
+ const over=(t)=>cl((v-t)/vg+.5),under=(t)=>cl((t-v)/vg+.5);
+ mixTo(p,C.rough,over(.2));mixTo(p,C.open,over(.27));mixTo(p,C.g1,under(-.2));mixTo(p,C.g2,under(-.31));mixTo(p,C.g3,under(-.42));
+ const lake=cl((LAKE-h)/hg+.5);
+ if(m>.3&&hg<.0042&&lake<1){const e=cl((m-.3)/mg/6);const l=Math.abs(y%15-7);mixTo(p,C.marsh,cl(2-l)*e*.9)}
+ const k=h/STEP,near=Math.round(k),d=Math.abs(k-near)*STEP/hg,index=near%5===0;mixTo(p,C.brown,cl((index?2.5:1.45)-d+.5)*(1-lake));
+ mixTo(p,C.water,lake);mixTo(p,C.bank,cl(1.7-Math.abs(h-LAKE)/hg+.5));
+ const j=(y*W+x)*4;D[j]=p[0];D[j+1]=p[1];D[j+2]=p[2];D[j+3]=255}
+X.putImageData(im,0,0);
+const lakeAt=(x,y)=>height(x,y)<LAKE-.0;
+X.lineCap='butt';X.lineJoin='round';X.strokeStyle=X.fillStyle=C.ink;
+// North lines
+X.save();X.strokeStyle=C.north;X.lineWidth=2.5;for(let x=150;x<W+200;x+=330){X.beginPath();X.moveTo(x,0);X.lineTo(x-H*.02,H);X.stroke()}X.restore();
+// Paths follow a level line of slow noise
+const follow=(level,dash,w)=>{for(let y0=20;y0<H;y0+=60)for(let x0=0;x0<W;x0+=60){}
+ const seen=[];for(let s=0;s<W+H;s+=26){let x=s<W?s:3,y=s<W?3:s-W;if(Math.abs(trail(x,y)-level)>.012)continue;if(seen.some(p=>Math.hypot(p[0]-x,p[1]-y)<90))continue;
+  let pts=[],dir=0;for(let k=0;k<1400;k++){const e=2,gx=(trail(x+e,y)-trail(x-e,y))/(2*e),gy=(trail(x,y+e)-trail(x,y-e))/(2*e),g=Math.hypot(gx,gy)+1e-9,er=trail(x,y)-level;x-=gx/g*Math.max(-3,Math.min(3,er/g));y-=gy/g*Math.max(-3,Math.min(3,er/g));let tx=-gy/g,ty=gx/g;
+   if(!dir){dir=(x+tx*20>0&&y+ty*20>0&&x+tx*20<W)?1:-1}x+=tx*dir*3;y+=ty*dir*3;if(x<-9||y<-9||x>W+9||y>H+9)break;pts.push([x,y])}
+  seen.push(...pts.filter((_,i)=>i%10==0));let on=false;X.setLineDash(dash);X.lineWidth=w;X.beginPath();for(const p of pts){if(lakeAt(...p)){on=false;continue}on?X.lineTo(...p):X.moveTo(...p);on=true}X.stroke();X.setLineDash([])}};
+follow(.02,[26,8],4.6);follow(.27,[15,8],3.2);follow(-.25,[15,8],3.2);
+// Cliffs on the steepest slopes, boulders where there is room
+const put=[];for(let t=0;t<2600&&put.length<16;t++){const x=rnd()*W,y=rnd()*H,e=3,gx=(height(x+e,y)-height(x-e,y))/(2*e),gy=(height(x,y+e)-height(x,y-e))/(2*e),g=Math.hypot(gx,gy);if(g<.0062||lakeAt(x,y)||put.some(p=>Math.hypot(p[0]-x,p[1]-y)<130))continue;put.push([x,y]);
+ X.save();X.translate(x,y);X.rotate(Math.atan2(-gy,-gx)-Math.PI/2);const L=20+rnd()*34;X.lineWidth=5;X.beginPath();X.moveTo(-L,0);X.lineTo(L,0);X.stroke();X.lineWidth=2.6;for(let k=-L+3;k<=L;k+=9){X.beginPath();X.moveTo(k,0);X.lineTo(k,10);X.stroke()}X.restore()}
+for(let k=0;k<46;k++){const x=rnd()*W,y=rnd()*H;if(lakeAt(x,y))continue;X.beginPath();X.arc(x,y,3.4+rnd()*2.2,0,7);X.fill()}
+// The app mark: a course that spells M, with a start triangle and a double finish ring.
+const o=document.createElement('canvas');o.width=OW;o.height=OH;const Y=o.getContext('2d');Y.imageSmoothingQuality='high';
+if(q.get('map')!=='0')Y.drawImage(c,0,0,OW,OH);
+if(+q.get('mark')){const u=+q.get('mark')/100,p=[[12,84],[24,20],[50,62],[76,20],[88,84]].map(([x,y])=>[OW/2+(x-50)*u,OH/2+(y-52)*u]),r=9.5;
+ const draw=(col,w)=>{Y.strokeStyle=col;Y.lineWidth=w*u;Y.lineJoin='round';Y.lineCap='butt';const R=r*u;
+  for(let i=0;i<4;i++){const[a,b]=[p[i],p[i+1]],d=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[0]-a[0])/d,y=(b[1]-a[1])/d;Y.beginPath();Y.moveTo(a[0]+x*R,a[1]+y*R);Y.lineTo(b[0]-x*R,b[1]-y*R);Y.stroke()}
+  p.forEach(([x,y],i)=>{Y.beginPath();if(!i){for(let k=0;k<3;k++){const a=k*2.0944-1.38;Y.lineTo(x+Math.cos(a)*R*1.22,y+Math.sin(a)*R*1.22)}Y.closePath()}else Y.arc(x,y,R,0,7);Y.stroke()})};
+ if(q.get('map')!=='0'||q.get('halo'))draw('#ffffff',11);draw(q.get('ink')||'#a8127f',5.4)}
+c.replaceWith(o);document.title='done';
+</script>

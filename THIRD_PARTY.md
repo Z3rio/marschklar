@@ -1,7 +1,7 @@
 # Third-party work
 
-- **Familjen Grotesk**: SIL Open Font License 1.1, see [assets/fonts/OFL.txt](assets/fonts/OFL.txt)
-- **Phosphor Icons** (paths in `src/ui/Icon.tsx`, and `assets/images/tab-*.png`): MIT License, copyright (c) 2023 Phosphor Icons
+- **Sofia Sans and Sofia Sans Extra Condensed**: SIL Open Font License 1.1, see [assets/fonts/OFL.txt](assets/fonts/OFL.txt)
+- **Phosphor Icons** (paths in `src/ui/Icon.tsx`): MIT License, copyright (c) 2023 Phosphor Icons
 
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
