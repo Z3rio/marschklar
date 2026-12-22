@@ -70,9 +70,10 @@ if (plist.UIBackgroundModes?.length) problems.push(`config: iOS background modes
 const ats = plist.NSAppTransportSecurity ?? {};
 if (ats.NSAllowsArbitraryLoads !== false || ats.NSAllowsLocalNetworking !== false) problems.push('config: iOS transport security is loosened');
 
-const OWN_PERMISSION = /^com\.z3rio\.marschklar\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION$/;
+/** AndroidX adds this one. It is internal to the app and named after its identifier. */
+const OWN_PERMISSION = `${config.android?.package}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`;
 const checkPermissions = (where: string, names: string[]) => {
-  for (const n of names) if (!OWN_PERMISSION.test(n)) problems.push(`${where}: asks for ${n}`);
+  for (const n of names) if (n !== OWN_PERMISSION) problems.push(`${where}: asks for ${n}`);
 };
 const option = (name: string) => {
   const i = process.argv.indexOf(name);

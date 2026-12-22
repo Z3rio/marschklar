@@ -43,6 +43,8 @@ npm run ios        # release build on a connected iPhone (needs a Mac with Xcode
 npm run android    # release build on an Android device or emulator (needs the Android SDK)
 ```
 
+iPhone versions for TestFlight are built by Expo's build service, from the committed code: `npx eas-cli build -p ios --auto-submit`.
+
 For development with live reload, set `APP_VARIANT=development` and run `npx expo run:ios` or `npx expo run:android`.
 Only that variant may use the network, to load code from your computer. It installs as a separate app, "Marschklar dev".
 
