@@ -9,12 +9,13 @@ import { Type } from './Type';
 const TABS: Record<string, [label: string, icon: IconName, on: IconName]> = {
   idag: ['I dag', 'idag', 'idagOn'],
   program: ['Program', 'program', 'programOn'],
+  monstring: ['Mönstring', 'monstring', 'monstringOn'],
   lar: ['Lär dig', 'lar', 'larOn'],
   verktyg: ['Fält', 'verktyg', 'verktygOn'],
 };
 const TAB_HEIGHT = 56;
 
-/** Four equal parts, always in the same place, so the thumb learns them. The bar stands on the same ground as the page. */
+/** Five equal parts, always in the same place, so the thumb learns them. The bar stands on the same ground as the page. */
 export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { tone } = useScene();
   const c = useTone(state.routes[state.index]?.name === 'idag' ? tone : 'papper');
@@ -34,7 +35,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
         return (
           <Pressable key={route.key} onPress={press} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={label} style={({ pressed }) => [s.tab, pressed && s.pressed]}>
             <Icon name={on ? filled : icon} size={26} color={colour} />
-            <Type color={colour} numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ fontSize: 13, lineHeight: 17, fontFamily: on ? FONT.semibold : FONT.medium }}>{label}</Type>
+            <Type color={colour} numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ fontSize: 12.5, lineHeight: 17, fontFamily: on ? FONT.semibold : FONT.medium }}>{label}</Type>
           </Pressable>
         );
       })}

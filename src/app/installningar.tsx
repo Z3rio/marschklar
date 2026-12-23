@@ -8,8 +8,8 @@ import { Type } from '../ui/Type';
 
 const PARTS = [
   ['Inget nät', 'Appen skickar och hämtar ingenting. På Android saknar den behörighet att använda internet. På iPhone kan du själv kontrollera det under Inställningar, Integritet och säkerhet, Appintegritetsrapport.'],
-  ['Det här sparas', 'Ditt mål, programmet och veckan, datumet du tränar mot, passen du har gjort, dina resultat, packlistan och vilka frågor du kan. Allt ligger krypterat i telefonen och följer inte med i säkerhetskopior.'],
-  ['Det här sparas inte', 'Det du skriver i rapporter och order, det du bockar av i fältlistorna, och koordinater. Det försvinner när du lämnar sidan. Skriv ändå aldrig riktiga lägen, namn eller förband i en privat telefon.'],
+  ['Det här sparas', 'Ditt mål, programmet och veckan, datumet du tränar mot, passen du har gjort, dina resultat, packlistorna, vilka frågor du kan och hur det gått i I-provet. Allt ligger krypterat i telefonen och följer inte med i säkerhetskopior.'],
+  ['Det här sparas inte', 'Det du skriver i rapporter och order, det du bockar av i fältlistorna, koordinater, din vikt i cykeltestet, resultaten av syn, färg och hörsel, och allt i övningssamtalet. Det försvinner när du lämnar sidan. Skriv ändå aldrig riktiga lägen, namn eller förband i en privat telefon.'],
   ['Ingen position', 'Appen frågar aldrig var du är. Bilderna följer ljuset och ibland årstiden, men det räknas bara ut från datumet. Koordinater skriver du in själv, och de sparas inte.'],
   ['Källor', 'Uppgifterna kommer från öppet publicerade dokument. Källan står där uppgiften visas. Träningsprogrammen är omskrivna med våra egna ord och har inte granskats av den som gjorde dem. Länkarna öppnas i din webbläsare, utanför appen.'],
   ['Fristående', 'Marschklar är ett hobbyprojekt och har ingen koppling till Försvarsmakten eller Plikt- och prövningsverket.'],
@@ -44,6 +44,10 @@ export default function Settings() {
             <Type style={s.text}>{text}</Type>
           </View>
         ))}
+        <View>
+          <Type variant="heading">Trycken</Type>
+          <Type style={s.text}>De tecknade bilderna under Mönstring är gjorda för appen med ChatGPT. Personerna finns inte på riktigt.</Type>
+        </View>
         <View>
           <Type variant="heading">Fotografierna</Type>
           <Type style={s.text}>Alla är tagna i Sverige och kommer från Wikimedia Commons. Vi har beskurit dem och ändrat ljus och färg. Bilderna på soldater togs av amerikanska militärfotografer under övningar. Det betyder inte att det amerikanska försvaret, Försvarsmakten eller någon på bilderna står bakom appen.</Type>

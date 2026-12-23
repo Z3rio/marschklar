@@ -30,7 +30,9 @@
 4. **Field knowledge.** 37 hand signs, unit symbols and map signs, alarms, radio phrases, memory rules, unit sizes, readiness,
    twelve situations to act through, seven forms to fill in and read out, five checklists, pointing out targets, radio watch
    and combat value. *Done.*
-5. **I-prov practice.** Number series and figures. *Vocabulary and spatial reasoning remain.*
+5. **Mönstring.** All six parts of the I-prov of 2025, at your own pace or on time, the bicycle test with the app as the test
+   leader, the strength table, sight, colour and hearing, a conversation to practise aloud, the day step by step and a
+   packing list. *Done.*
 
 ## What comes next
 
@@ -49,6 +51,11 @@ Planned work and bugs are [GitHub issues](https://github.com/Z3rio/marschklar/is
 | Bogdan | Vattenövningspass Bogdan, archived 28 May 2024 |
 | FM-Atlet | Two independent sites with the same rules, and the badge in the uniform regulations of 2009. No official page found |
 | Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
+| I-prov | The six parts are named by Plikt- och prövningsverket at pliktverket.se/gemensam/testa-i-provet. The number of tasks and the time limits are ours, because the authority publishes neither. No score is predicted |
+| The day at mönstring | Mönstringshandboken for those born 2008, and Pliktguiden, read 23 December 2026. Listed in `src/monstring/dagen.ts` |
+| Bicycle and strength | Träningsråd till dig som ska genomföra tester av fysisk förmåga, 2023, written with the authority. Tables on pages 4, 8 and 9 |
+| Sight, colour and hearing | They show how the checks work and measure nothing. Letters are sized for five minutes of arc at three metres. Plates and tones are made in the app |
+| The psychologist | The authority names the subjects. The questions are ours |
 | Distance and bearing | Verified against PROJ |
 | Coordinates | Verified against PROJ and NGA GEOTRANS, see `scripts/make-geo-fixtures.py` |
 

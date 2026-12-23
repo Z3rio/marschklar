@@ -44,6 +44,14 @@ export default function RootLayout() {
         <Stack.Screen name="grad" />
         <Stack.Screen name="tecken" />
         <Stack.Screen name="lage" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="prov" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="cykel" />
+        <Stack.Screen name="isokai" />
+        <Stack.Screen name="syn" />
+        <Stack.Screen name="farg" />
+        <Stack.Screen name="horsel" />
+        <Stack.Screen name="samtal" />
+        <Stack.Screen name="dagen" />
         <Stack.Screen name="ordna" options={{ animation: 'fade' }} />
       </Stack>
     </ThemeProvider>

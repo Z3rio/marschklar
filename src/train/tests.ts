@@ -1,11 +1,11 @@
 import type { Source } from '../signal/alphabets.ts';
 
-export type TestId = 'lopning10' | 'marklyft' | 'rygg' | 'step' | 'dips' | 'chins' | 'armhavningar' | 'plankan' | 'lopning3' | 'situps' | 'ryggres' | 'simning' | 'lopning2' | 'bogdan';
+export type TestId = 'lopning10' | 'marklyft' | 'rygg' | 'step' | 'dips' | 'chins' | 'armhavningar' | 'plankan' | 'lopning3' | 'situps' | 'ryggres' | 'simning' | 'lopning2' | 'bogdan' | 'cykel';
 export type Test = {
   id: TestId;
   name: string;
   /** How a value is written and entered. */
-  unit: 'tid' | 'antal' | 'sekunder' | 'meter';
+  unit: 'tid' | 'antal' | 'sekunder' | 'meter' | 'watt';
   lowerIsBetter?: boolean;
   start: number;
   step: number;
@@ -26,6 +26,7 @@ export const TESTS: Record<TestId, Test> = {
   situps: { id: 'situps', name: 'Situps', unit: 'antal', start: 20, step: 1, how: 'Böjda knän, ungefär rät vinkel. Håll jämn takt och räkna bara hela.' },
   ryggres: { id: 'ryggres', name: 'Ryggresningar', unit: 'antal', start: 20, step: 1, how: 'Ligg på mage med tårna i golvet och lyft överkroppen i jämn takt.' },
   simning: { id: 'simning', name: 'Simning', unit: 'meter', start: 200, step: 25, how: 'Så långt du kan utan att vila. Öva aldrig ensam i vatten, och hyperventilera aldrig: du kan bli medvetslös och drunkna.' },
+  cykel: { id: 'cykel', name: 'Cykeltestet', unit: 'watt', start: 200, step: 5, how: 'Fem minuter på startbelastningen, sedan 25 watt mer varje minut tills du inte orkar. Skriv belastningen när du slutade.' },
   bogdan: { id: 'bogdan', name: 'Bogdan', unit: 'tid', lowerIsBetter: true, start: 765, step: 5, how: 'Hela vattenövningen i en 16 meter lång bassäng. Aldrig utan någon på land som ser dig.' },
 };
 
@@ -61,7 +62,7 @@ const K3 = 'Anställda vid K 3';
 export const GOALS: Record<GoalId, Goal> = {
   monstring: {
     id: 'monstring', name: 'Mönstring och inryck', about: 'Grundform för alla befattningar',
-    meaning: 'Vid mönstringen cyklar du tills du inte orkar mer och lyfter i en maskin. Det finns inga publicerade gränser. Försvarsmakten kallar 2 km på 11 minuter en bra utgångspunkt, alltså en start och inte ett mål.',
+    meaning: 'Vid mönstringen cyklar du tills du inte orkar mer och lyfter i en maskin. Hur resultaten räknas om till kapacitet 1–9 ser du under Mönstring. Försvarsmakten kallar 2 km på 11 minuter en bra utgångspunkt, alltså en start och inte ett mål.',
     floor: [{ test: 'lopning2', value: 660, whose: 'Bra att börja från' }],
     also: 'Den som har ryckt in säger oftast samma sak: jag borde ha gått mer med ryggsäck. Packningen väger i snitt 24 kg.',
     sources: [FORBEREDA],

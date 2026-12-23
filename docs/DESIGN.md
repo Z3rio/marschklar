@@ -17,10 +17,15 @@ Marschklar should feel like Sweden early in the morning, not like an app templat
 
 Rules that follow:
 
-- **Four tabs of equal width, icon and word,** always in the same place. Search is in the header of every tab.
+- **Five tabs of equal width, icon and word,** always in the same place. Search is in the header of every tab.
+- **Prints are for mönstring.** What cannot be photographed honestly, such as a test or a conversation, is a print in three
+  inks: spruce `#101d19`, sand `#d0cbb0` and rust `#c4572e`. The subject stands to the right and the words lie in the empty
+  part to the left. The band runs from edge to edge and keeps its colours in the light and the dark theme. Never a print
+  next to a photograph. `src/ui/Print.tsx` shows them and `scripts/make-prints.py` makes the files.
 - **Photographs are for training only.** Tools, quizzes and search stay plain, so they are quick to read.
 - **In a workout, the light says what to do.** Hard work is in daylight on the ice, everything else is at dusk. The
   ground the people stand on is the progress line.
+- **Spruce is for being tested.** The bicycle, the conversation and the hearing check run on the ground of the prints.
 - **Two grounds, snow and dusk,** with one accent: rust, from the evening sky over the lake. It marks a needle, a point
   on a grid and a wrong answer. Colours are in `src/ui/theme.ts`.
 - **Type:** Schibsted Grotesk throughout, drawn for a Nordic newsroom.

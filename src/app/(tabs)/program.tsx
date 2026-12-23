@@ -33,6 +33,7 @@ export default function Programmes() {
   const here = forGoal(goal.id).filter((p) => p !== current);
   const rest = ALL.filter((p) => p !== current && !here.includes(p));
   const all = LISTS.flatMap((l) => l.items);
+  const packed = all.filter(([id]) => state.ticks.includes(id)).length;
   const { photo, tone } = GOAL_PHOTO[goal.id];
   return (
     <TabPage title="Program">
@@ -75,7 +76,7 @@ export default function Programmes() {
         <Section title="När du är antagen">
           <Row onPress={() => router.push('/inryck')} trailing={more}>
             <Type variant="value">Inför inryck</Type>
-            <Type variant="small" color="muted">{state.ticks.length ? `${state.ticks.length} av ${all.length} klart` : 'Packlista och första dagen'}</Type>
+            <Type variant="small" color="muted">{packed ? `${packed} av ${all.length} klart` : 'Packlista och första dagen'}</Type>
           </Row>
         </Section>
         {rest.length > 0 && <Section title="Fler program">{rest.map((p) => <ProgrammeRow key={p.id} p={p} />)}</Section>}
