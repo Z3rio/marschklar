@@ -20,9 +20,9 @@
 - **Subjects are something you do, not something you read.** Each one has a situation, a question round, a tool or a form.
   Text is the reference underneath.
 - **Forms and field lists are never saved,** and the app says not to write real positions, names or units in them.
-- **Repository:** private for now, public at launch.
+- **Repository:** public. The app identifier `se.zerio.marschklar` cannot change, because builds are with Apple.
 
-## Milestones
+## What is built
 
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
 2. **Ranks, quizzes and search.** *Done.*
@@ -30,28 +30,12 @@
 4. **Field knowledge.** 37 hand signs, unit symbols and map signs, alarms, radio phrases, memory rules, unit sizes, readiness,
    twelve situations to act through, seven forms to fill in and read out, five checklists, pointing out targets, radio watch
    and combat value. *Done.*
-5. **I-prov practice.** Number series and figures are done. Vocabulary and spatial reasoning remain.
+5. **I-prov practice.** Number series and figures. *Vocabulary and spatial reasoning remain.*
 
-## When the design and most of the app are done
+## What comes next
 
-These come last, because they need real screenshots.
-
-- **Web version of some parts,** for people who don't want to install an app. Tools, quizzes and search come first.
-  To settle: what a browser may save, since the encrypted storage exists only in the app, and how a page that has to be
-  downloaded from a server fits the promise of no network.
-- **Landing page.** Says what the app does and shows how to check the privacy promises.
-- **README** worth showing, and a GitHub description and topics so that people can find the project.
-
-## Before going public
-
-- [ ] Rules for showing rank insignia
-- [ ] One set of photographs taken for the app, if we can get it (see [DESIGN.md](DESIGN.md))
-- [ ] Is the name free: Google Play, trademarks, domains?
-- [ ] Check every requirement in `src/train/tests.ts` again. No minimum values for conscripts are published, apart from
-      the jägar test. The jägarsoldat and amfibiesoldat figures are for employed soldiers, and the app says so.
-- [ ] Read the criticism of earlier apps on r/sverigesforsvarsmakt and check it off
-- [x] The app identifier: `se.zerio.marschklar`. It cannot change once a build is with Apple
-- [ ] Search the Git history for anything that should not be public
+Planned work and bugs are [GitHub issues](https://github.com/Z3rio/marschklar/issues). What has to be done before the app is in the stores has the milestone
+[First public release](https://github.com/Z3rio/marschklar/milestone/1). This file keeps the decisions and the sources, not a list of things to do.
 
 ## Sources
 

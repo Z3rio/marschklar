@@ -86,7 +86,8 @@ reviewed by a professional.
 ## Where it stands
 
 The app is in Swedish, for iPhone and Android. The first version is being tested privately through TestFlight. It isn't in
-the App Store or on Google Play yet, but you can build it yourself. [The plan](docs/PLAN.md) shows what comes next.
+the App Store or on Google Play yet, but you can build it yourself. What comes next is in
+[the issues](https://github.com/Z3rio/marschklar/issues), and that is also where to report a bug, a wrong fact or an idea.
 
 ## Build it yourself
 

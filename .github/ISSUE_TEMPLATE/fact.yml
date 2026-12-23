@@ -1,0 +1,27 @@
+name: A fact is wrong or out of date
+description: A requirement, sign, rank, phrase or training session does not match the source. Skriv gärna på svenska.
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only openly published sources count. Do not write anything you know only from service, even if it is right.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does the app say, and where?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Published source
+      description: A link, or the title, year and page of the document.
+    validations:
+      required: true

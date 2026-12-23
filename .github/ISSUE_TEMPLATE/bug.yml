@@ -1,0 +1,38 @@
+name: Something is broken
+description: The app or the website does not do what it should. Skriv gärna på svenska.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Leave out real positions, names, units and dates of service, also in screenshots.
+        If you have found a way to read someone's saved data, or to make the app go online, do not describe how here. Say only that you have found something.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How do we make it happen?
+      placeholder: |
+        1. Open Fält, Koordinater
+        2. Enter ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options: [iPhone, Android, Website]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phone and system, or browser
+      placeholder: iPhone 17, iOS 26.2. In TestFlight you also see the build number.
