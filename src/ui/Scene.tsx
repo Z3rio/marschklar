@@ -11,8 +11,8 @@ const PHOTOS: Record<SceneId, number> = {
   combatboat: require('../../assets/images/foton/combatboat.webp'),
   'combatboat-night': require('../../assets/images/foton/combatboat-night.webp'),
   divers: require('../../assets/images/foton/divers.webp'),
-  raft: require('../../assets/images/foton/raft.webp'),
-  hercules: require('../../assets/images/foton/hercules.webp'),
+  freefall: require('../../assets/images/foton/freefall.webp'),
+  'freefall-night': require('../../assets/images/foton/freefall-night.webp'),
 };
 
 /** A photograph that settles into the ground below it. */

@@ -2,7 +2,7 @@
 
 Usage: python scripts/make-photos.py <folder with the originals>
 The originals are on Wikimedia Commons, see THIRD_PARTY.md. File names: dusk, ice, river,
-ranger, raft, combatboat, combatboat-turn, divers, hercules, barracks.
+ranger, combatboat, combatboat-turn, divers, freefall, barracks.
 """
 import sys
 from pathlib import Path
@@ -81,17 +81,18 @@ save(wash(ranger, SNOW, [(0, 0.66), (0.36, 0.56), (0.5, 0.06), (1, 0)]), 'ranger
 save(wash(night(ranger), NIGHT, [(0, 0.62), (0.36, 0.5), (0.5, 0), (1, 0)]), 'ranger-night')
 save(wash(combatboat, SNOW, [(0, 0.45), (0.38, 0.4), (0.46, 0), (1, 0)]), 'combatboat')
 save(wash(night(combatboat), NIGHT, [(0, 0.62), (0.38, 0.5), (0.48, 0), (1, 0)]), 'combatboat-night')
-save(wash(ImageEnhance.Color(lowered('raft', 0.4, 1100, 340, 0.18)).enhance(0.8), SNOW, [(0, 0.45), (0.38, 0.4), (0.46, 0), (1, 0)]), 'raft')
+freefall = lowered('freefall', 0.49, 1130, 330, 0.2)
+save(wash(freefall, SNOW, [(0, 0.62), (0.36, 0.55), (0.48, 0.04), (1, 0)]), 'freefall')
+save(wash(night(freefall), NIGHT, [(0, 0.6), (0.36, 0.45), (0.48, 0), (1, 0)]), 'freefall-night')
 save(wash(lowered('divers', 0.62, 1130, 330, 0.1), NIGHT, [(0, 0.6), (0.36, 0.5), (0.5, 0.05), (1, 0)]), 'divers')
-save(wash(crop('hercules', (0.2, 0.0, 0.7, 1.0), HOME), NIGHT, [(0, 0.72), (0.34, 0.6), (0.48, 0.05), (1, 0)]), 'hercules')
 
 # Goals.
-for name, target, box in [('barracks', 'mal-monstring', (0, 0.02, 1, 0.98)), ('ranger', 'mal-jagare', (0.08, 0.05, 1, 0.93)), ('combatboat-turn', 'mal-amfibie', (0.4, 0.05, 1, 0.98)), ('divers', 'mal-rojdyk', (0.3, 0, 1, 1)), ('hercules', 'mal-sog', (0, 0.08, 1, 1))]:
+for name, target, box in [('barracks', 'mal-monstring', (0, 0.02, 1, 0.98)), ('ranger', 'mal-jagare', (0.08, 0.05, 1, 0.93)), ('combatboat-turn', 'mal-amfibie', (0.4, 0.05, 1, 0.98)), ('divers', 'mal-rojdyk', (0.3, 0, 1, 1)), ('freefall', 'mal-sog', (0.12, 0.06, 1, 0.92))]:
     save(wash(crop(name, box, BAND, 0.6 if name == 'barracks' else 0.9), NIGHT, [(0, 0.7), (0.24, 0.62), (0.36, 0.2), (0.5, 0.55), (1, 0.8)] if name == 'barracks' else [(0, 0.05), (0.32, 0.08), (0.5, 0.58), (1, 0.8)]), target)
 
 # The landing page.
 SITE = Path(__file__).parent.parent / 'site/public/img'
-for name, target, saturation in [('barracks', 'mal-monstring', 0.7), ('ranger', 'mal-jagare', 1), ('combatboat-turn', 'mal-amfibie', 1), ('divers', 'mal-rojdyk', 1), ('hercules', 'mal-sog', 1)]:
+for name, target, saturation in [('barracks', 'mal-monstring', 0.7), ('ranger', 'mal-jagare', 1), ('combatboat-turn', 'mal-amfibie', 1), ('divers', 'mal-rojdyk', 1), ('freefall', 'mal-sog', 1)]:
     im = Image.open(SOURCE / f'{name}.jpg').convert('RGB')
     im = ImageEnhance.Color(im.resize((1920, round(1920 * im.height / im.width)), Image.LANCZOS)).enhance(saturation)
     im.save(SITE / f'{target}.webp', quality=76, method=6)
@@ -132,9 +133,9 @@ def contrast(name, ink, rows, least):
 
 
 DARK_INK, LIGHT_INK = (18, 32, 46), (233, 238, 240)
-for name in ('dusk', 'divers', 'hercules', 'ranger-night', 'combatboat-night'):
+for name in ('dusk', 'divers', 'ranger-night', 'combatboat-night', 'freefall-night'):
     contrast(name, LIGHT_INK, (0.12, 0.4), 4.5)
-for name in ('ice', 'river', 'ranger', 'raft', 'combatboat'):
+for name in ('ice', 'river', 'ranger', 'combatboat', 'freefall'):
     contrast(name, DARK_INK, (0.12, 0.4), 4.5)
 contrast('pass-is', DARK_INK, (0.06, 0.42), 4.5)
 contrast('pass-natt', LIGHT_INK, (0.06, 0.42), 4.5)

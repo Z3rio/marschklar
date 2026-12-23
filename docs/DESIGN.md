@@ -4,8 +4,8 @@
 
 Marschklar should feel like Sweden early in the morning, not like an app template. Three things carry that:
 
-- **Photographs from Sweden.** Each goal shows what it leads to: a ranger in the forest, a combat boat, divers, special
-  forces in a raft or a Hercules. Mönstring has the country itself, and there the home screen follows the season. Every
+- **Photographs from Sweden.** Each goal shows what it leads to: a ranger in the forest, a combat boat, divers, a
+  special forces soldier in free fall. Mönstring has the country itself, and there the home screen follows the season. Every
   goal follows the light.
   The sun is worked out from the date for the middle of Sweden (`src/scene/daylight.ts`), because the app never knows
   where you are. A phone in dark mode always gets the dark picture.
