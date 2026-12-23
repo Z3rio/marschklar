@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://marschklar.vercel.app"><strong>Website</strong></a> ·
+  <a href="https://marschklar.se"><strong>Website</strong></a> ·
   <a href="#train">Train</a> ·
   <a href="#learn">Learn</a> ·
   <a href="#in-the-field">In the field</a> ·
