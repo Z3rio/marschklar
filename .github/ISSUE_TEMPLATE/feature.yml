@@ -1,0 +1,24 @@
+name: An idea
+description: Something the app or the website should be able to do. Skriv gärna på svenska.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Marschklar never goes online, never asks where you are, and has no accounts. Ideas that need any of that will be turned down, however good they are. See [the privacy promises](https://github.com/Z3rio/marschklar/blob/main/docs/PRIVACY.md).
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Published source, if it builds on facts
