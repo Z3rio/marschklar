@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Alert, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { addResult, markDone } from '../store/state';
+import { addResult, logSet, markDone } from '../store/state';
 import { update, useStore } from '../store/store';
+import { before as lastTime, kilos, showLog, WEIGHTED } from '../train/loads';
+import type { MoveId } from '../train/moves';
 import { findSession } from '../train/programmes';
 import type { Phase } from '../train/session';
 import { TESTS } from '../train/tests';
 import { begin, isRunning, pause, resume, skip, tick } from '../train/timer';
 import { useCue } from '../train/useCue';
-import { Button } from '../ui/controls';
+import { Button, Stepper } from '../ui/controls';
 import { clock, isoDate } from '../ui/format';
 import { Ground, GROUND, GroundLine } from '../ui/Ground';
 import { IconButton, Screen } from '../ui/Screen';
@@ -27,7 +29,7 @@ const toneOf = (p?: Phase): Tone => (p?.hard ? 'is' : 'natt');
 
 export default function Workout() {
   const { key } = useLocalSearchParams<{ key: string }>();
-  const { sound } = useStore();
+  const { sound, logs } = useStore();
   const [session] = useState(() => findSession(key)?.session);
   const [phases] = useState(() => session?.phases ?? []);
   const [timer, setTimer] = useState(() => begin(phases, Date.now()));
@@ -37,6 +39,8 @@ export default function Workout() {
   const c = useTone(tone);
   const cue = useCue();
   const cued = useRef(-1);
+  // What you have written in during this session. Nothing is saved for an exercise you never touched.
+  const [written, setWritten] = useState<Partial<Record<MoveId, number>>>({});
 
   // A march can take three hours in a pocket. The clock is right anyway, so the screen may go dark.
   const awake = session?.kind !== 'marsch';
@@ -105,6 +109,18 @@ export default function Workout() {
   const title = phase.kind === 'open' ? `${phase.title} ${phase.goal}` : phase.title;
   const toggle = () => setTimer((t) => (isRunning(t) ? pause(t, Date.now()) : resume(phases, t, Date.now())));
   const skipAhead = () => setTimer((t) => skip(phases, t, Date.now()));
+  const log = phase.kind === 'reps' ? phase.log : undefined;
+  const past = log && lastTime(logs, log.move, today);
+  const [lightest, stepBy] = (log?.what === 'kg' && WEIGHTED[log.move]) || [1, 1];
+  const value = log && (written[log.move] ?? (log.what === 'kg' ? past?.kg : past?.kg ? undefined : past?.n));
+  const write = (d: 1 | -1, fast: boolean) => log && setWritten((w) => ({ ...w, [log.move]: value === undefined ? (log.what === 'kg' ? lightest : 5) : Math.max(stepBy, value + d * stepBy * (fast ? 4 : 1)) }));
+  const setDone = () => {
+    if (log && phase.kind === 'reps' && value !== undefined && (log.what === 'kg' || written[log.move] !== undefined)) {
+      const n = Number(phase.reps.split('–').at(-1));
+      update((x) => logSet(x, log.move, log.what === 'kg' ? { kg: value, n: n || 1, d: today } : { n: value, d: today }));
+    }
+    skipAhead();
+  };
 
   return (
     <ToneContext.Provider value={tone}>
@@ -133,12 +149,22 @@ export default function Workout() {
           </View>
         </View>
         <View style={[s.below, { bottom: Math.max(bottom, 12) + 16 }]}>
+          {log && (
+            <View style={s.log}>
+              <Stepper
+                variant="title"
+                label={past ? `Senast ${showLog(past)}` : log.what === 'kg' ? 'Vikt' : 'Så många klarade du'}
+                value={value === undefined ? 'Skriv in' : log.what === 'kg' ? kilos(value) : `${value} st`}
+                onStep={write}
+              />
+            </View>
+          )}
           <Type maxFontSizeMultiplier={1.2} numberOfLines={1} style={s.next}>
             {next ? `Sedan: ${next.title.toLowerCase()}, ${amount(next)}` : 'Sista delen.'}
           </Type>
           <View style={s.buttons}>
             {phase.kind === 'reps' ? (
-              <Button tall wide label="Klart" onPress={skipAhead} />
+              <Button tall wide label="Klart" onPress={setDone} />
             ) : phase.kind === 'open' ? (
               <>
                 <Button tall wide label="Klart" onPress={skipAhead} />
@@ -181,6 +207,7 @@ const s = StyleSheet.create({
   ground: { position: 'absolute', left: 0, right: 0 },
   between: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: GUTTER, marginTop: 8 },
   below: { position: 'absolute', left: GUTTER, right: GUTTER },
+  log: { marginBottom: 12 },
   next: { marginBottom: 14 },
   buttons: { flexDirection: 'row', gap: 10 },
 });

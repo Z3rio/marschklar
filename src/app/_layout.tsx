@@ -52,6 +52,8 @@ export default function RootLayout() {
         <Stack.Screen name="horsel" />
         <Stack.Screen name="samtal" />
         <Stack.Screen name="dagen" />
+        <Stack.Screen name="framsteg" />
+        <Stack.Screen name="dagar" />
         <Stack.Screen name="ordna" options={{ animation: 'fade' }} />
       </Stack>
     </ThemeProvider>

@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { isDone, markDone, unmark } from '../store/state';
 import { update, useStore } from '../store/store';
+import { showLog } from '../train/loads';
 import { findSession, KINDS } from '../train/programmes';
 import { Button } from '../ui/controls';
 import { isoDate } from '../ui/format';
@@ -43,6 +44,7 @@ export default function SessionPage() {
                 <Type variant="value" style={s.fill}>{r.title}</Type>
                 <Type variant="value">{r.dose}</Type>
               </View>
+              {r.move && state.logs[r.move] && <Type variant="small">Senast {showLog(state.logs[r.move]!.at(-1)!)}</Type>}
               {r.how && <Type variant="small" color="muted">{r.how}</Type>}
             </View>
           ))}
