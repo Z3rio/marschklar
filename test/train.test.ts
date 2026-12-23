@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addResult, chooseGoal, EMPTY, follow, latest, learn, markDone, parseState, toggleTick, unmark } from '../src/store/state.ts';
+import { addResult, chooseGoal, EMPTY, follow, latest, learn, logSet, markDone, parseState, removeLog, toggleTick, unmark } from '../src/store/state.ts';
 import { atlet } from '../src/train/atlet.ts';
 import { atBeat, LONGEST } from '../src/train/beat.ts';
 import { MOMENTS, POOLS, type Pool } from '../src/train/bogdan.ts';
+import { daysToNext, spread, whenIs } from '../src/train/days.ts';
+import { before, showLog } from '../src/train/loads.ts';
 import { LISTS } from '../src/train/inryck.ts';
 import { aimsNow, ALL, finalAims, findSession, forGoal, PROGRAMMES, weekOf } from '../src/train/programmes.ts';
 import { daysUntil, fits, now, totals } from '../src/train/progress.ts';
@@ -164,4 +166,30 @@ test('one result for each day, newest last', () => {
   const s = addResult(addResult(EMPTY, 'chins', 4, '2026-12-22'), 'chins', 5, '2026-12-22');
   assert.equal(s.results.chins!.length, 1);
   assert.equal(latest(s, 'chins')!.v, 5);
+});
+
+test('the best set of the day is kept, and last time does not change while you train', () => {
+  let s = logSet(EMPTY, 'marklyft', { kg: 60, n: 5, d: '2026-12-01' });
+  s = logSet(s, 'marklyft', { kg: 65, n: 5, d: '2026-12-08' });
+  s = logSet(s, 'marklyft', { kg: 62.5, n: 8, d: '2026-12-08' });
+  assert.deepEqual(s.logs.marklyft, [{ kg: 60, n: 5, d: '2026-12-01' }, { kg: 65, n: 5, d: '2026-12-08' }]);
+  assert.equal(before(s.logs, 'marklyft', '2026-12-08')?.kg, 60);
+  assert.equal(showLog({ kg: 62.5, n: 8, d: '' }), '62,5 kg × 8');
+  assert.deepEqual(parseState(JSON.stringify(s)).logs, s.logs);
+  assert.deepEqual(removeLog(removeLog(s, 'marklyft', '2026-12-01'), 'marklyft', '2026-12-08').logs, {});
+  const bad = { ...EMPTY, days: [0, 9, 'x', 0, 3], logs: { marklyft: [{ kg: -1, n: 5, d: '2026-12-01' }, null], hittepa: [{ n: 1, d: '2026-12-01' }], chins: 3 } };
+  assert.deepEqual([parseState(JSON.stringify(bad)).logs, parseState(JSON.stringify(bad)).days], [{}, [0, 3]]);
+});
+test('training days say when the next session is', () => {
+  assert.equal(daysToNext([], 0, false), null);
+  assert.equal(daysToNext([0, 3], 0, false), 0);
+  assert.equal(daysToNext([0, 3], 0, true), 3);
+  assert.equal(daysToNext([0], 0, true), 7);
+  assert.equal(whenIs(3, 0), 'på torsdag');
+  assert.equal(whenIs(1, 6), 'i morgon');
+  for (let n = 1; n <= 7; n++) assert.equal(spread(n).length, Math.min(n, 6));
+});
+test('every repetition of a weighted exercise can be logged', () => {
+  const logged = ALL.flatMap((p) => weekOf(p, 1)).flatMap((x) => x.phases).flatMap((p) => (p.kind === 'reps' && p.log ? [p.log.what] : []));
+  assert.ok(logged.includes('kg') && logged.includes('antal'));
 });

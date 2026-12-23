@@ -26,7 +26,8 @@
 
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
 2. **Ranks, quizzes and search.** *Done.*
-3. **Training.** Thirteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up. *Done.*
+3. **Training.** Thirteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up.
+   Weights and repetitions are logged set by set, training days are chosen, and progress is shown as curves. *Done.*
 4. **Field knowledge.** 37 hand signs, unit symbols and map signs, alarms, radio phrases, memory rules, unit sizes, readiness,
    twelve situations to act through, seven forms to fill in and read out, five checklists, pointing out targets, radio watch
    and combat value. *Done.*

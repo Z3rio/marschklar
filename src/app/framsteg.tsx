@@ -13,6 +13,7 @@ import { Row } from '../ui/controls';
 import { Curve } from '../ui/Curve';
 import { shortDate, sv } from '../ui/format';
 import { Icon } from '../ui/Icon';
+import { PrintBand } from '../ui/Print';
 import { Screen } from '../ui/Screen';
 import { Section } from '../ui/Section';
 import { GUTTER } from '../ui/theme';
@@ -33,8 +34,9 @@ export default function Progress() {
   const forget = (id: MoveId, d: string) =>
     Alert.alert('Ta bort?', `${MOVES[id].name}, ${shortDate(d)}`, [{ text: 'Avbryt', style: 'cancel' }, { text: 'Ta bort', style: 'destructive', onPress: () => update((s) => removeLog(s, id, d)) }]);
   return (
-    <Screen leading="back" title="Framsteg">
-      <Type variant="option">{sum.sessions ? `${sv(sum.sessions)} pass, ungefär ${sv(sum.hours)} timmar.` : 'Här samlas dina resultat och vikter när du har tränat.'}</Type>
+    <Screen leading="back" hero={<PrintBand print="uppsteg" title="Framsteg" text="Tester och vikter" />}>
+      {sum.sessions > 0 ? <Type variant="option" style={s.lead}>{sv(sum.sessions)} pass, ungefär {sv(sum.hours)} timmar.</Type>
+        : !tests.length && !moves.length && <Type variant="option" style={s.lead}>Här samlas dina resultat och vikter när du har tränat.</Type>}
       {tests.length > 0 && (
         <Section title="Test">
           {tests.map((id) => {
@@ -95,4 +97,4 @@ export default function Progress() {
     </Screen>
   );
 }
-const s = StyleSheet.create({ item: { gap: 4 }, curve: { marginTop: 10, marginBottom: 18 } });
+const s = StyleSheet.create({ lead: { marginTop: 18 }, item: { gap: 4 }, curve: { marginTop: 10, marginBottom: 18 } });
