@@ -33,6 +33,8 @@
 airborne rangers (FJS) and special forces (SOG). There are thirteen, and several had disappeared from the web.
 
 - Open the app and today's session is there. Press start, and it takes you through each set, interval and rest.
+- Write down what you lift while you train. Next time it is there beside the set, and the curves show where you are heading.
+- Choose the days that suit you. The rest are for rest, and the app says so.
 - Aim for the programme's own goals. The minimum requirements have a page of their own, marked for what they are: a floor.
 - Test yourself with push-ups to the beat, the Bogdan water exercise and FM-Atlet points.
 - Pack for day one, and count down to it.

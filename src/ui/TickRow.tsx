@@ -4,13 +4,13 @@ import { useColors } from './theme';
 import { Type } from './Type';
 
 /** One line of a checklist. */
-export function TickRow({ on, text, note, onPress }: { on: boolean; text: string; note?: string; onPress: () => void }) {
+export function TickRow({ on, text, note, choice, onPress }: { on: boolean; text: string; note?: string; /** Something chosen, not something finished. */ choice?: boolean; onPress: () => void }) {
   const c = useColors();
   return (
     <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={note ? `${text}. ${note}` : text} onPress={onPress} style={[s.row, { borderBottomColor: c.line }]}>
       {on ? <Icon name="done" size={28} /> : <View style={[s.ring, { borderColor: c.muted }]} />}
       <View style={s.fill}>
-        <Type color={on ? 'muted' : 'ink'}>{text}</Type>
+        <Type color={on && !choice ? 'muted' : 'ink'}>{text}</Type>
         {note && <Type variant="small" color="muted">{note}</Type>}
       </View>
     </Pressable>

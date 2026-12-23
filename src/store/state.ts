@@ -1,5 +1,7 @@
 import { forGoal, PROGRAMMES, type ProgrammeId } from '../train/programmes.ts';
 import { PARTS, type PartId } from '../iprov/iprov.ts';
+import { addLog, isLog, type Log, type Logs } from '../train/loads.ts';
+import { isMove, type MoveId } from '../train/moves.ts';
 import { GOALS, TESTS, type GoalId, type TestId } from '../train/tests.ts';
 
 export type Entry = { v: number; d: string };
@@ -13,6 +15,10 @@ export type State = {
   results: Partial<Record<TestId, Entry[]>>;
   /** Percent right in the latest rounds of each part of the I-prov practice. */
   iprov: Partial<Record<PartId, Entry[]>>;
+  /** The best set of the day in each exercise. */
+  logs: Logs;
+  /** Weekdays to train, Monday is 0. Empty when none are chosen. */
+  days: number[];
   /** How well each quiz item is known, 0 to 3. */
   known: Record<string, number>;
   /** The last day the daily questions were answered. */
@@ -21,7 +27,7 @@ export type State = {
   ticks: string[];
   sound: boolean;
 };
-export const EMPTY: State = { goal: null, programme: null, week: 1, date: null, done: [], results: {}, iprov: {}, known: {}, daily: null, ticks: [], sound: true };
+export const EMPTY: State = { goal: null, programme: null, week: 1, date: null, done: [], results: {}, iprov: {}, logs: {}, days: [], known: {}, daily: null, ticks: [], sound: true };
 
 const DAY = /^\d{4}-\d\d-\d\d$/;
 const day = (x: unknown) => (typeof x === 'string' && DAY.test(x) ? x : null);
@@ -41,6 +47,11 @@ export function parseState(text: string | null): State {
       const list = s.iprov?.[id]?.filter((e) => e?.v >= 0 && e.v <= 100 && DAY.test(e?.d));
       if (list?.length) iprov[id] = list;
     }
+    const logs: Logs = {};
+    for (const [id, list] of Object.entries(s.logs ?? {})) {
+      const good = isMove(id) && Array.isArray(list) ? list.filter((l) => isLog(l) && DAY.test(l.d)) : [];
+      if (good.length) logs[id as MoveId] = good;
+    }
     const programme = s.programme && s.programme in PROGRAMMES ? s.programme : null;
     const week = Number.isInteger(s.week) && s.week! >= 1 ? s.week! : 1;
     return {
@@ -51,6 +62,8 @@ export function parseState(text: string | null): State {
       done: Array.isArray(s.done) ? s.done.filter((x) => typeof x?.k === 'string' && day(x.d)) : [],
       results,
       iprov,
+      logs,
+      days: Array.isArray(s.days) ? [...new Set(s.days)].filter((d) => Number.isInteger(d) && d >= 0 && d < 7).sort() : [],
       known: Object.fromEntries(Object.entries(s.known ?? {}).filter(([, v]) => v === 1 || v === 2 || v === 3)),
       daily: day(s.daily),
       ticks: Array.isArray(s.ticks) ? s.ticks.filter((x) => typeof x === 'string') : [],
@@ -82,6 +95,13 @@ export const addRound = (s: State, id: PartId, right: number, of: number, d: str
   ...s,
   iprov: { ...s.iprov, [id]: [...(s.iprov[id] ?? []), { v: Math.round((right / of) * 100), d }].slice(-12) },
 });
+export const logSet = (s: State, move: MoveId, log: Log): State => ({ ...s, logs: addLog(s.logs, move, log) });
+export function removeLog(s: State, move: MoveId, d: string): State {
+  const { [move]: list, ...rest } = s.logs;
+  const left = list?.filter((l) => l.d !== d) ?? [];
+  return { ...s, logs: left.length ? { ...rest, [move]: left } : rest };
+}
+export const toggleDay = (s: State, day: number): State => ({ ...s, days: s.days.includes(day) ? s.days.filter((d) => d !== day) : [...s.days, day].sort() });
 /** The part that has gone worst lately, once at least three have been tried. */
 export function weakest(s: State): PartId | null {
   const tried = PARTS.flatMap(({ id }) => {

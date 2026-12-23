@@ -10,6 +10,7 @@ import { follow } from '../../store/state';
 import { update } from '../../store/store';
 import { aimsNow } from '../../train/programmes';
 import { daysUntil, fits, totals } from '../../train/progress';
+import { daysToNext, weekday, WEEKDAYS, whenIs } from '../../train/days';
 import { tipFor } from '../../train/tips';
 import { useTraining } from '../../train/useTraining';
 import { Button, Row } from '../../ui/controls';
@@ -45,8 +46,13 @@ export default function Today() {
   const drill = drillFor(today, state.known);
   const days = state.date ? daysUntil(state.date, today) : null;
 
+  const doneToday = state.done.some((x) => x.d === today);
+  const wait = daysToNext(state.days, weekday(now), doneToday);
+  const resting = !!next && !!wait;
   const hero: [string, string, ReactNode] = !state.goal
     ? ['Vart är du på väg?', 'Välj mål, så får du Försvarsmaktens egna träningsprogram för det.', <Button key="b" tall wide label="Välj mål" onPress={() => router.push('/mal')} />]
+    : resting
+      ? [doneToday ? 'Klart för i dag.' : 'Vila i dag.', `${next.title} ${whenIs(wait, weekday(now))}. ${next.line}.`, <Pair key="b"><Button tall wide label="Visa passet" onPress={() => openSession(next.key)} /><Button tall quiet label="Kör i dag ändå" onPress={() => start(next.key)} /></Pair>]
     : next
       ? [next.title, `${next.line}${/ min/.test(next.line) ? '' : `. ${duration(next.minutes)}`}${beforeDark ? ', bäst innan det mörknar' : ''}.`, <Pair key="b"><Button tall wide label="Starta" onPress={() => start(next.key)} /><Button tall quiet label="Visa passet" onPress={() => openSession(next.key)} /></Pair>]
       : last
@@ -81,6 +87,11 @@ export default function Today() {
                 <Icon name="right" size={20} />
               </Pressable>
               {sessions.map((x) => <SessionRow key={x.key} session={x} state={state} />)}
+
+              <Row onPress={() => router.push('/dagar')} trailing={<Icon name="right" size={20} />}>
+                <Type variant="value">Träningsdagar</Type>
+                <Type variant="small" color="muted">{state.days.length ? state.days.map((d) => WEEKDAYS[d]!.toLowerCase()).join(', ') : 'Välj dagar, så ser du när det är vila'}</Type>
+              </Row>
 
               {aims?.aims && (
                 <Section title={programme.weeks && aims.to < programme.weeks ? `Sikta på, till vecka ${aims.to}` : 'Sikta på'} note="Programmets egna delmål. De tar dig till uttagningen men lovar ingen plats.">
@@ -126,6 +137,10 @@ export default function Today() {
                 <Sum value={sv(sum.km, sum.km % 1 ? 1 : 0)} label="km marsch" />
                 <Sum value={sv(sum.kg)} label="kg tyngst" />
               </View>
+              <Row onPress={() => router.push('/framsteg')} trailing={<Icon name="right" size={20} />}>
+                <Type variant="value">Framsteg</Type>
+                <Type variant="small" color="muted">Tester och vikter över tid</Type>
+              </Row>
             </Section>
           )}
         </ScrollView>

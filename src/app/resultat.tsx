@@ -1,15 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { addResult } from '../store/state';
 import { update } from '../store/store';
 import { aimsNow } from '../train/programmes';
 import { reached, TESTS, type TestId } from '../train/tests';
 import { useTraining } from '../train/useTraining';
 import { Button, Stepper } from '../ui/controls';
+import { Curve } from '../ui/Curve';
 import { isoDate, shortDate } from '../ui/format';
 import { Screen } from '../ui/Screen';
-import { useColors } from '../ui/theme';
+import { GUTTER, useColors } from '../ui/theme';
 import { Type } from '../ui/Type';
 import { showValue, unitAfter } from '../ui/values';
 
@@ -18,6 +19,7 @@ export default function EnterResult() {
   const test = TESTS[id] ?? TESTS.armhavningar;
   const { state, goal, programme, week } = useTraining();
   const c = useColors();
+  const { width } = useWindowDimensions();
   const floor = goal.floor.find((t) => t.test === test.id);
   const aim = aimsNow(programme, week)?.aims?.find((a) => a.test === test.id);
   const history = state.results[test.id] ?? [];
@@ -58,6 +60,7 @@ export default function EnterResult() {
       {history.length > 0 && (
         <View style={s.history}>
           <Type variant="heading">Tidigare</Type>
+          <View style={s.curve}><Curve points={history} width={width - GUTTER * 2} height={110} aim={target} lowerIsBetter={test.lowerIsBetter} show={(v) => `${showValue(test, v)}${unitAfter(test)}`} /></View>
           {[...history].reverse().map((e) => (
             <View key={e.d} style={[s.row, { borderBottomColor: c.line }]}>
               <Type>{shortDate(e.d)}</Type>
@@ -74,6 +77,7 @@ const s = StyleSheet.create({
   how: { marginTop: 8 },
   enter: { marginTop: 44 },
   message: { marginTop: 8 },
+  curve: { marginTop: 12 },
   history: { marginTop: 44 },
   row: { minHeight: 48, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1 },
 });

@@ -2,9 +2,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { isDone, markDone, unmark } from '../store/state';
 import { update, useStore } from '../store/store';
+import { showLog } from '../train/loads';
 import { findSession, KINDS } from '../train/programmes';
 import { Button } from '../ui/controls';
 import { isoDate } from '../ui/format';
+import { PrintBand, printFor } from '../ui/Print';
 import { Screen } from '../ui/Screen';
 import { SourceNote } from '../ui/SourceNote';
 import { useColors } from '../ui/theme';
@@ -19,11 +21,13 @@ export default function SessionPage() {
   const found = findSession(key);
   if (!found) return <Screen leading="back" title="Passet finns inte längre"><View /></Screen>;
   const { session, programme } = found;
+  const print = printFor(session);
   const done = isDone(state, key);
   return (
     <Screen
       leading="back"
-      title={session.title}
+      title={print ? undefined : session.title}
+      hero={print && <PrintBand print={print} title={session.title} text={`${KINDS[session.kind]}, ${duration(session.minutes)}`} />}
       footer={
         <View style={s.buttons}>
           <Button tall wide label={done ? 'Kör igen' : 'Starta'} onPress={() => router.push({ pathname: '/kor', params: { key } })} />
@@ -31,7 +35,7 @@ export default function SessionPage() {
         </View>
       }
     >
-      <Type color="muted" style={s.line}>{KINDS[session.kind]}, {duration(session.minutes)}. {session.line}.</Type>
+      <Type color="muted" style={print ? s.under : s.line}>{print ? '' : `${KINDS[session.kind]}, ${duration(session.minutes)}. `}{session.line}.</Type>
       <Type variant="option">{session.why}</Type>
       {session.warning && <Type variant="value" color="mark" style={s.warning}>{session.warning}</Type>}
       {session.groups.map((g, i) => (
@@ -43,6 +47,7 @@ export default function SessionPage() {
                 <Type variant="value" style={s.fill}>{r.title}</Type>
                 <Type variant="value">{r.dose}</Type>
               </View>
+              {r.move && state.logs[r.move] && <Type variant="small">Senast {showLog(state.logs[r.move]!.at(-1)!)}</Type>}
               {r.how && <Type variant="small" color="muted">{r.how}</Type>}
             </View>
           ))}
@@ -58,6 +63,7 @@ export default function SessionPage() {
 const s = StyleSheet.create({
   fill: { flex: 1 },
   buttons: { flexDirection: 'row', gap: 10 },
+  under: { marginTop: 16, marginBottom: 6 },
   line: { marginTop: -10, marginBottom: 14 },
   warning: { marginTop: 16 },
   group: { marginTop: 24 },

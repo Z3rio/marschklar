@@ -18,7 +18,8 @@ Marschklar should feel like Sweden early in the morning, not like an app templat
 Rules that follow:
 
 - **Five tabs of equal width, icon and word,** always in the same place. Search is in the header of every tab.
-- **Prints are for mönstring.** What cannot be photographed honestly, such as a test or a conversation, is a print in three
+- **Prints are for mönstring and for exercises.** What cannot be photographed honestly, such as a test, a conversation or a
+  lift with the right technique, is a print in three
   inks: spruce `#101d19`, sand `#d0cbb0` and rust `#c4572e`. The subject stands to the right and the words lie in the empty
   part to the left. The band runs from edge to edge and keeps its colours in the light and the dark theme. Never a print
   next to a photograph. `src/ui/Print.tsx` shows them and `scripts/make-prints.py` makes the files.

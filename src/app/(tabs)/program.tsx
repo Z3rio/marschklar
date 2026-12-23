@@ -60,6 +60,10 @@ export default function Programmes() {
           <Row onPress={() => router.push('/mal')} trailing={more}><Type variant="value">Byt mål</Type></Row>
         </Section>
         <Section title="Pröva dig">
+          <Row onPress={() => router.push('/framsteg')} trailing={more}>
+            <Type variant="value">Framsteg</Type>
+            <Type variant="small" color="muted">Dina tester och vikter över tid</Type>
+          </Row>
           <Row onPress={() => router.push('/takt')} trailing={more}>
             <Type variant="value">I takt</Type>
             <Type variant="small" color="muted">Armhävningar, situps och ryggresningar som på röjdykarnas uttagning</Type>

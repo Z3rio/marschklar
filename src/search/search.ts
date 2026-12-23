@@ -48,6 +48,8 @@ const PAGES: [string, string, string, string][] = [
   ['Öva grader', 'Quiz', '/lar/grader', 'gradbeteckningar quiz'],
   ['Öva logik', 'Talserier och figurer', '/lar/logik', 'begåvning mönster figurer'],
   ['Lägsta krav', 'För ditt mål, och vad de betyder', '/krav', 'krav gräns fystest årligen'],
+  ['Framsteg', 'Tester och vikter över tid', '/framsteg', 'resultat kurva statistik logg styrka vikt kg'],
+  ['Träningsdagar', 'Välj veckodagar', '/dagar', 'schema kalender vila planera'],
   ['FM-Atlet', 'Räkna ut dina poäng', '/atlet', 'atletofficer bänkpress märke'],
   ['I takt', 'Armhävningar, situps och ryggresningar i takt', '/takt', 'metronom röjdykare prov'],
   ['Bogdanklockan', 'Vattenövningen med mellantider', '/bogdan', 'röjdykare vatten dykare'],

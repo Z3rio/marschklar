@@ -1,4 +1,5 @@
-import { isMove, MOVES } from './moves.ts';
+import { WEIGHTED } from './loads.ts';
+import { isMove, MOVES, type MoveId } from './moves.ts';
 import type { TestId } from './tests.ts';
 
 /**
@@ -7,10 +8,10 @@ import type { TestId } from './tests.ts';
  */
 export type Phase =
   | { kind: 'time'; title: string; seconds: number; hint: string; hard?: boolean; rest?: boolean; /** Rest for half as long as the step before took. */ half?: boolean }
-  | { kind: 'reps'; title: string; reps: string; hint: string; hard?: boolean }
+  | { kind: 'reps'; title: string; reps: string; hint: string; hard?: boolean; /** What is worth writing down: the weight, or how many you managed. */ log?: { move: MoveId; what: 'kg' | 'antal' } }
   | { kind: 'open'; title: string; goal: string; seconds: number; hint: string; hard?: boolean };
 export type Kind = 'lopning' | 'styrka' | 'marsch' | 'vatten' | 'vila';
-export type Row = { title: string; dose: string; how?: string };
+export type Row = { title: string; dose: string; how?: string; move?: MoveId };
 export type Session = {
   key: string;
   kind: Kind;
@@ -35,7 +36,7 @@ const dash = (text: string) => text.replace('-', '–');
 export const count = (seconds: number) => (seconds < 120 ? `${seconds} s` : seconds % 60 ? `${Math.floor(seconds / 60)} min ${seconds % 60} s` : `${seconds / 60} min`);
 const long = (metres: number) => (metres < 1000 ? `${metres} m` : `${String(metres / 1000).replace('.', ',')} km`);
 
-type Part = { pair: boolean; sets: number; name: string; how: string; dose: string; seconds?: number; side: boolean; note: string };
+type Part = { id: MoveId; pair: boolean; sets: number; name: string; how: string; dose: string; seconds?: number; side: boolean; note: string };
 /** "*chins 3xmax" or "sidoplanka 1x120s/ I band": pair, exercise, sets, repetitions or seconds, per side, note. */
 function part(text: string): Part {
   const m = /^(\*)?(\S+) (?:(\d+)x)?(\d+(?:-\d+)?|max)(s|min)?(\/)?(?: (.+))?$/.exec(text);
@@ -44,6 +45,7 @@ function part(text: string): Part {
   return {
     pair: !!m[1],
     sets: Number(m[3] ?? 1),
+    id: m[2],
     ...MOVES[m[2]],
     dose: m[4] === 'max' ? 'max' : m[5] ? (m[4]!.includes('-') ? `${dash(m[4]!)} ${m[5]}` : count(top * (m[5] === 'min' ? 60 : 1))) : dash(m[4]!),
     seconds: m[5] ? top * (m[5] === 'min' ? 60 : 1) : undefined,
@@ -53,12 +55,13 @@ function part(text: string): Part {
 }
 const row = (p: Part): Row => ({
   title: p.name,
+  move: p.id,
   dose: `${p.sets > 1 ? `${p.sets} × ` : ''}${p.dose}${p.side ? ' per sida' : ''}`,
   how: [p.note && `${p.note}.`, p.how].filter(Boolean).join(' '),
 });
 const steps = (p: Part, hint: string): Phase[] => {
   const full = [hint, p.note && `${p.note}.`, p.how].filter(Boolean).join(' ');
-  if (!p.seconds) return [{ kind: 'reps', title: p.name, reps: p.dose === 'max' ? 'Max' : p.dose, hint: p.side ? `Per sida. ${full}` : full, hard: true }];
+  if (!p.seconds) return [{ kind: 'reps', title: p.name, reps: p.dose === 'max' ? 'Max' : p.dose, hint: p.side ? `Per sida. ${full}` : full, hard: true, log: WEIGHTED[p.id] ? { move: p.id, what: 'kg' } : p.dose === 'max' ? { move: p.id, what: 'antal' } : undefined }];
   const hold = (side: string): Phase => ({ kind: 'time', title: p.name, seconds: p.seconds!, hint: side + full, hard: true });
   return p.side ? [hold('Vänster sida. '), hold('Höger sida. ')] : [hold('')];
 };
