@@ -85,8 +85,8 @@ LEDIGA are named but hardly described in the book.
 | Inför grundutbildning (12 weeks) and Kom igång (10 weeks), Försvarsmaktens träningsklubb | Service closed, archived data |
 | FJS (16 weeks), K 3 | Removed, archived copy |
 | SOG (24 weeks) | Live. Its strength appendix is archived only |
-| Göteborgs garnison, Amf 4 (8 weeks) | Live |
-| Karlskrona garnison (12 weeks) | Live |
+| Marsch med packning, from Amf 4 (8 weeks) | Live |
+| Löpning, styrka och marsch, from Marinbasen (12 weeks) | Live |
 | Röjdykare, two example weeks | Live |
 | Träna, three levels, Pliktverket and Försvarsmakten 2010 | Live at utbudet.se |
 | Försvarshälsan, A 9 (8 weeks) | Moved, archived copy |

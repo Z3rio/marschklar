@@ -56,7 +56,7 @@ export default function PickGoal() {
       </ScrollView>
       <ToneContext.Provider value="natt">
         <View style={[s.foot, { minHeight: foot, paddingBottom: Math.max(bottom, 12) + 14 }]}>
-          <Type accessibilityLiveRegion="polite">{keeps ? 'Du fortsätter med' : 'Du börjar med'} <Type variant="value">{programme.name}</Type>, {programme.from}. Du kan byta när du vill.</Type>
+          <Type accessibilityLiveRegion="polite">{keeps ? 'Du fortsätter med' : 'Du börjar med'} <Type variant="value">{programme.name}</Type>. Du kan byta när du vill.</Type>
           <View style={s.done}>
             <Button
               tall

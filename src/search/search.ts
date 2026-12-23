@@ -106,7 +106,7 @@ export function search(text: string): Hit[] {
     for (const [k, word] of Object.entries(a.words))
       add({ id: `${a.id}${k}`, title: word, text: `${k} i ${a.id === 'sv' ? 'svenska alfabetet' : 'Natos alfabet'}`, href: `/lar/${a.id}`, mark: { glyph: k } }, '');
   for (const g of Object.values(GOALS)) add({ id: g.id, title: g.name, text: `Mål: ${g.about.toLowerCase()}`, href: '/mal', mark: null }, 'krav uttagning');
-  for (const p of ALL) add({ id: `p-${p.id}`, title: p.name, text: `Träningsprogram, ${p.from}`, href: `/program/${p.id}`, mark: null }, `${p.from} träning program`);
+  for (const p of ALL) add({ id: `p-${p.id}`, title: p.name, text: `Träningsprogram, ${p.from}`, href: `/program/${p.id}`, mark: null }, `${p.from} ${p.source.title} träning program`);
   for (const t of Object.values(TESTS)) add({ id: `t-${t.id}`, title: t.name, text: 'Test, skriv in ditt resultat', href: `/resultat?test=${t.id}`, mark: null }, 'test');
   for (const t of TOPICS) if (!['sv', 'nato', 'morse', 'grader', 'logik'].includes(t.id)) add({ id: `amne-${t.id}`, title: t.title, text: t.text, href: t.href, mark: null }, t.words);
   for (const h of HAND_SIGNS) add({ id: `h-${h.id}`, title: h.name, text: 'Handtecken', href: `/tecken?id=${h.id}`, mark: { hand: h.id } }, 'handtecken');

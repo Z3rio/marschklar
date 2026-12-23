@@ -18,9 +18,8 @@ const more = <Icon name="right" size={20} />;
 
 function ProgrammeRow({ p }: { p: Programme }) {
   return (
-    <Row onPress={() => open(p)} trailing={more} accessibilityLabel={`${p.name}. ${p.from}. ${lengthOf(p)}`}>
+    <Row onPress={() => open(p)} trailing={more} accessibilityLabel={`${p.name}. ${lengthOf(p)}`}>
       <Type variant="value">{p.name}</Type>
-      <Type variant="small" color="muted">{p.from}</Type>
       <Type variant="small" color="muted">{lengthOf(p)}</Type>
     </Row>
   );
@@ -47,7 +46,7 @@ export default function Programmes() {
           <View style={StyleSheet.absoluteFill}><Image source={photo} style={s.photo} resizeMode="cover" fadeDuration={0} /></View>
           <Type>{current ? 'Du följer' : 'Börja här'}</Type>
           <Type variant="title">{current ? current.name : 'Välj mål'}</Type>
-          <Type>{!current ? 'Fem vägar, med program för varje' : current.weeks ? `Vecka ${state.week} av ${current.weeks}. ${current.from}` : current.from}</Type>
+          <Type>{!current ? 'Fem vägar, med program för varje' : current.weeks ? `Vecka ${state.week} av ${current.weeks}` : lengthOf(current)}</Type>
         </Pressable>
       </ToneContext.Provider>
       <View style={s.page}>
