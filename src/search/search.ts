@@ -13,6 +13,7 @@ import { read, write, type System } from '../geo/coordinates.ts';
 import { RANKS } from '../ranks/ranks.ts';
 import { ALPHABETS } from '../signal/alphabets.ts';
 import { decodeMorse, encodeMorse, looksLikeMorse, MORSE } from '../signal/morse.ts';
+import { PARTS } from '../iprov/iprov.ts';
 import { ALL } from '../train/programmes.ts';
 import { GOALS, TESTS } from '../train/tests.ts';
 
@@ -35,8 +36,17 @@ const PAGES: [string, string, string, string][] = [
   ['Passa radion', 'Klocka för passningsalternativen', '/verktyg/passning', 'passningsalternativ samband radio lyssna'],
   ['Stridsvärde', 'Kan ni lösa uppgiften?', '/verktyg/stridsvarde', 'grön gul röd rapport'],
   ['Morse', 'Text till morse och tillbaka', '/verktyg/morse', 'signal telegrafi'],
+  ['Så går mönstringen till', 'Dagen, moment för moment', '/dagen', 'mönstring pliktverket schema tid läkare ekg inskrivning'],
+  ['Packlista till mönstringen', 'Och det du gör innan', '/dagen?visa=packa', 'packa legitimation hälsodeklaration ta med'],
+  ['Hela I-provet på tid', 'Sex delar, 35 minuter', '/prov?del=hela', 'i-prov iprov begåvning intelligens stanine'],
+  ['Cykeltestet', 'Kör det med appen som testledare', '/cykel', 'kondition watt mönstring arbetsprov testcykel'],
+  ['Styrketestet', 'Isokai', '/isokai', 'mönstring lyft newton marklyft'],
+  ['Psykologen', 'Öva samtalet', '/samtal', 'psykologsamtal intervju frågor mönstring'],
+  ['Syn', 'Så går synkontrollen till', '/syn', 'ögon glasögon linser syntest'],
+  ['Färgseende', 'Tal bland prickar', '/farg', 'färgblind röd grön'],
+  ['Hörsel', 'Toner i hörlurar', '/horsel', 'öron hörseltest'],
   ['Öva grader', 'Quiz', '/lar/grader', 'gradbeteckningar quiz'],
-  ['Öva logik', 'Talserier och figurer', '/lar/logik', 'i-prov iprov begåvning mönster'],
+  ['Öva logik', 'Talserier och figurer', '/lar/logik', 'begåvning mönster figurer'],
   ['Lägsta krav', 'För ditt mål, och vad de betyder', '/krav', 'krav gräns fystest årligen'],
   ['FM-Atlet', 'Räkna ut dina poäng', '/atlet', 'atletofficer bänkpress märke'],
   ['I takt', 'Armhävningar, situps och ryggresningar i takt', '/takt', 'metronom röjdykare prov'],
@@ -108,6 +118,7 @@ export function search(text: string): Hit[] {
   for (const b of BRANCHES) add({ id: `b-${b.id}`, title: b.name, text: 'Förbandstecken', href: '/lar/taktiska', mark: { symbol: b.id } }, 'taktiskt tecken');
   for (const m of MAP_SIGNS) add({ id: `m-${m.id}`, title: m.name, text: 'Karttecken', href: '/lar/taktiska', mark: { map: m.id } }, 'taktiskt tecken karta');
   for (const x of [...ATTENTION, ...SCALES.flatMap((y) => y.levels)]) add({ id: `g-${x.name}`, title: x.name, text: x.text, href: ATTENTION.includes(x) ? '/lar/amne/lystring' : '/lar/amne/beredskap', mark: null }, '');
+  for (const p of PARTS) add({ id: `i-${p.id}`, title: p.name, text: `I-provet. ${p.tests}`, href: `/prov?del=${p.id}`, mark: null }, 'i-prov iprov öva');
   for (const [title, sub, href, words] of PAGES) add({ id: href + title, title, text: sub, href, mark: null }, words);
   hits.push(...found.sort((a, b) => a.order - b.order).map((f) => f.hit));
   if (!hits.length && raw.length > 1 && encodeMorse(raw).code)

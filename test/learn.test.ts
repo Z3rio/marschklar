@@ -49,7 +49,7 @@ test('search answers directly and finds pages', () => {
   assert.ok(titles('flottiljamiral').includes('Brigadgeneral'));
   assert.equal(titles('... --- ...')[0], 'SOS');
   assert.equal(titles('47°')[0], 'Bäring 47°');
-  assert.equal(titles('i-prov')[0], 'Öva logik');
+  assert.equal(titles('i-prov')[0], 'Synonymer');
   assert.ok(titles('röjdyk').includes('Röjdykare'));
   assert.equal(search('34V CL 33035 80767').length, 2);
   assert.equal(titles('Lisa vid bron')[0], 'Bokstavera Lisa vid bron');

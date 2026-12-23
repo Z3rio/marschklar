@@ -47,7 +47,7 @@ export default function EnterResult() {
       <Type style={s.how}>{test.how}</Type>
       <View style={s.enter}>
         <Stepper
-          label={test.unit === 'tid' ? 'Minuter och sekunder' : test.unit === 'sekunder' ? 'Sekunder' : test.unit === 'meter' ? 'Meter' : 'Antal'}
+          label={test.unit === 'tid' ? 'Minuter och sekunder' : test.unit === 'sekunder' ? 'Sekunder' : test.unit === 'meter' ? 'Meter' : test.unit === 'watt' ? 'Watt' : 'Antal'}
           variant="number"
           value={showValue(test, value)}
           onStep={(d, fast) => setValue((v) => Math.max(0, v + d * test.step * (fast ? (test.unit === 'tid' ? 6 : 3) : 1)))}
