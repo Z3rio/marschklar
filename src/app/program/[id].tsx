@@ -37,7 +37,7 @@ export default function ProgrammePage() {
 
   return (
     <Screen leading="back" title={p.name} footer={label && <Button tall label={label} onPress={start} />}>
-      <Type color="muted" style={s.from}>{p.from}</Type>
+      <Type color="muted" style={s.from}>Källa: {p.from}</Type>
       <Type variant="option">{p.about}</Type>
       <View style={[s.facts, { borderColor: c.line }]}>
         <Fact label="Längd" text={lengthOf(p)} />

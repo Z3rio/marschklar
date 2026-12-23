@@ -193,3 +193,7 @@ test('every repetition of a weighted exercise can be logged', () => {
   const logged = ALL.flatMap((p) => weekOf(p, 1)).flatMap((x) => x.phases).flatMap((p) => (p.kind === 'reps' && p.log ? [p.log.what] : []));
   assert.ok(logged.includes('kg') && logged.includes('antal'));
 });
+
+test('no programme is named after the place that published it', () => {
+  for (const p of ALL) assert.doesNotMatch(p.name, /göteborg|karlskrona|garnison|bergslagen/i, p.id);
+});

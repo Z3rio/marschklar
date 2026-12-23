@@ -82,7 +82,7 @@ export default function Today() {
               <Pressable accessibilityRole="button" accessibilityLabel={`${programme.name}. Öppna programmet`} onPress={() => router.push(`/program/${programme.id}`)} style={({ pressed }) => [s.programme, pressed && s.pressed]}>
                 <View style={s.fill}>
                   <Type variant="heading">{programme.weeks ? `Vecka ${week} av ${programme.weeks}` : 'Veckan'}</Type>
-                  <Type variant="small" color="muted">{programme.name}, {programme.from}</Type>
+                  <Type variant="small" color="muted">{programme.name}</Type>
                 </View>
                 <Icon name="right" size={20} />
               </Pressable>

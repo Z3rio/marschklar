@@ -36,7 +36,7 @@ export default function Requirements() {
         </Section>
       )}
       {programme && (
-        <Section title="Sikta på det här i stället" note={`Slutmålen i ${programme.name}, ${programme.from}.`}>
+        <Section title="Sikta på det här i stället" note={`Slutmålen i ${programme.name}.`}>
           {finalAims(programme).map((a) => <AimRow key={a.label} aim={a} state={state} />)}
         </Section>
       )}

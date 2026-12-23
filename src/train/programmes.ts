@@ -258,13 +258,13 @@ const LIST: Programme[] = [
     }],
   },
   {
-    id: 'amf4', name: 'Inryck Göteborg', from: 'Göteborgs garnison, Amf 4',
-    about: 'Amfibieregementets program för sina egna värnpliktiga. Två marscher i veckan, från 10 kg till 20 km med 20 kg.',
+    id: 'amf4', name: 'Marsch med packning', from: 'Amfibieregementet, Amf 4',
+    about: 'Två marscher i veckan, från 10 kg till 20 km med 20 kg. Amfibieregementet skrev det för sina egna värnpliktiga, men det passar alla som vill vänja sig vid tung packning.',
     start: 'Du är van att gå med ryggsäck. Vecka 1 har redan 10 km med 10 kg.', weeks: 8, perWeek: '5 pass', goals: ['amfibie', 'monstring', 'rojdyk'],
     notes: ['Är marschen för tung, gör Inför grundutbildning först.', 'Ett dygn mellan löpning och marsch.', 'Vattenvana finns inte med i broschyren. Lägg till det om du siktar på amfibie.', 'Missar du ett pass hoppar du fram till rätt vecka. Missar du flera fortsätter du där du slutade.'],
     source: { title: 'Försvarsmakten, Inryck Göteborgs garnison', where: 'Sida 14 till 21', date: 'Länkad från garnisonens sida 7 april 2026', url: 'https://www.forsvarsmakten.se/globalassets/02-om-forsvarsmakten/organisation/forsvarsgrenar-och-forband/marinen/amf-4-inryck-goteborgs-garnison.pdf' },
     periods: [{
-      from: 1, to: 8, title: 'Marsch med packning', purpose: 'Hela kroppen ska vänja sig vid vikten, inte bara musklerna.', aims: [other('Marsch', '20 km med 20 kg')],
+      from: 1, to: 8, title: 'Vänj dig vid vikten', purpose: 'Hela kroppen ska vänja sig vid vikten, inte bara musklerna.', aims: [other('Marsch', '20 km med 20 kg')],
       sessions: (w) => {
         const [kg, far, midweek] = amfWeeks[w - 1]!;
         const short = march(w <= 2 ? 5 : 10, kg, { why: 'Måndagens marsch. Kortare, men med samma vikt som den långa.', ground: 'stig eller terrängspår' });
@@ -276,8 +276,8 @@ const LIST: Programme[] = [
     }],
   },
   {
-    id: 'karlskrona', name: 'Inryck Karlskrona', from: 'Marinbasen, Karlskrona garnison',
-    about: 'Tre pass som du upprepar i fyra veckor åt gången: löpning, styrka och marsch. Kräver nästan ingen utrustning.',
+    id: 'karlskrona', name: 'Löpning, styrka och marsch', from: 'Marinbasen',
+    about: 'Tre pass som du upprepar i fyra veckor åt gången. Kräver nästan ingen utrustning, och passar var du än ska rycka in.',
     start: 'Du kan jogga 3 km.', weeks: 12, perWeek: '3 pass', goals: ['monstring', 'amfibie'],
     notes: ['Broschyren säger inte hur ofta passen ska göras. Vi har lagt ett av varje per vecka.', 'Orkar du inte sträckan sänker du först farten, sedan avståndet.', 'Du som redan tränar ska inte sluta med det.'],
     source: { title: 'Försvarsmakten, Inryck Karlskrona garnison', where: 'Sida 16 till 21', date: 'Läst 22 december 2026', url: 'https://www.forsvarsmakten.se/contentassets/039626914c254da185753d1170e6ec8c/inryck-i-karlskrona-garnison.pdf' },
