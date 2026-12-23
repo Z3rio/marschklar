@@ -33,13 +33,13 @@ The app credits them under "Om appen".
 | combatboat, combatboat-night | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1-6_Hit_the_Sea%E2%80%99s_(6853603).jpg) | 1st Lt. Paul Ortiz, U.S. Marine Corps | Public domain |
 | mal-amfibie | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AE24-_Media_Day_(8641928).jpg) | Cpl. Jackson Kirkiewicz, U.S. Marine Corps | Public domain |
 | divers, mal-rojdyk | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:U_S_Marines_conduct_combatant_dive_training_with_Swedish_Marines_(9332269).jpg) | Lance Cpl. Frank Sepulveda Torres, U.S. Marine Corps | Public domain |
-| raft | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sweden_and_U_S_Strengthen_Maritime_Capabilities_During_Swedish-led_Bilateral_Exercise_(6421788).jpg) | Petty Officer 2nd Class Matthew Young, U.S. Navy | Public domain |
-| hercules, mal-sog | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sweden_and_U_S_Strengthen_Air_Capabilities_During_Swedish-led_Bilateral_Exercise_(6424425).jpg) | Sgt. Patrik Orcutt | Public domain |
+| freefall, freefall-night, mal-sog | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Green_Berets_execute_military_free_fall_at_Swift_Response_2024_(8419895).jpg) | Sgt. 1st Class Tim Beery, U.S. Army | Public domain |
 
-The pictures of soldiers were taken by American military photographers during exercises in Sweden and on the Baltic Sea. Faces that are hidden were
+The pictures of soldiers were taken by American military photographers during exercises in Sweden. Faces that are hidden were
 hidden by them before publishing. The appearance of U.S. Department of War (DoW) visual information does not imply or
 constitute DoW endorsement. Neither Försvarsmakten nor anyone in the pictures has endorsed Marschklar.
 The divers are Swedish coastal rangers. We have found no free picture of clearance divers.
+The parachutist is an American special forces soldier, over Skillingaryd in Sweden.
 
 The pictures in `docs/readme` combine lake, fells and dusk with screenshots of the app. They are shared
 under CC BY-SA 4.0.

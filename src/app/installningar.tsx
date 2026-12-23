@@ -24,8 +24,7 @@ const PHOTOS = [
   ['Stridsbåt 90 rakt framifrån', 'Paul Ortiz, U.S. Marine Corps', 'fri att använda'],
   ['Stridsbåt 90 i en sväng', 'Jackson Kirkiewicz, U.S. Marine Corps', 'fri att använda'],
   ['Kustjägare övar dykning', 'Frank Sepulveda Torres, U.S. Marine Corps', 'fri att använda'],
-  ['Specialförband i gummibåt', 'Matthew Young, U.S. Navy', 'fri att använda'],
-  ['Specialförband i en Hercules', 'Patrik Orcutt', 'fri att använda'],
+  ['Amerikansk specialsoldat i fritt fall över Småland', 'Tim Beery, U.S. Army', 'fri att använda'],
 ] as const;
 
 export default function Settings() {
@@ -47,7 +46,7 @@ export default function Settings() {
         ))}
         <View>
           <Type variant="heading">Fotografierna</Type>
-          <Type style={s.text}>Alla är tagna i Sverige eller på Östersjön och kommer från Wikimedia Commons. Vi har beskurit dem och ändrat ljus och färg. Bilderna på soldater togs av amerikanska militärfotografer under övningar. Det betyder inte att det amerikanska försvaret, Försvarsmakten eller någon på bilderna står bakom appen.</Type>
+          <Type style={s.text}>Alla är tagna i Sverige och kommer från Wikimedia Commons. Vi har beskurit dem och ändrat ljus och färg. Bilderna på soldater togs av amerikanska militärfotografer under övningar. Det betyder inte att det amerikanska försvaret, Försvarsmakten eller någon på bilderna står bakom appen.</Type>
           {PHOTOS.map(([title, by, licence]) => <Type key={title} variant="small" color="muted" style={s.text}>{title}. {by}, {licence}</Type>)}
         </View>
         <Button quiet label="Radera allt som sparats" onPress={ask} />
