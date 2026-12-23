@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://marschklar.se"><strong>Website</strong></a> ·
   <a href="#train">Train</a> ·
+  <a href="#mönstring">Mönstring</a> ·
   <a href="#learn">Learn</a> ·
   <a href="#in-the-field">In the field</a> ·
   <a href="#it-keeps-quiet-about-you">Privacy</a> ·
@@ -35,6 +36,17 @@ airborne rangers (FJS) and special forces (SOG). There are thirteen, and several
 - Aim for the programme's own goals. The minimum requirements have a page of their own, marked for what they are: a floor.
 - Test yourself with push-ups to the beat, the Bogdan water exercise and FM-Atlet points.
 - Pack for day one, and count down to it.
+
+## Mönstring
+
+<img src="docs/readme/monstring.webp" alt="The Mönstring page with printed illustrations, a folding task answered with an explanation, and the bicycle test running at 125 watts.">
+
+**The whole assessment day, before you get there.** Moment by moment, with what to bring.
+
+- **All six parts of the I-prov** in the form it has had since 2025. New tasks every time, explained at once or against the clock.
+- **The bicycle test,** with the app as test leader. It raises the load and shows which capacity you have reached.
+- **The psychologist's interview,** practised aloud with follow-up questions. Nothing is recorded.
+- **Sight, colour and hearing,** so you know what the checks are like. They diagnose nothing.
 
 ## Learn
 
