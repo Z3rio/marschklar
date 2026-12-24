@@ -15,6 +15,8 @@ export type State = {
   results: Partial<Record<TestId, Entry[]>>;
   /** Percent right in the latest rounds of each part of the I-prov practice. */
   iprov: Partial<Record<PartId, Entry[]>>;
+  /** Codes of the trainings you have saved. */
+  roles: string[];
   /** The best set of the day in each exercise. */
   logs: Logs;
   /** Weekdays to train, Monday is 0. Empty when none are chosen. */
@@ -27,7 +29,7 @@ export type State = {
   ticks: string[];
   sound: boolean;
 };
-export const EMPTY: State = { goal: null, programme: null, week: 1, date: null, done: [], results: {}, iprov: {}, logs: {}, days: [], known: {}, daily: null, ticks: [], sound: true };
+export const EMPTY: State = { goal: null, programme: null, week: 1, date: null, done: [], results: {}, iprov: {}, roles: [], logs: {}, days: [], known: {}, daily: null, ticks: [], sound: true };
 
 const DAY = /^\d{4}-\d\d-\d\d$/;
 const day = (x: unknown) => (typeof x === 'string' && DAY.test(x) ? x : null);
@@ -62,6 +64,7 @@ export function parseState(text: string | null): State {
       done: Array.isArray(s.done) ? s.done.filter((x) => typeof x?.k === 'string' && day(x.d)) : [],
       results,
       iprov,
+      roles: Array.isArray(s.roles) ? [...new Set(s.roles)].filter((c) => typeof c === 'string' && /^[A-ZÅÄÖ0-9]{5}$/.test(c)).slice(0, 30) : [],
       logs,
       days: Array.isArray(s.days) ? [...new Set(s.days)].filter((d) => Number.isInteger(d) && d >= 0 && d < 7).sort() : [],
       known: Object.fromEntries(Object.entries(s.known ?? {}).filter(([, v]) => v === 1 || v === 2 || v === 3)),
@@ -95,6 +98,7 @@ export const addRound = (s: State, id: PartId, right: number, of: number, d: str
   ...s,
   iprov: { ...s.iprov, [id]: [...(s.iprov[id] ?? []), { v: Math.round((right / of) * 100), d }].slice(-12) },
 });
+export const toggleRole = (s: State, code: string): State => ({ ...s, roles: s.roles.includes(code) ? s.roles.filter((c) => c !== code) : [...s.roles, code].slice(-30) });
 export const logSet = (s: State, move: MoveId, log: Log): State => ({ ...s, logs: addLog(s.logs, move, log) });
 export function removeLog(s: State, move: MoveId, d: string): State {
   const { [move]: list, ...rest } = s.logs;

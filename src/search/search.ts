@@ -14,6 +14,7 @@ import { RANKS } from '../ranks/ranks.ts';
 import { ALPHABETS } from '../signal/alphabets.ts';
 import { decodeMorse, encodeMorse, looksLikeMorse, MORSE } from '../signal/morse.ts';
 import { PARTS } from '../iprov/iprov.ts';
+import { branchesOf, lengthOf, ROLES } from '../roles/roles.ts';
 import { ALL } from '../train/programmes.ts';
 import { GOALS, TESTS } from '../train/tests.ts';
 
@@ -42,6 +43,7 @@ const PAGES: [string, string, string, string][] = [
   ['Cykeltestet', 'Kör det med appen som testledare', '/cykel', 'kondition watt mönstring arbetsprov testcykel'],
   ['Styrketestet', 'Isokai', '/isokai', 'mönstring lyft newton marklyft'],
   ['Psykologen', 'Öva samtalet', '/samtal', 'psykologsamtal intervju frågor mönstring'],
+  ['Utbildningar', 'Alla befattningar, med längd, ort och platser', '/utbildningar', 'befattning befattningar roll tjänst krav kravprofil utbildningsregistret välja'],
   ['Syn', 'Så går synkontrollen till', '/syn', 'ögon glasögon linser syntest'],
   ['Färgseende', 'Tal bland prickar', '/farg', 'färgblind röd grön'],
   ['Hörsel', 'Toner i hörlurar', '/horsel', 'öron hörseltest'],
@@ -106,6 +108,7 @@ export function search(text: string): Hit[] {
     for (const [k, word] of Object.entries(a.words))
       add({ id: `${a.id}${k}`, title: word, text: `${k} i ${a.id === 'sv' ? 'svenska alfabetet' : 'Natos alfabet'}`, href: `/lar/${a.id}`, mark: { glyph: k } }, '');
   for (const g of Object.values(GOALS)) add({ id: g.id, title: g.name, text: `Mål: ${g.about.toLowerCase()}`, href: '/mal', mark: null }, 'krav uttagning');
+  if (q.length > 2) for (const r of ROLES) add({ id: `u-${r.code}`, title: r.name, text: ['Utbildning', branchesOf(r), lengthOf(r)].filter(Boolean).join(', '), href: `/utbildning?kod=${r.code}`, mark: null }, r.code);
   for (const p of ALL) add({ id: `p-${p.id}`, title: p.name, text: `Träningsprogram, ${p.from}`, href: `/program/${p.id}`, mark: null }, `${p.from} ${p.source.title} träning program`);
   for (const t of Object.values(TESTS)) add({ id: `t-${t.id}`, title: t.name, text: 'Test, skriv in ditt resultat', href: `/resultat?test=${t.id}`, mark: null }, 'test');
   for (const t of TOPICS) if (!['sv', 'nato', 'morse', 'grader', 'logik'].includes(t.id)) add({ id: `amne-${t.id}`, title: t.title, text: t.text, href: t.href, mark: null }, t.words);

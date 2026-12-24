@@ -2,6 +2,7 @@ import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { IPROV_SOURCES, PARTS } from '../../iprov/iprov';
 import { DAGEN_SOURCES, PACK, STEPS } from '../../monstring/dagen';
+import { lengthOf, roleOf, ROLES } from '../../roles/roles';
 import { latest, weakest } from '../../store/state';
 import { useStore } from '../../store/store';
 import { Button, Row } from '../../ui/controls';
@@ -29,6 +30,19 @@ export default function Assessment() {
   return (
     <TabPage title="Mönstring">
       <PrintBand tall print="dagen" title="Så går dagen till" text={`${STEPS.length} moment`} onPress={open('/dagen')} />
+
+      <View style={s.page}>
+        <Row onPress={open('/utbildningar')} trailing={more}>
+          <Type variant="value">Utbildningar</Type>
+          <Type variant="small" color="muted">{ROLES.length} befattningar, med längd, ort och platser</Type>
+        </Row>
+        {state.roles.flatMap((code) => roleOf(code) ?? []).map((r) => (
+          <Row key={r.code} onPress={open(`/utbildning?kod=${r.code}`)} trailing={more}>
+            <Type variant="value">{r.name}</Type>
+            <Type variant="small" color="muted">Sparad. {[lengthOf(r), r.places.slice(0, 3).join(', ')].filter(Boolean).join(', ')}</Type>
+          </Row>
+        ))}
+      </View>
 
       <PrintBand print="iprov" title="I-provet" text="Sex delar. Det första du gör på dagen." />
       <View style={s.page}>
