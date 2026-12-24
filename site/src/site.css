@@ -121,6 +121,24 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .drill .source { font-size: .95rem; opacity: .8; }
 .drill .button { margin-top: 1.4rem; }
 
+/* Mönstring: spruce and sand, the inks of the prints */
+.muster { --paper: #101d19; --ink: #e4dfc9; --mark: #e58254; padding-block: clamp(88px, 11vw, 168px) 0; }
+.muster .wrap:first-child { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 7vw, 120px); align-items: start; }
+.muster dl { margin-top: 2.4rem; }
+.muster dl div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 16px; padding-block: .8rem; border-top: 1px solid rgb(228 223 201 / .2); }
+.muster dt { font-weight: 600; }
+.series { min-height: 470px; }
+.series h3 { font-size: 1.5rem; margin-top: 1em; }
+.series .row { display: flex; flex-wrap: wrap; gap: .35em .8em; font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: .3em; }
+.series .row span:nth-last-child(-n + 2) { color: var(--mark); }
+.series .answers button { border-color: rgb(228 223 201 / .24); font-variant-numeric: tabular-nums; }
+.series .answers button:enabled:hover { background: rgb(228 223 201 / .07); }
+.series .after p { margin-top: 1rem; }
+.series .button { margin-top: 1.2rem; }
+.muster-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 3vw, 44px); max-width: 1060px; margin-top: clamp(56px, 7vw, 110px); margin-bottom: -9%; z-index: 2; }
+.muster-phones .phone:nth-child(2) { margin-top: 12%; }
+.muster + .train { padding-top: clamp(120px, 14vw, 230px); }
+
 /* More to learn */
 .more { padding-block: clamp(88px, 11vw, 168px); }
 .more .wrap { grid-template-columns: 1.1fr 1fr; }
@@ -176,6 +194,8 @@ dd { margin: 0; }
 .end-logo { color: #d0cbb0; }
 
 @media (max-width: 900px) {
+  .muster .wrap:first-child { grid-template-columns: 1fr; }
+  .series { min-height: 0; }
   .goals { min-height: 0; }
   .goal { max-width: none; display: flex; flex-direction: column; border-top: 1px solid rgb(20 28 31 / .17); }
   .goal img { display: none; position: static; width: 100%; min-height: 0; height: auto; aspect-ratio: 16 / 10; clip-path: none; order: 2; margin-bottom: 1rem; }
@@ -198,6 +218,8 @@ dd { margin: 0; }
   .end-logo { width: 190px; }
 }
 @media (max-width: 760px) {
+  .muster dl div { grid-template-columns: 1fr; gap: 2px; }
+  .muster-phones { gap: 10px; margin-bottom: -14%; }
   .end::before { background: linear-gradient(180deg, rgb(14 21 24 / .62), rgb(14 21 24 / .62) 50%, #0e1518 min(88%, 940px)); }
   .hero { min-height: 0; }
   .hero .back { object-position: 50% 0; }
