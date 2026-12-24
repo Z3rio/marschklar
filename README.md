@@ -47,6 +47,7 @@ airborne rangers (FJS) and special forces (SOG). There are fourteen, and several
 
 - **The dual-task test**, with a routine task for the hands and questions for the head at the same time.
 - **All six parts of the I-prov** in the form it has had since 2025. New tasks every time, explained at once or against the clock.
+- **All 295 trainings** you can be enlisted to, with length, place, unit and seats. Search by role or town and save the ones you want.
 - **The bicycle test,** with the app as test leader. It raises the load and shows which capacity you have reached.
 - **The psychologist's interview,** practised aloud with follow-up questions. Nothing is recorded.
 - **Sight, colour and hearing,** so you know what the checks are like. They diagnose nothing.

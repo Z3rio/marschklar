@@ -54,6 +54,7 @@ Planned work and bugs are [GitHub issues](https://github.com/Z3rio/marschklar/is
 | Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
 | Dual-task test | Described in a sentence in Pliktguiden. The marks and questions are ours, and no norm is published |
 | I-prov | The six parts are named by Plikt- och prövningsverket at pliktverket.se/gemensam/testa-i-provet. The number of tasks and the time limits are ours, because the authority publishes neither. No score is predicted |
+| Trainings (befattningar) | Pliktverket's Utbildningsregistret, read 24 December 2026: 295 trainings with place, unit, length, seats and start. Försvarsmakten's four ratings and extra tests come from archived copies of Befattningsguiden (2025–2026), since the live pages dropped them. The requirement profile per role is not published anywhere, and the app says so. Rebuilt with `scripts/make-roles.py` into `src/roles/data.ts` |
 | The day at mönstring | Mönstringshandboken for those born 2008, and Pliktguiden, read 23 December 2026. Listed in `src/monstring/dagen.ts` |
 | Bicycle and strength | Träningsråd till dig som ska genomföra tester av fysisk förmåga, 2023, written with the authority. Tables on pages 4, 8 and 9 |
 | Sight, colour and hearing | They show how the checks work and measure nothing. Letters are sized for five minutes of arc at three metres. Plates and tones are made in the app |

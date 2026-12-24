@@ -52,6 +52,8 @@ export default function RootLayout() {
         <Stack.Screen name="horsel" />
         <Stack.Screen name="samtal" />
         <Stack.Screen name="simultan" />
+        <Stack.Screen name="utbildningar" />
+        <Stack.Screen name="utbildning" />
         <Stack.Screen name="dagen" />
         <Stack.Screen name="framsteg" />
         <Stack.Screen name="dagar" />
