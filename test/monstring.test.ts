@@ -4,7 +4,8 @@ import { DAGEN_SOURCES, PACK, STEPS } from '../src/monstring/dagen.ts';
 import { capacity, secondsTo, startWatt, wattAt, wattFor } from '../src/monstring/fysik.ts';
 import { conversation, followUp, leftOut, QUESTIONS, THEMES } from '../src/monstring/samtal.ts';
 import { letterMm, letters, plate, PLATES, toneWav } from '../src/monstring/sinnen.ts';
-import { addRound, EMPTY, parseState, weakest } from '../src/store/state.ts';
+import { asks, line, verdict } from '../src/monstring/simultan.ts';
+import { addDual, addRound, EMPTY, parseState, weakest } from '../src/store/state.ts';
 
 test('the bicycle test follows the published table and protocol', () => {
   // The document's examples for capacity 5 are 216 W at 65 kg and 265 W at 90 kg. We round up, so that the load is enough.
@@ -76,4 +77,34 @@ test('the day links to real pages, and every thing to pack has its own id', () =
   assert.ok(ids.every((id) => id.startsWith('m-')));
   assert.ok(STEPS.every((s) => !s.href === !s.go));
   assert.ok(DAGEN_SOURCES.every((s) => s.url.startsWith('https://')));
+});
+
+test('the dual-task round has clear lines, answerable questions and numbers that come back', () => {
+  let seed = 7;
+  const r = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (let i = 0; i < 200; i++) {
+    const marks = line(r);
+    const odd = marks.filter((m) => m.odd);
+    assert.equal(marks.length, 6);
+    assert.ok(odd.length <= 2);
+    const usual = marks.find((m) => !m.odd)!.turn;
+    assert.ok(marks.every((m) => m.odd !== (m.turn === usual)));
+  }
+  const list = asks(r, 60);
+  assert.equal(list.length, 60);
+  let kept: string | null = null;
+  for (const a of list) {
+    if (a.kind === 'minns') { assert.equal(kept, null); kept = a.text.replace('Kom ihåg ', ''); continue; }
+    assert.ok(a.options.includes(a.right), a.text);
+    assert.equal(new Set(a.options).size, a.options.length, a.text);
+    if (a.kind === 'aterge') { assert.equal(a.right, kept); kept = null; }
+  }
+  assert.equal(kept, null);
+  assert.ok(list.some((a) => a.kind === 'aterge'));
+  const s = addDual(EMPTY, 14, 80, '2026-12-24');
+  assert.deepEqual(parseState(JSON.stringify(s)).dual, [{ n: 14, v: 80, d: '2026-12-24' }]);
+  assert.deepEqual(parseState(JSON.stringify({ ...EMPTY, dual: [{ n: 1.5, v: 80, d: '2026-12-24' }, { n: 3, v: 180, d: '2026-12-24' }, null] })).dual, []);
+  assert.deepEqual(parseState('{}').dual, []);
+  assert.match(verdict({ lines: 3, slips: 0, right: 9, asked: 10, kept: 1, toKeep: 1 }), /stannade/);
+  assert.match(verdict({ lines: 20, slips: 0, right: 10, asked: 10, kept: 2, toKeep: 2 }), /båda uppgifterna i gång/);
 });

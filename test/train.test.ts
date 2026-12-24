@@ -197,3 +197,12 @@ test('every repetition of a weighted exercise can be logged', () => {
 test('no programme is named after the place that published it', () => {
   for (const p of ALL) assert.doesNotMatch(p.name, /göteborg|karlskrona|garnison|bergslagen/i, p.id);
 });
+
+test('three sessions a week follows the archived programme', () => {
+  const p = PROGRAMMES['tre-pass'];
+  for (let w = 1; w <= 8; w++) assert.equal(weekOf(p, w).length, 3, `week ${w}`);
+  assert.deepEqual(weekOf(p, 5).map((x) => x.title), ['Vargen kommer', 'Ben och bål', 'Fem plus mage']);
+  const wolf = weekOf(p, 5)[0]!;
+  assert.equal(wolf.phases.filter((x) => x.hard).length, 5);
+  assert.equal(weekOf(p, 5)[2]!.groups.at(-1)!.rows.length, 4);
+});

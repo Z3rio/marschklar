@@ -24,6 +24,7 @@ const SENSES: [PrintName, string, string][] = [
 export default function Assessment() {
   const state = useStore();
   const weak = weakest(state);
+  const dual = state.dual.at(-1);
   const cycled = latest(state, 'cykel');
   const packed = PACK.flatMap((l) => l.items).filter(([id]) => state.ticks.includes(id)).length;
   const items = PACK.flatMap((l) => l.items).length;
@@ -56,6 +57,10 @@ export default function Assessment() {
             </Row>
           );
         })}
+        <Row onPress={open('/simultan')} trailing={more}>
+          <Type variant="value">Simultantestet</Type>
+          <Type variant="small" color="muted">{dual ? `Senast ${dual.n} rader och ${dual.v} procent rätt` : 'Två uppgifter samtidigt. Vissa får göra det'}</Type>
+        </Row>
         <View style={s.whole}><Button tall label="Gör hela provet på tid, 35 minuter" onPress={open('/prov?del=hela')} /></View>
       </View>
 

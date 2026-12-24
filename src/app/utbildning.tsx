@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Linking, StyleSheet, View } from 'react-native';
 import { branchesOf, lengthOf, LEVEL_NAMES, REGISTER, registerUrl, roleOf, type Guide } from '../roles/roles';
 import { toggleRole } from '../store/state';
@@ -66,6 +66,7 @@ export default function RolePage() {
       {needs.length > 0 && (
         <Section title="Utöver mönstringen" note={`Enligt Försvarsmaktens sida om ${g!.name.toLowerCase()}.`}>
           {needs.map((n) => <Type key={n} style={s.need}>{n}</Type>)}
+          {g!.slug === 'stridsbatsforare' && <View style={s.sources}><Button quiet wide label="Öva simultankapacitet" onPress={() => router.push('/simultan')} /></View>}
         </Section>
       )}
       {g && (

@@ -26,7 +26,7 @@
 
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
 2. **Ranks, quizzes and search.** *Done.*
-3. **Training.** Thirteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up.
+3. **Training.** Fourteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up.
    Weights and repetitions are logged set by set, training days are chosen, and progress is shown as curves. *Done.*
 4. **Field knowledge.** 37 hand signs, unit symbols and map signs, alarms, radio phrases, memory rules, unit sizes, readiness,
    twelve situations to act through, seven forms to fill in and read out, five checklists, pointing out targets, radio watch
@@ -52,6 +52,7 @@ Planned work and bugs are [GitHub issues](https://github.com/Z3rio/marschklar/is
 | Bogdan | Vattenövningspass Bogdan, archived 28 May 2024 |
 | FM-Atlet | Two independent sites with the same rules, and the badge in the uniform regulations of 2009. No official page found |
 | Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
+| Dual-task test | Described in a sentence in Pliktguiden. The marks and questions are ours, and no norm is published |
 | I-prov | The six parts are named by Plikt- och prövningsverket at pliktverket.se/gemensam/testa-i-provet. The number of tasks and the time limits are ours, because the authority publishes neither. No score is predicted |
 | Trainings (befattningar) | Pliktverket's Utbildningsregistret, read 24 December 2026: 295 trainings with place, unit, length, seats and start. Försvarsmakten's four ratings and extra tests come from archived copies of Befattningsguiden (2025–2026), since the live pages dropped them. The requirement profile per role is not published anywhere, and the app says so. Rebuilt with `scripts/make-roles.py` into `src/roles/data.ts` |
 | The day at mönstring | Mönstringshandboken for those born 2008, and Pliktguiden, read 23 December 2026. Listed in `src/monstring/dagen.ts` |
@@ -83,7 +84,7 @@ LEDIGA are named but hardly described in the book.
 
 | Programme | Status |
 |---|---|
-| Inför grundutbildning (12 weeks) and Kom igång (10 weeks), Försvarsmaktens träningsklubb | Service closed, archived data |
+| Inför grundutbildning (12 weeks), Kom igång (10 weeks) and Tre pass i veckan (8 weeks), Försvarsmaktens träningsklubb | Service closed, archived data |
 | FJS (16 weeks), K 3 | Removed, archived copy |
 | SOG (24 weeks) | Live. Its strength appendix is archived only |
 | Marsch med packning, from Amf 4 (8 weeks) | Live |
@@ -97,5 +98,5 @@ Known gaps in the documents: the Göteborg programme does not say how long its i
 the SOG appendix uses "30/15" for planks without explaining it and leaves out a dose for one exercise (Balansböj), and
 Karlskrona does not say how often to train.
 
-Not found: a programme for kustjägare, flygbasjägare or K 4. Two more programmes from the training club, "3 pass i veckan"
-(8 weeks) and "Utmanaren" (12 weeks), exist in the same archive and are not in the app.
+Not found: a programme for kustjägare, flygbasjägare or K 4. One more programme from the training club, "Utmanaren" (12 weeks, 51 sessions of which 38 are new),
+exists in the same archive and is not in the app.
