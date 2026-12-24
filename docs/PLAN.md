@@ -26,7 +26,7 @@
 
 1. **Foundation and tools.** Coordinates, compass, spelling, Morse, privacy check. *Done.*
 2. **Ranks, quizzes and search.** *Done.*
-3. **Training.** Thirteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up.
+3. **Training.** Fourteen published programmes, test results, requirements, FM-Atlet, beat, Bogdan and joining up.
    Weights and repetitions are logged set by set, training days are chosen, and progress is shown as curves. *Done.*
 4. **Field knowledge.** 37 hand signs, unit symbols and map signs, alarms, radio phrases, memory rules, unit sizes, readiness,
    twelve situations to act through, seven forms to fill in and read out, five checklists, pointing out targets, radio watch
@@ -82,7 +82,7 @@ LEDIGA are named but hardly described in the book.
 
 | Programme | Status |
 |---|---|
-| Inför grundutbildning (12 weeks) and Kom igång (10 weeks), Försvarsmaktens träningsklubb | Service closed, archived data |
+| Inför grundutbildning (12 weeks), Kom igång (10 weeks) and Tre pass i veckan (8 weeks), Försvarsmaktens träningsklubb | Service closed, archived data |
 | FJS (16 weeks), K 3 | Removed, archived copy |
 | SOG (24 weeks) | Live. Its strength appendix is archived only |
 | Marsch med packning, from Amf 4 (8 weeks) | Live |
@@ -96,5 +96,5 @@ Known gaps in the documents: the Göteborg programme does not say how long its i
 the SOG appendix uses "30/15" for planks without explaining it and leaves out a dose for one exercise (Balansböj), and
 Karlskrona does not say how often to train.
 
-Not found: a programme for kustjägare, flygbasjägare or K 4. Two more programmes from the training club, "3 pass i veckan"
-(8 weeks) and "Utmanaren" (12 weeks), exist in the same archive and are not in the app.
+Not found: a programme for kustjägare, flygbasjägare or K 4. One more programme from the training club, "Utmanaren" (12 weeks, 51 sessions of which 38 are new),
+exists in the same archive and is not in the app.

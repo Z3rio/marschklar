@@ -5,7 +5,7 @@ import type { GoalId, TestId } from './tests.ts';
 /** What a period or a whole programme works toward. `n` is comparable with a saved result. */
 export type Aim = { label: string; value: string; test?: TestId; n?: number };
 export type Period = { from: number; to: number; title: string; purpose: string; aims?: Aim[]; sessions: (week: number) => Record<string, Draft> };
-export type ProgrammeId = 'kom-igang' | 'infor-gu' | 'a9' | 'amf4' | 'karlskrona' | 'trana1' | 'trana2' | 'trana3' | 'fjs' | 'sog' | 'rojdyk-vatten' | 'rojdyk-lop' | 'brak';
+export type ProgrammeId = 'kom-igang' | 'tre-pass' | 'infor-gu' | 'a9' | 'amf4' | 'karlskrona' | 'trana1' | 'trana2' | 'trana3' | 'fjs' | 'sog' | 'rojdyk-vatten' | 'rojdyk-lop' | 'brak';
 export type Programme = {
   id: ProgrammeId;
   name: string;
@@ -74,6 +74,22 @@ const gu = {
   test3: { ...run('Test: 3 km', ['hårt 3000m'], { line: '3 km på tid', why: 'Så fort du kan i jämn fart. Tiden sparas som ditt resultat.', warm: [11, 'Tio minuter lätt jogg.'], after: LEGS, minutes: 30 }), test: 'lopning3' as const },
   short: circuits('Tre övningar, fyra varv', [[4, 'armhavning 12', 'knaboj-armar 12', 'alien 6']], { warm: [2, 'Jogga på stället och rulla axlarna.'], after: [2, 'Lår och bröst.'], why: 'Femton minuter. Kort men inte lätt.', minutes: 15 }),
   easy6: run('Sex lugna', ['lugnt 6000m'], { line: '6 km i prattempo', why: 'Det ska kännas lätt. Då gör du rätt.', warm: START, after: LEGS, minutes: 45 }),
+};
+/** Five kilometres and then two laps for the trunk, as one session. */
+function runThenCore(): Draft {
+  const r = run('Fem plus mage', ['lugnt 5000m', 'vila 30s'], { line: '5 km och sedan mage', why: 'Fem kilometer i jämn fart. Sedan två varv med fyra bålövningar, medan du fortfarande är varm.', warm: START });
+  const c = circuits('Mage', [[2, 'situps 20', 'cykelcrunch 20', 'sagen 20', 'bergsklattraren 20']], { why: '', after: LEGS });
+  return { ...r, phases: [...r.phases, ...c.phases], groups: [...r.groups, ...c.groups], minutes: 45 };
+}
+const tre = {
+  back: circuits('Ryggen', [[2, 'rygglyft 12', 'sidoplanka-rot 12', 'jorden-runt 12', 'diagonal 12'], [2, 'rygglyft-crawl 12', 'haldopp 12', 'fallskarm 12', 'vaxelplanka 12']], { ...base, why: 'Styrka och rörlighet för ryggen, som ska bära allt annat.', minutes: 35 }),
+  morning: circuits('Rörlighet', [[1, 'utfall-himmel 20', 'knaboj-armar 20', 'sumovrid 20']], { warm: [2, 'Rulla axlar och höfter.'], after: [2, 'Stå kvar och andas lugnt.'], why: 'Femton minuter som mjukar upp höfter och rygg. Går bra på morgonen.', minutes: 15, line: 'Tre rörelser, tjugo av varje' }),
+  easy6: run('Sex lagom', ['lugnt 6000m'], { line: '6 km i lagom fart', why: 'Du ska känna att du arbetar, men det ska gå lätt.', warm: START, after: LEGS, minutes: 45 }),
+  bench: circuits('Med en bänk', [[3, 'hoftlyft-bank 15', 'dips 15', 'banksteg 30', 'dips-lyft 15', 'ladhopp 30']], { ...base, why: 'En parkbänk räcker. Tre varv utan att stressa.', minutes: 25 }),
+  wolf: run('Vargen kommer', [[5, 'lugnt 900m', 'hårt 100m']], { line: '5 km med fem ruscher', why: 'Var nionde hundra meter springer du ifrån vargen. Sedan tillbaka till lugn fart utan att stanna.', warm: START, after: LEGS, minutes: 35 }),
+  five: runThenCore(),
+  all: circuits('Hela kroppen', [[2, 'utfall-vrid 12', 'alien 12', 'armhavning-klattra 12', 'crunch-hal 12'], [2, 'utfall-fram-bak 12', 'banksteg 12', 'sidoplanka-fot 12', 'karusell 12'], [2, 'utfall-kna 12', 'sumo-groda 12', 'sidoplanka-arm 12', 'rulla-upp 12']], { ...base, why: 'Ingen muskel slipper undan. Programmets tyngsta pass.', minutes: 45 }),
+  spine: circuits('Rörlighet för ryggen', [[1, 'uppress 10', 'kobra-bug 10', 'albatross-mage 10', 'rotation-sida 10/', 'albatross-rygg 10', 'korkskruv 10/']], { warm: [1, 'Ligg på mage och andas lugnt.'], after: [1, 'Res dig långsamt.'], why: 'Lugna rörelser på golvet. Jobba mot ytterläget utan att tvinga.', minutes: 15, line: 'Sex rörelser på golvet' }),
 };
 const walkRun = (laps: number, metres: number, minutes: number) =>
   run(`Mot fem kilometer`, [[laps, 'gå 100m', `lugnt ${metres}m`]], { line: `${laps} × ${metres < 1000 ? `${metres} m` : `${String(metres / 1000).replace('.', ',')} km`} löpning`, why: 'Håll samma lugna fart i alla. Gångpausen är till för att nästa ska gå lika bra.', warm: [2, 'Jogga på stället och pendla med benen.'], after: [2, 'Lår och vader.'], minutes });
@@ -226,6 +242,19 @@ const LIST: Programme[] = [
       { from: 9, to: 10, title: 'Toppen', purpose: 'De två tuffaste veckorna.', sessions: () => ({ l1: gu.run6, s1: gu.hop, l2: gu.ten400, s2: gu.gyro, m1: gu.march10 }) },
       { from: 11, to: 11, title: 'Trappa ner', purpose: 'Färre pass, och ett test som visar var du står.', sessions: () => ({ s1: gu.light, l1: gu.test3, s2: gu.short, l2: gu.easy6 }) },
       { from: 12, to: 12, title: 'Vila dig i form', purpose: 'Grundutbildningen tar mer än du tror. Kom utvilad.', sessions: () => ({ s1: gu.light, l1: gu.easy6 }) },
+    ],
+  },
+  {
+    id: 'tre-pass', name: 'Tre pass i veckan', from: 'Försvarsmaktens träningsklubb',
+    about: 'Åtta veckor som gör träningen till en vana: ett löppass, ett styrkepass och ett kortare pass varje vecka. Nästan ingen utrustning.',
+    start: 'Du kan springa 4 km i lugn fart.', weeks: 8, perWeek: '3 pass', goals: ['monstring'], source: { ...FMTK, title: 'Försvarsmaktens träningsklubb, programmet 3 pass i veckan' }, archived: true,
+    notes: ['Veckorna går i par. Den andra veckan gör du samma pass igen och tänker mer på utförandet.', 'Målet är tre timmars träning i veckan.', 'Uppvärmning och nedvarvning är förkortade här.'],
+    periods: [
+      { from: 1, to: 2, title: 'Kom in i det', purpose: 'Vänj kroppen vid tre pass. Lägg kraften på att det blir av.', sessions: () => ({ l1: gu.run4, s1: tre.back, r1: tre.morning }) },
+      { from: 3, to: 3, title: 'Längre löpning', purpose: 'Sex kilometer i lagom fart, och två korta styrkepass.', sessions: () => ({ l1: tre.easy6, s1: gu.short, s2: tre.bench }) },
+      { from: 4, to: 4, title: 'Längre löpning', purpose: 'Samma vecka igen, med rörlighet i stället för bänken.', sessions: () => ({ l1: tre.easy6, s1: gu.short, r1: tre.morning }) },
+      { from: 5, to: 6, title: 'Fart', purpose: 'Korta ruscher i löpningen och mer för ben och bål.', sessions: () => ({ l1: tre.wolf, s1: gu.legs, l2: tre.five }) },
+      { from: 7, to: 8, title: 'Allt på en gång', purpose: 'Det tyngsta styrkepasset, och löpning med fart i mitten.', sessions: () => ({ l1: gu.run6, s1: tre.all, r1: tre.spine }) },
     ],
   },
   {

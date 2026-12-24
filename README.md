@@ -30,7 +30,7 @@
 <img src="docs/readme/train.webp" alt="The choice of goal, with a photograph for each, a session running with 9:43 left of the warm-up, and the list of exercises in that session.">
 
 **Programmes that Försvarsmakten and its own units have published.** For basic training, the amphibious corps, clearance divers,
-airborne rangers (FJS) and special forces (SOG). There are thirteen, and several had disappeared from the web.
+airborne rangers (FJS) and special forces (SOG). There are fourteen, and several had disappeared from the web.
 
 - Open the app and today's session is there. Press start, and it takes you through each set, interval and rest.
 - Write down what you lift while you train. Next time it is there beside the set, and the curves show where you are heading.
