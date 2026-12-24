@@ -51,6 +51,7 @@ export default function RootLayout() {
         <Stack.Screen name="farg" />
         <Stack.Screen name="horsel" />
         <Stack.Screen name="samtal" />
+        <Stack.Screen name="simultan" />
         <Stack.Screen name="dagen" />
         <Stack.Screen name="framsteg" />
         <Stack.Screen name="dagar" />

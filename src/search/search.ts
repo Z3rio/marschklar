@@ -42,6 +42,7 @@ const PAGES: [string, string, string, string][] = [
   ['Cykeltestet', 'Kör det med appen som testledare', '/cykel', 'kondition watt mönstring arbetsprov testcykel'],
   ['Styrketestet', 'Isokai', '/isokai', 'mönstring lyft newton marklyft'],
   ['Psykologen', 'Öva samtalet', '/samtal', 'psykologsamtal intervju frågor mönstring'],
+  ['Simultantestet', 'Två uppgifter samtidigt', '/simultan', 'simultankapacitet simultanförmåga dual task stresstålighet mönstring'],
   ['Syn', 'Så går synkontrollen till', '/syn', 'ögon glasögon linser syntest'],
   ['Färgseende', 'Tal bland prickar', '/farg', 'färgblind röd grön'],
   ['Hörsel', 'Toner i hörlurar', '/horsel', 'öron hörseltest'],
