@@ -127,12 +127,26 @@ const LIST = {
   rollout: ['Rollout', 'Rulla fram en stång, ett hjul eller en boll från knäna. Bara så långt att du inte svankar.'],
   nacke: ['Nacke mot boll', 'Pressa pannan lätt mot en boll mot väggen. Rak nacke, ingen rörelse.'],
   // Whole body
+  'utfall-vrid': ['Utfall fram med vridning', 'Kliv långt fram och gå halvvägs ner. Sträck armarna framåt och vrid överkroppen över det främre benet. Tryck tillbaka.'],
+  'utfall-kna': ['Utfall bak med knädrag', 'Kliv bakåt med armarna rakt upp. På vägen upp drar du samma knä mot bröstet och kryper ihop över det.'],
+  'sumo-groda': ['Sumo till grodhopp', 'Hoppa ner i bred böj, händerna i golvet och hoppa bak till planka. Hoppa fram med fötterna utanför händerna och res dig med ett hopp.'],
+  karusell: ['Runt händerna', 'I armhävningsläge. Flytta fötterna snabbt ett varv runt händerna och lyft en hand i taget. Varannan gång åt andra hållet.'],
+  'rulla-upp': ['Rulla upp och hoppa', 'Ligg på rygg med benen böjda i luften. Ta fart, rulla upp på fötterna och hoppa. Ta stöd med händerna om det behövs.'],
+  banksteg: ['Snabba steg på bänk', 'Kliv upp och ner på en bänk eller ett trappsteg med snabba fötter och pendlande armar. Byt fot som går först.'],
+  'hoftlyft-bank': ['Höftlyft med fötterna högt', 'Ligg på rygg med fötterna på en bänk. Pressa upp höften, spänn sätet och sänk långsamt.'],
+  'dips-lyft': ['Dips med armlyft', 'Dips mot en bänk med fötterna i golvet. När armarna är raka lyfter du en hand rakt fram. Byt hand varje gång.'],
+  'sidoplanka-fot': ['Sidoplanka med hand mot fot', 'På armbåge och knä, övre benet rakt. För övre handen och foten mot varandra framför kroppen utan att höften sjunker.'],
   burpees: ['Burpees', 'Ner i armhävningsläge, upp igen och hoppa. Håll en fart som räcker till sista.'],
   alien: ['Alien', 'Händerna i golvet: hoppa upp med benen, res dig och hoppa högt med knän och armbågar utåt. Byt till knäböj om det blir för mycket.'],
   // Mobility
   'albatross-mage': ['Albatross på mage', 'Ligg på mage med armarna rakt ut. För en fot mot motsatt hand. Byt sida.'],
   'albatross-rygg': ['Albatross på rygg', 'Ligg på rygg med armarna rakt ut. Fäll ett rakt ben mot motsatt hand. Byt sida.'],
   'rotation-sida': ['Bröstryggsrotation', 'Ligg på sidan med böjda ben. Öppna överkroppen bakåt med knäna kvar i golvet.'],
+  'utfall-himmel': ['Utfall med hand i marken', 'Långt utfall fram. Sätt motsatt hand i marken vid foten och sträck den andra rakt upp. Följ den med blicken.'],
+  sumovrid: ['Sumovridning', 'Sitt djupt i bred böj med rak rygg. Sätt en hand i golvet och sträck den andra mot taket. Byt sida.'],
+  uppress: ['Bakåtböjning på mage', 'Ligg på mage med händerna vid axlarna. Pressa upp överkroppen på raka armar med höften kvar i golvet. Andas ut högst upp.'],
+  'kobra-bug': ['Bakåtböjning och hopkrupen', 'Pressa upp överkroppen från magläge, och sätt dig sedan bakåt på hälarna med armarna kvar framför dig.'],
+  korkskruv: ['Korkskruven', 'Ligg på rygg. Lägg ett böjt ben över det andra och dra det mot golvet med motsatt hand. Axlarna ligger kvar. Byt sida.'],
   'katt-ko': ['Katt och ko', 'På alla fyra. Runda och svanka ryggen långsamt med andningen.'],
 } satisfies Record<string, [string, string]>;
 
