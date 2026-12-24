@@ -45,6 +45,7 @@ airborne rangers (FJS) and special forces (SOG). There are thirteen, and several
 
 **The whole assessment day, before you get there.** Moment by moment, with what to bring.
 
+- **The dual-task test**, with a routine task for the hands and questions for the head at the same time.
 - **All six parts of the I-prov** in the form it has had since 2025. New tasks every time, explained at once or against the clock.
 - **The bicycle test,** with the app as test leader. It raises the load and shows which capacity you have reached.
 - **The psychologist's interview,** practised aloud with follow-up questions. Nothing is recorded.
