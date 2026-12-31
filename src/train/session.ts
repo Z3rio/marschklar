@@ -95,20 +95,6 @@ export function strength(title: string, list: string[], x: Extra & { rest?: numb
   return { kind: 'styrka', title, line: x.line ?? `${parts.length} övningar`, why: x.why, groups: [{ rows: parts.map(row) }], phases: all, minutes: x.minutes ?? minutesOf(all) };
 }
 
-/** Rounds: every exercise once, then from the top. */
-export function circuits(title: string, rounds: [laps: number, ...string[]][], x: Extra): Draft {
-  const blocks = rounds.map(([laps, ...list]) => ({ laps, parts: list.map(part) }));
-  const phases = blocks.flatMap(({ laps, parts }, b) =>
-    Array.from({ length: laps }, (_, lap) => parts.flatMap((p) => steps(p, `${blocks.length > 1 ? `Del ${b + 1}, varv` : 'Varv'} ${lap + 1} av ${laps}.`))).flat(),
-  );
-  const all = wrap(x, phases);
-  return {
-    kind: 'styrka', title, why: x.why, phases: all, minutes: x.minutes ?? minutesOf(all),
-    line: x.line ?? `${blocks.reduce((n, b) => n + b.parts.length, 0)} övningar i cirkel`,
-    groups: blocks.map(({ laps, parts }) => ({ title: `${laps} varv`, rows: parts.map(row) })),
-  };
-}
-
 const PACE = { lugnt: 390, tempo: 340, hårt: 280, gå: 660 } as const;
 const FEEL = {
   lugnt: ['Spring lugnt', 'Du ska kunna prata hela vägen.'],
@@ -119,36 +105,75 @@ const FEEL = {
 type Pace = keyof typeof PACE;
 type Leg = string | [laps: number, ...string[]];
 
+const isLeg = (text: string) => /^(lugnt|tempo|hårt|gå|vila) /.test(text);
+/** One leg as a step and a row: "lugnt 2000m", "hårt 4min", "lugnt 60-75min", "vila 60s" or "vila halva". */
+function leg(text: string, n: string): { row: Row; phase: Phase } {
+  const m = /^(lugnt|tempo|hårt|gå|vila) (?:(\d+)(?:-(\d+))?(m|min|s)|halva)(?: (.+))?$/.exec(text);
+  if (!m) throw new Error(`Unknown leg: ${text}`);
+  const [, what, from, to, unit, note] = m;
+  const seconds = Number(to ?? from) * (unit === 'min' ? 60 : 1);
+  if (what === 'vila')
+    return {
+      phase: { kind: 'time', title: 'Vila', seconds: from ? seconds : 60, rest: true, half: !from || undefined, hint: from ? 'Gå eller jogga sakta.' : 'Gå eller jogga sakta, hälften så länge som du sprang.' },
+      row: { title: 'Aktiv vila', dose: from ? count(seconds) : 'halva löptiden' },
+    };
+  const [name, feel] = FEEL[what as Pace];
+  const hint = [n, note && `${note}.`, feel].filter(Boolean).join(' ');
+  const hard = what === 'hårt' || what === 'tempo' || undefined;
+  const goal = unit === 'm' ? long(Number(from)) : to ? `${from}–${to} min` : count(seconds);
+  return {
+    phase:
+      unit === 'm' ? { kind: 'open', title: name, goal, seconds: Math.round((Number(from) / 1000) * PACE[what as Pace]), hint, hard }
+      : to ? { kind: 'open', title: name, goal, seconds: ((Number(from) + Number(to)) / 2) * 60, hint, hard }
+      : { kind: 'time', title: name, seconds, hint, hard },
+    row: { title: name, dose: goal, how: note && `${note}.` },
+  };
+}
+
+/**
+ * Rounds: every exercise once, then from the top. A round can also hold a rest or a run, written as in `run`.
+ * A part with nothing but rest is a longer pause between the others.
+ */
+export function circuits(title: string, rounds: [laps: number, ...string[]][], x: Extra & { kind?: Kind }): Draft {
+  type Item = { row: Row; move: boolean; steps: (n: string) => Phase[] };
+  const item = (text: string): Item => {
+    if (isLeg(text)) {
+      const pause = text.startsWith('vila');
+      const { row } = leg(text, '');
+      return { move: false, row: pause ? { ...row, title: 'Vila' } : row, steps: (n) => [pause ? { ...leg(text, n).phase, hint: 'Andas ut och hämta dig.' } : leg(text, n).phase] };
+    }
+    const p = part(text);
+    return { move: true, row: row(p), steps: (n) => steps(p, n) };
+  };
+  const blocks = rounds.map(([laps, ...list]) => ({ laps, items: list.map(item), pause: list.every((t) => t.startsWith('vila')) }));
+  const work = blocks.filter((b) => !b.pause);
+  const phases = blocks.flatMap((b) =>
+    Array.from({ length: b.laps }, (_, lap) => b.items.flatMap((i) => i.steps(`${work.length > 1 ? `Del ${work.indexOf(b) + 1}, varv` : 'Varv'} ${lap + 1} av ${b.laps}.`))).flat(),
+  );
+  const all = wrap(x, phases);
+  return {
+    kind: x.kind ?? 'styrka', title, why: x.why, phases: all, minutes: x.minutes ?? minutesOf(all),
+    line: x.line ?? `${work.reduce((n, b) => n + b.items.filter((i) => i.move).length, 0)} övningar i cirkel`,
+    groups: blocks.map((b) => ({ title: b.pause ? 'Paus' : `${b.laps} varv`, rows: b.items.map((i) => i.row) })),
+  };
+}
+
 /** "lugnt 2000m", "hårt 4min", "lugnt 60-75min", "vila 60s" or "vila halva", and [10, …] for repeats. */
 export function run(title: string, legs: Leg[], x: Extra & { line: string }): Draft {
   const phases: Phase[] = [];
   const rows: Row[] = [];
-  const leg = (text: string, n: string): Row | null => {
-    const m = /^(lugnt|tempo|hårt|gå|vila) (?:(\d+)(?:-(\d+))?(m|min|s)|halva)(?: (.+))?$/.exec(text);
-    if (!m) throw new Error(`Unknown leg: ${text}`);
-    const [, what, from, to, unit, note] = m;
-    const seconds = Number(to ?? from) * (unit === 'min' ? 60 : 1);
-    if (what === 'vila') {
-      phases.push({ kind: 'time', title: 'Vila', seconds: from ? seconds : 60, rest: true, half: !from || undefined, hint: from ? 'Gå eller jogga sakta.' : 'Gå eller jogga sakta, hälften så länge som du sprang.' });
-      return { title: 'Aktiv vila', dose: from ? count(seconds) : 'halva löptiden' };
-    }
-    const [name, feel] = FEEL[what as Pace];
-    const hint = [n, note && `${note}.`, feel].filter(Boolean).join(' ');
-    const hard = what === 'hårt' || what === 'tempo' || undefined;
-    const goal = unit === 'm' ? long(Number(from)) : to ? `${from}–${to} min` : count(seconds);
-    if (unit === 'm') phases.push({ kind: 'open', title: name, goal, seconds: Math.round((Number(from) / 1000) * PACE[what as Pace]), hint, hard });
-    else if (to) phases.push({ kind: 'open', title: name, goal, seconds: ((Number(from) + Number(to)) / 2) * 60, hint, hard });
-    else phases.push({ kind: 'time', title: name, seconds, hint, hard });
-    return { title: name, dose: goal, how: note && `${note}.` };
+  const add = (text: string, n: string) => {
+    const { row, phase } = leg(text, n);
+    phases.push(phase);
+    return row;
   };
   for (const l of legs) {
     if (typeof l === 'string') {
-      const r = leg(l, '');
-      if (r) rows.push(r);
+      rows.push(add(l, ''));
       continue;
     }
     const [laps, ...list] = l;
-    for (let i = 1; i <= laps; i++) list.forEach((t) => { const r = leg(t, `${i} av ${laps}.`); if (r && i === 1) rows.push({ ...r, dose: `${laps} × ${r.dose}` }); });
+    for (let i = 1; i <= laps; i++) list.forEach((t) => { const r = add(t, `${i} av ${laps}.`); if (i === 1) rows.push({ ...r, dose: `${laps} × ${r.dose}` }); });
   }
   while (phases.at(-1)?.kind === 'time' && (phases.at(-1) as { rest?: boolean }).rest) phases.pop();
   const all = wrap(x, phases);
