@@ -51,7 +51,7 @@ Planned work and bugs are [GitHub issues](https://github.com/Z3rio/marschklar/is
 | Training programmes | Listed with each programme in `src/train/programmes.ts`, and below |
 | Bogdan | Vattenövningspass Bogdan, archived 28 May 2024 |
 | FM-Atlet | Two independent sites with the same rules, and the badge in the uniform regulations of 2009. No official page found |
-| Test requirements | Listed with each goal in `src/train/tests.ts`, read 22 December 2026 |
+| Test requirements | Listed with each goal in `src/train/tests.ts`, read 31 December 2026. The time limit for Bogdan is in the archived document above |
 | Dual-task test | Described in a sentence in Pliktguiden. The marks and questions are ours, and no norm is published |
 | I-prov | The six parts are named by Plikt- och prövningsverket at pliktverket.se/gemensam/testa-i-provet. The number of tasks and the time limits are ours, because the authority publishes neither. No score is predicted |
 | Trainings (befattningar) | Pliktverket's Utbildningsregistret, read 24 December 2026: 295 trainings with place, unit, length, seats and start. Försvarsmakten's four ratings and extra tests come from archived copies of Befattningsguiden (2025–2026), since the live pages dropped them. The requirement profile per role is not published anywhere, and the app says so. Rebuilt with `scripts/make-roles.py` into `src/roles/data.ts` |

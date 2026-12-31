@@ -31,6 +31,6 @@ export const MOMENTS: Moment[] = [
   moment('Idioten, 3 linjer', 'Till första linjen och tillbaka, till andra och tillbaka, till tredje och tillbaka.', '8:40 12:45', '6:35 9:30'),
 ];
 export const POOLS: Record<Pool, { label: string; size: string; aim: number }> = {
-  16: { label: '16 m', size: '16 meter lång och 4 meter djup', aim: 675 },
-  12: { label: '12 m', size: '12 meter lång och 3,4 meter djup', aim: 490 },
+  16: { label: '16 m', size: '16 meter bred och 4 meter djup', aim: 675 },
+  12: { label: '12 m', size: '12 meter bred och 3,4 meter djup', aim: 490 },
 };

@@ -1,4 +1,5 @@
 import type { Source } from '../signal/alphabets.ts';
+import { BOGDAN } from './programmes.ts';
 
 export type TestId = 'lopning10' | 'marklyft' | 'rygg' | 'step' | 'dips' | 'chins' | 'armhavningar' | 'plankan' | 'lopning3' | 'situps' | 'ryggres' | 'simning' | 'lopning2' | 'bogdan' | 'cykel';
 export type Test = {
@@ -27,7 +28,7 @@ export const TESTS: Record<TestId, Test> = {
   ryggres: { id: 'ryggres', name: 'Ryggresningar', unit: 'antal', start: 20, step: 1, how: 'Ligg på mage med tårna i golvet och lyft överkroppen i jämn takt.' },
   simning: { id: 'simning', name: 'Simning', unit: 'meter', start: 200, step: 25, how: 'Så långt du kan utan att vila. Öva aldrig ensam i vatten, och hyperventilera aldrig: du kan bli medvetslös och drunkna.' },
   cykel: { id: 'cykel', name: 'Cykeltestet', unit: 'watt', start: 200, step: 5, how: 'Fem minuter på startbelastningen, sedan 25 watt mer varje minut tills du inte orkar. Skriv belastningen när du slutade.' },
-  bogdan: { id: 'bogdan', name: 'Bogdan', unit: 'tid', lowerIsBetter: true, start: 765, step: 5, how: 'Hela vattenövningen i en 16 meter lång bassäng. Aldrig utan någon på land som ser dig.' },
+  bogdan: { id: 'bogdan', name: 'Bogdan', unit: 'tid', lowerIsBetter: true, start: 765, step: 5, how: 'Hela vattenövningen i en 16 meter bred bassäng. Aldrig utan någon på land som ser dig.' },
 };
 
 /** The least anyone accepts, and who it applies to. Never something to aim for: see Programme.periods for that. */
@@ -48,7 +49,7 @@ export type Goal = {
 const JAGARTEST: Source = {
   title: 'Pliktverket, Utbildningar med särskilda krav',
   where: 'Jägartestet vid mönstring: 75 kliv per ben med 20 kg',
-  date: 'Läst 22 december 2026',
+  date: 'Läst 31 december 2026',
   url: 'https://pliktguiden.pliktverket.se/monstring/sa-gar-monstringen-till/utbildningar-med-sarskilda-krav',
 };
 const FORBEREDA: Source = {
@@ -116,10 +117,11 @@ export const GOALS: Record<GoalId, Goal> = {
     sources: [
       {
         title: 'Försvarsmakten, Utökad mönstring: fysiska krav inför röjdykarutbildningen',
-        where: 'Sida 1 till 3',
+        where: 'Sida 1 till 4',
         date: '20 november 2025',
         url: 'https://www.forsvarsmakten.se/globalassets/03-varnplikt-och-karriar/info-utokad-monstring-infor-rojdykarutbildning2.pdf',
       },
+      BOGDAN,
     ],
   },
   sog: {
@@ -131,7 +133,7 @@ export const GOALS: Record<GoalId, Goal> = {
       {
         title: 'Försvarsmakten, Förslag på träningsprogram inför uttagningstest till SOG',
         where: 'Inledningen',
-        date: 'Läst 22 december 2026',
+        date: 'Läst 31 december 2026',
         url: 'https://www.forsvarsmakten.se/globalassets/02-om-forsvarsmakten/myndighetsinformation/dokument/infoblad/traningsprogram-infor-uttagningstester---specialforbanden.pdf',
       },
     ],
