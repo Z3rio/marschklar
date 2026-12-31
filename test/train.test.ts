@@ -206,3 +206,32 @@ test('three sessions a week follows the archived programme', () => {
   assert.equal(wolf.phases.filter((x) => x.hard).length, 5);
   assert.equal(weekOf(p, 5)[2]!.groups.at(-1)!.rows.length, 4);
 });
+
+test('Utmanaren follows the archived programme', () => {
+  const p = PROGRAMMES.utmanaren;
+  const weeks = Array.from({ length: 12 }, (_, i) => weekOf(p, i + 1));
+  assert.deepEqual(weeks.map((w) => w.length), [4, 5, 5, 6, 4, 6, 5, 5, 4, 6, 5, 4]);
+  assert.equal(new Set(weeks.flat().map((x) => x.title)).size, 51);
+  assert.equal(p.archived, true);
+  const find = (week: number, title: string) => weeks[week - 1]!.find((x) => x.title === title)!;
+  const reps = (x: { phases: Phase[] }) => x.phases.flatMap((f) => (f.kind === 'reps' ? [Number(f.reps)] : []));
+  assert.equal(reps(find(12, '600 repetitioner')).reduce((a, b) => a + b), 600);
+  assert.deepEqual(reps(find(1, 'Alienpyramiden')).slice(0, 9), [10, 20, 30, 40, 50, 40, 30, 20, 10]);
+  assert.deepEqual(reps(find(10, 'Starka armar')), [20, 20, 20, 20, 15, 15, 15, 15, 10, 10, 10, 10]);
+  assert.equal(find(6, 'Femton kilometer').phases.filter((f) => f.kind === 'open' && f.goal === '15 km').length, 1);
+  assert.deepEqual([weeks[0]!, weeks[11]!].map((w) => w.filter((x) => x.test === 'lopning3').length), [1, 1], 'the same test first and last');
+  // Its press is done with the hands on the floor, so there is no weight to write down.
+  assert.ok(weeks.flat().every((x) => x.phases.every((f) => f.kind !== 'reps' || f.log?.what !== 'kg')));
+});
+test('where Utmanaren contradicts itself, the session says so', () => {
+  const said = [1, 2, 8, 10, 11].flatMap((w) => weekOf(PROGRAMMES.utmanaren, w)).filter((x) => /dokumentet/i.test(x.why)).map((x) => x.title);
+  assert.deepEqual(said, ['Alienpyramiden', 'Lilla backpasset', 'Runt arenan', 'Starka armar', 'Tio varv']);
+});
+test('a circuit can hold runs and rests, and a longer pause is not a round', () => {
+  const x = weekOf(PROGRAMMES.utmanaren, 8)[0]!;
+  assert.deepEqual(x.groups.map((g) => g.title), ['4 varv', 'Paus', '4 varv']);
+  const middle = x.phases.findIndex((f) => f.kind === 'time' && f.seconds === 80);
+  assert.deepEqual(x.phases.slice(middle - 1, middle + 2).map((f) => f.title), ['Vila', 'Vila', 'Spring hårt']);
+  assert.match(x.phases[middle + 1]!.hint, /^Del 2, varv 1 av 4\./);
+  assert.equal(x.phases.filter((f) => f.kind === 'open' && f.goal === '400 m').length, 8);
+});
